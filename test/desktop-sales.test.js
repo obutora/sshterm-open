@@ -21,10 +21,12 @@ test('the sales page has no script and no inline style, so the CSP lets it rende
   }
 });
 
+// A <source>'s srcset too: the narrow screen's picture and the still shown
+// instead of a moving one under prefers-reduced-motion.
 test('every image and stylesheet on the sales page is one of the site\'s own files', () => {
   for (const { file } of Object.values(PAGES)) {
     const html = read(file);
-    const refs = [...html.matchAll(/<(?:img|link)\b[^>]*\s(?:src|href)="([^"]+)"/g)]
+    const refs = [...html.matchAll(/<(?:img|link|source)\b[^>]*\s(?:src|href|srcset)="([^"]+)"/g)]
       .map((m) => m[1])
       .filter((ref) => !ref.startsWith('https://sshterm.iru-yo.com/'));
     assert.ok(refs.length > 0, file);

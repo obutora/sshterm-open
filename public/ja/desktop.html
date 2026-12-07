@@ -34,33 +34,35 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="nb">スマホと PC で AI を<wbr>回すと、</span><span class="nb">なにがなにやら<wbr>混乱しませんか？</span></h1>
+        <h1><span class="nb">スマホと PC で AI を<wbr>回すと、</span><span class="nb">なにがなにやら<wbr>混乱しませんか？</span> <span class="soft nb">1 つの<wbr>画面に<wbr>まとめましょう。</span></h1>
         <p class="lead">SSH Term Desktop なら、手元のマシンもリモートサーバーも、スマホから動かした Claude Code や Codex も、全部まとめて 1 つの画面に並びます。承認待ちは先頭に集まり OS の通知で知らせてくれるので、どの端末にいても迷わず続きを打てます。</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
             <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Mac で 14 日間 無料で試す</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn btn-ghost" href="#price">料金と返金保証を見る</a>
+          <a class="btn btn-light" href="#price">料金と返金保証を見る</a>
         </div>
         <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · スマホ版なしでも単体で利用可 · 続けるなら <b>¥1,500</b> 買い切り（月額 0 円）</p>
       </div>
 
-      <div class="devices" role="img" aria-label="Mac の SSH Term Desktop とスマホ版 SSH Term で、同じ Claude Code のセッションを開いている画面">
-        <div class="device-mac">
-          <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
-          <div class="mac">
-            <picture>
-              <source media="(max-width: 899px)" srcset="/desktop/img/mac-chat-pane-ja.webp" width="1284" height="1200">
-              <img src="/desktop/img/mac-chat-ja.webp" width="1440" height="900" alt="">
-            </picture>
+      <div class="wall">
+        <div class="devices" role="img" aria-label="Mac の SSH Term Desktop とスマホ版 SSH Term で、同じ Claude Code のセッションを開いている画面">
+          <div class="device-mac">
+            <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
+            <div class="mac">
+              <picture>
+                <source media="(max-width: 899px)" srcset="/desktop/img/mac-chat-pane-ja.webp" width="1284" height="1200">
+                <img src="/desktop/img/mac-chat-ja.webp" width="1440" height="900" alt="">
+              </picture>
+            </div>
           </div>
-        </div>
-        <p class="same" aria-hidden="true">↔ 同じセッション</p>
-        <div class="device-phone">
-          <p class="device-label"><b>スマホ版</b> · SSH Term</p>
-          <div class="phone">
-            <img src="/desktop/img/phone-claude-ja.webp" width="585" height="1266" alt="">
+          <p class="same" aria-hidden="true">↔ 同じセッション</p>
+          <div class="device-phone">
+            <p class="device-label"><b>スマホ版</b> · SSH Term</p>
+            <div class="phone">
+              <img src="/desktop/img/phone-claude-ja.webp" width="585" height="1266" alt="">
+            </div>
           </div>
         </div>
       </div>
@@ -68,37 +70,55 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="what">
+  <section class="section" id="what">
     <div class="wrap">
-      <div class="section-head section-head-center">
-        <h2>SSH Term Desktop とは？</h2>
-        <p class="lead">複数の AI エージェントと端末を「見守る・返す・確かめる」ための、デスクトップ版クライアントです。</p>
+      <div class="section-head">
+        <h2>SSH Term Desktop とは？ <span class="soft">複数の AI エージェントと端末を「見守る・返す・確かめる」ための、デスクトップ版クライアントです。</span></h2>
       </div>
 
-      <div class="pillars">
-        <article class="pillar">
-          <p class="pillar-num">01 見守る</p>
-          <h3>全ホストを 1&nbsp;画面に<wbr>集約</h3>
-          <p>手元のマシンもリモートサーバーもまとめて一覧表示。「承認待ち」「入力待ち」など手が要る agent が常にいちばん上に並びます。</p>
-          <p class="pillar-foot">手元は SSH 不要 · リモートは SSH</p>
+      <div class="bento">
+        <article class="tile tile-wide">
+          <div class="tile-text">
+            <p class="tile-num">01 見守る</p>
+            <h3>全ホストを 1&nbsp;画面に<wbr>集約。 <span class="soft">手元のマシンもリモートサーバーもまとめて一覧に。「承認待ち」「入力待ち」など手が要る agent が、常にいちばん上に並びます。</span></h3>
+            <p class="tile-foot">手元は SSH 不要 · リモートは SSH</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-list-ja.webp" width="636" height="420" alt="SSH Term Desktop の一覧。状態ごとに分かれ、承認待ちの agent がいちばん上にある" loading="lazy">
+          </figure>
         </article>
-        <article class="pillar">
-          <p class="pillar-num">02 すぐ返す</p>
-          <h3>OS 通知＆チャット表示</h3>
-          <p>ウィンドウを閉じていても承認待ちや完了を OS 通知でお知らせ。チャット表示からワンクリックで承認・返信できます。</p>
-          <p class="pillar-foot">スラッシュコマンド補完に対応</p>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">02 すぐ返す</p>
+            <h3>OS 通知＆<wbr>チャット表示。 <span class="soft">ウィンドウを閉じていても、承認待ちや完了を OS の通知で知らせます。返事はチャット表示からそのまま。</span></h3>
+            <p class="tile-foot">スラッシュコマンド補完に対応</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-chat-pane-ja.webp" width="1284" height="1200" alt="SSH Term Desktop のチャット表示で、Claude Code が承認を求めている" loading="lazy">
+          </figure>
         </article>
-        <article class="pillar">
-          <p class="pillar-num">03 確かめる</p>
-          <h3>ペイン分割＆内蔵ファイラ</h3>
-          <p>端末を右や下へ好きな数に割って作業可能。AI が書いたコードも内蔵ファイラとコードエディタでその場で確認・編集できます。</p>
-          <p class="pillar-foot">手元も SFTP リモートも対応</p>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">03 確かめる</p>
+            <h3>ペイン分割＆<wbr>内蔵ファイラ。 <span class="soft">端末を右や下へ好きな数に割れます。AI が書いたコードも、内蔵ファイラとコードエディタでその場で確認・編集。</span></h3>
+            <p class="tile-foot">手元も SFTP リモートも対応</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-filer-ja.webp" width="1284" height="544" alt="内蔵ファイラで、SFTP 越しに src/payment/api.ts を開いている" loading="lazy">
+          </figure>
         </article>
-        <article class="pillar">
-          <p class="pillar-num">04 つながる</p>
-          <h3>外では<wbr>スマホ、席では Mac</h3>
-          <p>agent と保持シェルはホスト側で動き続けるため、アプリを閉じても止まりません。スマホ版と同じセッションの続きをそのまま開けます。</p>
-          <p class="pillar-foot">スマホ版なしでも単体利用 OK</p>
+        <article class="tile tile-tall">
+          <div class="tile-text">
+            <p class="tile-num">04 つながる</p>
+            <h3>外では<wbr>スマホ、席では Mac。 <span class="soft">agent と保持シェルはホスト側で動き続けるので、アプリを閉じても止まりません。スマホ版にも同じホストと agent が並びます。</span></h3>
+            <p class="tile-foot">スマホ版なしでも単体利用 OK</p>
+          </div>
+          <figure class="tile-media tile-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-list-ja-still.webp">
+              <img src="/desktop/img/phone-list-ja.webp" width="585" height="1266" alt="スマホ版 SSH Term の接続の一覧から、ホストごとの agent の一覧に切り替わり、1 つが承認を待っている" loading="lazy">
+            </picture>
+          </figure>
         </article>
       </div>
     </div>
@@ -106,9 +126,8 @@
 
   <section class="section" id="reasons">
     <div class="wrap">
-      <div class="section-head section-head-center">
-        <h2>なぜ<wbr>普通の<wbr>ターミナルより、<br>開発の<wbr>手が<wbr>止まらないのか？</h2>
-        <p class="lead">選ばれる 5 つの理由</p>
+      <div class="section-head">
+        <h2>なぜ<wbr>普通の<wbr>ターミナルより、開発の<wbr>手が<wbr>止まらないのか？ <span class="soft">選ばれる 5 つの理由です。</span></h2>
         <div class="five-jumps" aria-label="5つの理由へ移動">
           <a href="#reason-01">01</a>
           <a href="#reason-02">02</a>
@@ -285,8 +304,8 @@
 
   <section class="climax" aria-label="無料試用の案内">
     <div class="wrap climax-box">
-      <h2>AI と<wbr>並走する<wbr>毎日に、<br><span class="mark">専用の<wbr>見守り画面</span>を。</h2>
-      <p class="lead">まずは今動かしている Claude Code や Codex を、14 日間タダで開いてみてください。登録もカードも不要、3 分でいつもの環境につながります。</p>
+      <h2>AI と<wbr>並走する<wbr>毎日に、専用の<wbr>見守り画面を。 <span class="soft">今動かしている<wbr>セッションを、そのまま<wbr>開けます。</span></h2>
+      <p class="lead">Claude Code も Codex も、14 日間タダで開いてみてください。登録もカードも不要、3 分でいつもの環境につながります。</p>
       <div class="cta cta-center">
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
           <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Mac で 14 日間 無料で試す</span>
@@ -297,11 +316,10 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="scenes">
+  <section class="section" id="scenes">
     <div class="wrap">
-      <div class="section-head section-head-center">
-        <h2>こんな<wbr>開発の 1&nbsp;日が<wbr>変わります</h2>
-        <p class="lead">Mac 単体で開発する方も、スマホ版 SSH Term と組み合わせる方も。よくある 4 つの場面での変化をまとめました。</p>
+      <div class="section-head">
+        <h2>こんな<wbr>開発の 1&nbsp;日が<wbr>変わります。 <span class="soft">Mac 単体でも、スマホ版と<wbr>組み合わせても。よくある 4 つの<wbr>場面です。</span></h2>
       </div>
 
       <div class="cases">
@@ -325,8 +343,11 @@
             <span class="case-no">CASE 02</span>
             <span class="case-who">外で指示 → 席に戻ったとき</span>
           </div>
-          <figure class="case-media">
-            <img src="/desktop/img/phone-claude-top-ja.webp" width="585" height="700" alt="スマホの SSH Term で、Claude Code に決済 API のテスト作成を頼んでいる画面" loading="lazy">
+          <figure class="case-media case-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-activity-ja-still.webp">
+              <img src="/desktop/img/phone-activity-ja.webp" width="585" height="495" alt="スマホ版 SSH Term で、agent のカードが質問を出すとユーザー待ちに移り、答えると作業中に戻る" loading="lazy">
+            </picture>
           </figure>
           <h3 class="case-outcome">外出先で<wbr>頼んだ<wbr>作業の<wbr>続きを、そのまま Mac で</h3>
           <div class="case-ba">
@@ -370,9 +391,8 @@
 
   <section class="section" id="features">
     <div class="wrap">
-      <div class="section-head section-head-center">
-        <h2>これ 1 つで、ここまで<wbr>カバー</h2>
-        <p class="lead">試用中も買い切り後も、すべての機能を制限なく使えます。</p>
+      <div class="section-head">
+        <h2>これ 1 つで、ここまで<wbr>カバー。 <span class="soft">試用中も<wbr>買い切り後も、すべての<wbr>機能を<wbr>制限なく<wbr>使えます。</span></h2>
       </div>
       <div class="cap-groups">
         <div class="cap-group">
@@ -413,11 +433,10 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="flow">
+  <section class="section" id="flow">
     <div class="wrap">
-      <div class="section-head section-head-center">
-        <h2>ダウンロードから<wbr>定着までの<wbr>流れ</h2>
-        <p class="lead">会員登録もクレジットカードも要りません。いま動かしている環境のまま 3 分で始められます。</p>
+      <div class="section-head">
+        <h2>ダウンロードから<wbr>定着までの<wbr>流れ。 <span class="soft">会員登録も<wbr>クレジットカードも<wbr>要りません。3 分で<wbr>始められます。</span></h2>
       </div>
 
       <div class="flow">
@@ -465,8 +484,8 @@
   <section class="section" id="price">
     <div class="wrap">
       <div class="section-head">
-        <h2>14&nbsp;日じっくり試してから、決めてください。</h2>
-        <p class="lead">買い切り ¥1,500・月額 0 円。まずは無料試用で普段の開発に合うかを確かめてから購入できます。</p>
+        <h2>14&nbsp;日じっくり試してから、決めてください。 <span class="soft">買い切り ¥1,500・月額 0 円です。</span></h2>
+        <p class="lead">まずは無料試用で、普段の開発に合うかを確かめてから購入できます。</p>
       </div>
 
       <div class="price">
@@ -481,7 +500,7 @@
               <span class="btn-txt"><small>登録・カード不要</small>Mac で 14 日間 無料で試す</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
+            <a class="btn btn-light" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
           </div>
           <p class="cta-meta">サブスクなし・自動課金なし · 購入後 14 日以内は返金対応</p>
         </div>
@@ -499,11 +518,11 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="faq">
+  <section class="section" id="faq">
     <div class="wrap faq-wrap">
       <div>
-        <h2>よく<wbr>ある<wbr>質問</h2>
-        <p class="lead">導入前によくいただく疑問をまとめました。そのほかのご相談は<a href="/ja/contact">お問い合わせ</a>からお気軽にご連絡ください。</p>
+        <h2>よく<wbr>ある<wbr>質問。 <span class="soft">導入前に<wbr>よくいただく<wbr>疑問です。</span></h2>
+        <p class="lead">そのほかのご相談は<a href="/ja/contact">お問い合わせ</a>からお気軽にご連絡ください。</p>
       </div>
       <div class="faq">
         <details>
@@ -545,14 +564,14 @@
   <section class="closing">
     <div class="wrap">
       <div class="closing-card">
-        <h2>次に AI が<wbr>承認を<wbr>待つ<wbr>瞬間から、<br><span class="mark">開発の<wbr>テンポ</span>が<wbr>変わります。</h2>
+        <h2>次に AI が<wbr>承認を<wbr>待つ<wbr>瞬間から、 <span class="soft">開発の<wbr>テンポが<wbr>変わります。</span></h2>
         <p class="lead">登録もカードも不要。まずは 14 日間、いつもの Mac で試してみてください。</p>
         <div class="cta cta-center">
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
             <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Mac で 14 日間 無料で試す</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn btn-ghost" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
+          <a class="btn btn-light" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
         </div>
         <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · 買い切り ¥1,500（5 台まで） · 14 日以内返金対応</p>
       </div>
