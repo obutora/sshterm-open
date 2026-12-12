@@ -53,6 +53,18 @@ test('the sales page downloads the Mac DMG and the Windows installer and buys wi
   }
 });
 
+// A Windows visitor must never meet a download button that only fits a Mac.
+test('every Mac download button on the sales page has a Windows one beside it', () => {
+  for (const { file } of Object.values(PAGES)) {
+    const html = read(file);
+    const mac = html.split(`<a class="btn btn-primary" href="${DMG}">`).length - 1;
+    const windows = html.split(`<a class="btn btn-primary" href="${EXE}">`).length - 1;
+    assert.ok(mac > 0, file);
+    assert.equal(windows, mac, file);
+    assert.ok(!html.includes(`<a class="btn btn-sm" href="${DMG}"`), `${file}: the header button downloads the DMG`);
+  }
+});
+
 test('every in-page anchor on the sales page points to an existing id', () => {
   for (const { file } of Object.values(PAGES)) {
     const html = read(file);
