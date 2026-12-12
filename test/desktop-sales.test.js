@@ -10,6 +10,7 @@ const path = (p) => new URL(`../public/${p}`, import.meta.url);
 const read = (p) => readFileSync(path(p), 'utf8');
 
 const DMG = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg';
+const EXE = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe';
 const PAGES = {
   en: { lang: 'en', file: 'desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
   ja: { lang: 'ja', file: 'ja/desktop.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
@@ -39,11 +40,13 @@ test('every image and stylesheet on the sales page is one of the site\'s own fil
   }
 });
 
-test('the sales page downloads the Mac DMG and buys with the Payment Link of its language', () => {
+test('the sales page downloads the Mac DMG and the Windows installer and buys with the Payment Link of its language', () => {
   for (const { lang, file, buy } of Object.values(PAGES)) {
     const html = read(file);
     assert.match(html, new RegExp(`<html lang="${lang}">`), file);
     assert.ok(html.includes(`href="${DMG}"`), `${file}: download`);
+    assert.ok(html.includes(`href="${EXE}"`), `${file}: Windows download`);
+    assert.doesNotMatch(html, /is-soon|Coming soon|近日/, `${file}: Windows is no longer coming soon`);
     const buys = [...html.matchAll(/href="(https:\/\/buy\.stripe\.com\/[^"]+)"/g)].map((m) => m[1]);
     assert.ok(buys.length > 0, `${file}: buy`);
     for (const link of buys) assert.equal(link.replaceAll('&amp;', '&'), buy, file);
