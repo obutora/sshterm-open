@@ -1,0 +1,190 @@
+/* Complementary styles for the mobile-user version of the SSH Term
+   Desktop sales page (/desktop/from-mobile, /ja/desktop/from-mobile).
+   Loaded after /sales.css so it shares the exact brand palette, typography,
+   bento rhythm, and responsive rules while adding the visual components
+   specific to mobile-to-desktop continuity and v1.8 keyboard workflows. */
+
+/* Keyboard shortcut keycaps used inside body copy and Koma 04 */
+kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 -1px 0 var(--bg);
+  color: var(--text);
+  font: 700 0.84em/1.45 var(--mono);
+  vertical-align: baseline;
+}
+
+/* Koma: Mobile -> Sealed File -> Desktop transfer flow (Reason 01) */
+.k-transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.k-tbox {
+  padding: 14px 12px;
+  border-radius: 10px;
+  background: var(--term);
+  border: 1px solid var(--term-edge);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.k-tbox.is-dest {
+  border-color: var(--accent-line);
+  background: #142523;
+}
+.k-tbox-k {
+  color: var(--muted);
+  font: 700 11px/1.2 var(--mono);
+}
+.k-tbox.is-dest .k-tbox-k { color: var(--accent); }
+.k-tbox-v {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.k-tbox ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--body);
+  font: 500 11.5px/1.5 var(--mono);
+}
+.k-tarrow {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  font: 700 10.5px/1.25 var(--mono);
+  text-align: center;
+  white-space: nowrap;
+}
+.k-tarrow span { color: var(--muted); font-size: 10px; }
+
+@media (max-width: 599px) {
+  .k-transfer { grid-template-columns: 1fr; }
+  .k-tarrow { padding: 2px 0; }
+}
+
+/* Koma: Keyboard Shortcuts & Port Forward panel (Reason 04) */
+.k-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.k-keys li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--term);
+  border: 1px solid var(--term-line);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.k-keys li.is-port {
+  border-color: var(--accent-line);
+  background: #142523;
+}
+.k-key-desc { font-weight: 600; }
+.k-key-sub {
+  display: block;
+  color: var(--muted);
+  font: 500 11px/1.4 var(--mono);
+  margin-top: 2px;
+}
+.k-port-badge {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  font: 700 11px/1.3 var(--mono);
+  white-space: nowrap;
+}
+
+/* Diff stat tag inside Koma 03 */
+.k-diff {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 6px;
+  font: 700 11px/1.2 var(--mono);
+}
+.k-diff-add { color: var(--run); }
+.k-diff-del { color: var(--warn); }
+
+/* Tall tile with a landscape/window screenshot (centered cleanly on wallpaper) */
+.tile-media-window {
+  align-items: center;
+  padding: 20px 18px;
+}
+.tile-media-window img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Case media where full image framing (e.g. centered modal or palette) looks better */
+.case-media-contain img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Notice banner in price section for existing mobile users (quiet border-left note, no flashy badge) */
+.mobile-note {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--bg);
+  border-radius: 0 12px 12px 0;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.mobile-note b { color: var(--text); }
+
+/* Matched compact height for Bento row-2 desktop screens (no empty wallpaper void) */
+.tile-media-short {
+  padding: 20px 20px 0;
+}
+.tile-media-short img {
+  width: 100%;
+  height: 248px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Mobile sticky CTA: fit Mac primary + Windows secondary cleanly inside narrow widths */
+@media (max-width: 767px) {
+  .stick-mobile { gap: 8px; }
+  .stick-mobile .btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .stick-mobile .btn-light {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    justify-content: center;
+  }
+}
+@media (max-width: 479px) {
+  .k-keys li { flex-wrap: wrap; }
+  .k-node-host li { white-space: normal; }
+}

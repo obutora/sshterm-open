@@ -40,7 +40,7 @@ test('the contact page keeps the site-wide headers: no connections, noindex', ()
 });
 
 test('the sales, purchase-complete, resend, terms and privacy pages link to the contact page', () => {
-  for (const page of ['desktop.html', 'desktop/purchased.html', 'desktop/resend.html', 'terms.html', 'privacy.html']) {
+  for (const page of ['desktop.html', 'desktop/from-mobile.html', 'desktop/purchased.html', 'desktop/resend.html', 'terms.html', 'privacy.html']) {
     assert.match(read(page), /href="\/contact"/, page);
     assert.match(read(`ja/${page}`), /href="\/ja\/contact"/, `ja/${page}`);
   }

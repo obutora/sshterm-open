@@ -11,8 +11,10 @@ const read = (p) => readFileSync(path(p), 'utf8');
 
 const DMG = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg';
 const PAGES = {
-  en: { file: 'desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
-  ja: { file: 'ja/desktop.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
+  en: { lang: 'en', file: 'desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
+  ja: { lang: 'ja', file: 'ja/desktop.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
+  enFromMobile: { lang: 'en', file: 'desktop/from-mobile.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
+  jaFromMobile: { lang: 'ja', file: 'ja/desktop/from-mobile.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
 };
 
 test('the sales page has no script and no inline style, so the CSP lets it render', () => {
@@ -38,7 +40,7 @@ test('every image and stylesheet on the sales page is one of the site\'s own fil
 });
 
 test('the sales page downloads the Mac DMG and buys with the Payment Link of its language', () => {
-  for (const [lang, { file, buy }] of Object.entries(PAGES)) {
+  for (const { lang, file, buy } of Object.values(PAGES)) {
     const html = read(file);
     assert.match(html, new RegExp(`<html lang="${lang}">`), file);
     assert.ok(html.includes(`href="${DMG}"`), `${file}: download`);
