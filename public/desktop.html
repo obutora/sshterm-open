@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>SSH Term Desktop for Mac &amp; Windows · Watch your phone &amp; PC coding agents in one window</title>
-<meta name="description" content="SSH Term Desktop for Mac and Windows puts your local, remote and phone-started Claude Code and Codex sessions in one window. Free for 14 days, then $9.99 once.">
+<title>SSH Term Desktop for Mac, Windows &amp; Linux · Watch your phone &amp; PC coding agents in one window</title>
+<meta name="description" content="SSH Term Desktop for Mac, Windows and Linux puts your local, remote and phone-started Claude Code and Codex sessions in one window. 14 days free, then $9.99 once.">
 <link rel="canonical" href="https://sshterm.iru-yo.com/desktop">
 <link rel="alternate" hreflang="en" href="https://sshterm.iru-yo.com/desktop">
 <link rel="alternate" hreflang="ja" href="https://sshterm.iru-yo.com/ja/desktop">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://sshterm.iru-yo.com/desktop">
 <meta property="og:site_name" content="SSH Term">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="SSH Term Desktop for Mac &amp; Windows · Watch your phone &amp; PC coding agents in one window">
-<meta property="og:description" content="SSH Term Desktop for Mac and Windows puts your local, remote and phone-started Claude Code and Codex sessions in one window. Free for 14 days, then $9.99 once.">
+<meta property="og:title" content="SSH Term Desktop for Mac, Windows &amp; Linux · Watch your phone &amp; PC coding agents in one window">
+<meta property="og:description" content="SSH Term Desktop for Mac, Windows and Linux puts your local, remote and phone-started Claude Code and Codex sessions in one window. 14 days free, then $9.99 once.">
 <meta property="og:image" content="https://sshterm.iru-yo.com/desktop/img/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,13 +27,14 @@
   "@type": "SoftwareApplication",
   "name": "SSH Term Desktop",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS 13 or later, Windows 11",
-  "description": "SSH Term Desktop for Mac and Windows puts your local, remote and phone-started Claude Code and Codex sessions in one window. Free for 14 days, then $9.99 once.",
+  "operatingSystem": "macOS 13 or later, Windows 11, Linux (x86_64, glibc 2.39 or later)",
+  "description": "SSH Term Desktop for Mac, Windows and Linux puts your local, remote and phone-started Claude Code and Codex sessions in one window. 14 days free, then $9.99 once.",
   "url": "https://sshterm.iru-yo.com/desktop",
   "image": "https://sshterm.iru-yo.com/desktop/img/og-en.jpg",
   "downloadUrl": [
     "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg",
-    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe"
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz"
   ],
   "offers": { "@type": "Offer", "price": "9.99", "priceCurrency": "USD" }
 }
@@ -76,9 +77,13 @@
             <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="btn btn-light" href="#price">See price &amp; guarantee</a>
         </div>
-        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64; if SmartScreen warns, choose “More info” → “Run anyway”) · Works standalone without the mobile app · Then <b>$9.99</b> once ($0/month)</p>
+        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64; if SmartScreen warns, choose “More info” → “Run anyway”) · Linux x86_64 (glibc 2.39+; <a href="#linux">install steps</a>) · Works standalone without the mobile app · Then <b>$9.99</b> once ($0/month)</p>
       </div>
 
       <div class="wall">
@@ -290,7 +295,7 @@
             </div>
             <p class="reason-so">↓ So you get</p>
             <h3 class="reason-gain"><b>Direct SSH only—zero cloud relay</b> and zero account lock-in</h3>
-            <p class="reason-body">Remote hosts connect strictly over standard SSH, and your local machine connects directly without SSH at all. Your source code and agent transcripts never pass through a cloud relay. Credentials live safely in your OS vault (macOS Keychain / Windows Credential Manager), and your license key is verified by the app; only your machine’s registration is checked with us.</p>
+            <p class="reason-body">Remote hosts connect strictly over standard SSH, and your local machine connects directly without SSH at all. Your source code and agent transcripts never pass through a cloud relay. On Mac and Windows, credentials live safely in your OS vault (macOS Keychain / Windows Credential Manager; the Linux version does not save passwords there), and your license key is verified by the app; only your machine’s registration is checked with us.</p>
           </div>
           <div class="koma" role="img" aria-label="Security checklist: no cloud relay, no sign-up for the trial, OS keychain storage, email address never uploaded">
             <div class="koma-bar"><i></i><i></i><i></i><span>security_check.log</span></div>
@@ -314,7 +319,7 @@
             </div>
             <p class="reason-so">↓ So you get</p>
             <h3 class="reason-gain">Full-feature 14-day free trial, then a <b>one-time $9.99 purchase</b></h3>
-            <p class="reason-body">Try every feature free for 14 days with no sign-up and no credit card. If you love it, pay $9.99 once—no subscription ever. One purchase covers up to 5 of your own Macs and Windows PCs.</p>
+            <p class="reason-body">Try every feature free for 14 days with no sign-up and no credit card. If you love it, pay $9.99 once—no subscription ever. One purchase covers up to 5 of your own Macs, Windows PCs and Linux machines.</p>
           </div>
           <div class="koma" role="img" aria-label="Comparison between recurring SaaS subscriptions and SSH Term Desktop one-time $9.99 pricing">
             <div class="koma-bar"><i></i><i></i><i></i><span>pricing_model.csv</span></div>
@@ -348,6 +353,10 @@
         </a>
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
           <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+          <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -461,11 +470,12 @@
           <h3>Environment &amp; Security</h3>
           <ul>
             <li>Automatic <code>~/.ssh/config</code> discovery</li>
-            <li>OS Keychain / Credential Manager vault</li>
+            <li>OS Keychain / Credential Manager vault (Mac, Windows)</li>
             <li>Custom themes, background &amp; transparency</li>
             <li>6 UI languages (EN, JA, KO, ZH, VI)</li>
             <li>macOS 13+ (Apple Silicon &amp; Intel)</li>
             <li>Windows 11 (x64 · same key works)</li>
+            <li>Linux (x86_64, glibc 2.39+ · same key works)</li>
           </ul>
         </div>
       </div>
@@ -484,7 +494,7 @@
             <span class="flow-no">01</span>
             <div class="flow-card">
               <h3>Download the installer (free)</h3>
-              <p>Grab the Mac DMG or the Windows installer straight from this page—no email address, no sign-up wall (macOS 13 or later, Apple Silicon &amp; Intel; Windows 11, x64).</p>
+              <p>Grab the Mac DMG, the Windows installer or the Linux archive straight from this page—no email address, no sign-up wall (macOS 13 or later, Apple Silicon &amp; Intel; Windows 11, x64; Linux x86_64, glibc 2.39 or later).</p>
             </div>
           </li>
           <li class="flow-step">
@@ -505,7 +515,7 @@
             <span class="flow-no">04</span>
             <div class="flow-card">
               <h3>Buy once for $9.99 if you love it</h3>
-              <p>Pay once on Stripe checkout—no subscription. Your license key appears immediately and arrives by email. Enter it and link it to your Google or GitHub account to use it on up to 5 of your own Macs and Windows PCs.</p>
+              <p>Pay once on Stripe checkout—no subscription. Your license key appears immediately and arrives by email. Enter it and link it to your Google or GitHub account to use it on up to 5 of your own Macs, Windows PCs and Linux machines.</p>
             </div>
           </li>
           <li class="flow-step flow-step-goal">
@@ -543,6 +553,10 @@
               <span class="btn-txt"><small>No sign-up · No card</small>Try free for 14 days on Windows</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+              <span class="btn-txt"><small>No sign-up · No card</small>Try free for 14 days on Linux</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
             <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en">Buy for $9.99</a>
           </div>
           <p class="cta-meta">No subscription · No auto-billing · 14-day refund guarantee</p>
@@ -551,13 +565,13 @@
         <ul class="price-list">
           <li><b>Every feature is included in the 14-day trial.</b>After 14 days the app needs a license key to keep working. Nothing charges automatically, and agents and kept shells running on your hosts do not stop.</li>
           <li><b>Refunds within 14 days of purchase.</b>Write to us from the email address you bought with; see <a href="/contact">Contact</a>. The license key of a refunded purchase stops working once the app next fetches the list of refunded purchases. See the <a href="/terms">Terms of Use</a> for details.</li>
-          <li><b>One purchase, up to 5 of your own Macs and Windows PCs.</b>Link it once to your Google or GitHub account; work and personal machines alike, including Windows 11 (x64). Unregister a machine any time, and one unused for 30 days frees its place. The key is shown on the page you land on after buying, and sent by email.</li>
+          <li><b>One purchase, up to 5 of your own Macs, Windows PCs and Linux machines.</b>Link it once to your Google or GitHub account; work and personal machines alike, including Windows 11 (x64) and Linux (x86_64). Unregister a machine any time, and one unused for 30 days frees its place. The key is shown on the page you land on after buying, and sent by email.</li>
           <li><b>Separate from the mobile app.</b>Owning the mobile app (<a href="/app">SSH Term</a> for iPhone, iPad and Android) does not include a license key for SSH Term Desktop.</li>
           <li><b>Your email address goes nowhere.</b>The app checks the key by itself. At launch, at most once a day, it checks with us that the machine is still registered, and fetches the list of refunded purchases from this site. See the <a href="/privacy">Privacy Policy</a>.</li>
         </ul>
       </div>
 
-      <p class="price-fine">¥1,500 in Japan. In other currencies, checkout shows the price in your local currency (Stripe’s Adaptive Pricing). You pay on Stripe’s checkout; the seller is Link, Stripe’s payment service. Requirements: macOS 13 or later (Apple Silicon and Intel); Windows 11 (x64; installs per user without admin rights and updates itself). App languages: English, 日本語, 한국어, 简体中文, 繁體中文, Tiếng Việt.</p>
+      <p class="price-fine">¥1,500 in Japan. In other currencies, checkout shows the price in your local currency (Stripe’s Adaptive Pricing). You pay on Stripe’s checkout; the seller is Link, Stripe’s payment service. Requirements: macOS 13 or later (Apple Silicon and Intel); Windows 11 (x64; installs per user without admin rights and updates itself); Linux (x86_64, glibc 2.39 or later, Wayland or X11; see the FAQ for what it lacks). App languages: English, 日本語, 한국어, 简体中文, 繁體中文, Tiếng Việt.</p>
     </div>
   </section>
 
@@ -582,7 +596,7 @@
         </details>
         <details>
           <summary>Can I use one key on both my work Mac and personal Mac?</summary>
-          <p>Yes. One purchase works on up to 5 of your own Macs and Windows PCs at a time.</p>
+          <p>Yes. One purchase works on up to 5 of your own Macs, Windows PCs and Linux machines at a time.</p>
         </details>
         <details>
           <summary>Can I open the same agent on my phone and my Mac at once?</summary>
@@ -596,6 +610,15 @@
           <summary>How do I install it on Windows?</summary>
           <p>Download <a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">SSHTermDesktop-Setup.exe</a> and run it (Windows 11, x64). If SmartScreen shows “Windows protected your PC”, choose “More info” → “Run anyway”. It installs for your user without admin rights and updates itself. The same license key works on Windows.</p>
         </details>
+        <details id="linux">
+          <summary>How do I install it on Linux?</summary>
+          <p>It runs on x86_64 Linux with glibc 2.39 or later (for example Ubuntu 24.04 or later, Fedora 40 or later, or Arch-based distributions), on Wayland or X11. In a terminal, run these one line at a time:</p>
+          <pre>mkdir -p ~/.local/share
+curl -fsSL -o /tmp/sshterm.tar.gz https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz
+tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
+~/.local/share/sshterm-desktop/sshterm-desktop</pre>
+          <p>The <a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">archive</a> unpacks to <code>~/.local/share/sshterm-desktop/</code>, with the app <code>sshterm-desktop</code> and <code>stagent</code> side by side; the last line starts the app. The Linux version does not update itself (run the same steps again to install a newer version over it), and has no menu bar or tray icon, no launch at login, and no saving of passwords in an OS keychain. The same license key works on Linux; after buying, copy the key from the purchase page or email and paste it into the License key field in the app.</p>
+        </details>
         <details>
           <summary>What if I lose my license key or want a refund?</summary>
           <p>The <a href="/desktop/resend">resend page</a> emails your key again to the address you bought with. For a refund within 14 days of purchase, reach out via <a href="/contact">Contact</a>.</p>
@@ -608,7 +631,7 @@
     <div class="wrap">
       <div class="closing-card">
         <h2>The next time an agent waits for you, <span class="soft">you won’t miss a beat.</span></h2>
-        <p class="lead">No sign-up, no credit card. Try SSH Term Desktop free on your Mac or Windows PC for 14 days.</p>
+        <p class="lead">No sign-up, no credit card. Try SSH Term Desktop free on your Mac, Windows PC or Linux machine for 14 days.</p>
         <div class="cta cta-center">
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
             <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Mac</span>
@@ -618,9 +641,13 @@
             <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en">Buy for $9.99</a>
         </div>
-        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64) · One-time $9.99 (up to 5 machines) · 14-day refund guarantee</p>
+        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64) · Linux (x86_64) · One-time $9.99 (up to 5 machines) · 14-day refund guarantee</p>
       </div>
     </div>
   </section>
