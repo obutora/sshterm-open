@@ -13,6 +13,7 @@ const read = (p) => readFileSync(path(p), 'utf8');
 
 const DMG = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg';
 const EXE = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe';
+const TGZ = 'https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz';
 const PAGES = {
   en: { lang: 'en', file: 'desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
   ja: { lang: 'ja', file: 'ja/desktop.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
@@ -45,12 +46,13 @@ test('every image and stylesheet on the sales page is one of the site\'s own fil
   }
 });
 
-test('the sales page downloads the Mac DMG and the Windows installer and buys with the Payment Link of its language', () => {
+test('the sales page downloads the Mac DMG, the Windows installer and the Linux archive and buys with the Payment Link of its language', () => {
   for (const { lang, file, buy } of Object.values(PAGES)) {
     const html = read(file);
     assert.match(html, new RegExp(`<html lang="${lang}">`), file);
     assert.ok(html.includes(`href="${DMG}"`), `${file}: download`);
     assert.ok(html.includes(`href="${EXE}"`), `${file}: Windows download`);
+    assert.ok(html.includes(`href="${TGZ}"`), `${file}: Linux download`);
     assert.doesNotMatch(html, /is-soon|Coming soon|近日/, `${file}: Windows is no longer coming soon`);
     const buys = [...html.matchAll(/href="(https:\/\/buy\.stripe\.com\/[^"]+)"/g)].map((m) => m[1]);
     assert.ok(buys.length > 0, `${file}: buy`);
@@ -58,15 +60,32 @@ test('the sales page downloads the Mac DMG and the Windows installer and buys wi
   }
 });
 
-// A Windows visitor must never meet a download button that only fits a Mac.
-test('every Mac download button on the sales page has a Windows one beside it', () => {
+// A Windows or Linux visitor must never meet a download button that only fits a Mac.
+test('every Mac download button on the sales page has a Windows and a Linux one beside it', () => {
   for (const { file } of Object.values(PAGES)) {
     const html = read(file);
     const mac = html.split(`<a class="btn btn-primary" href="${DMG}">`).length - 1;
     const windows = html.split(`<a class="btn btn-primary" href="${EXE}">`).length - 1;
     assert.ok(mac > 0, file);
     assert.equal(windows, mac, file);
+    assert.equal(html.split(`<a class="btn btn-primary" href="${TGZ}">`).length - 1, mac, file);
     assert.ok(!html.includes(`<a class="btn btn-sm" href="${DMG}"`), `${file}: the header button downloads the DMG`);
+  }
+});
+
+// Pasted into a terminal, every line must be one whole command: no line
+// continuation, no command split over two lines.
+test('the sales page gives the Linux install as one command per line', () => {
+  const steps = [
+    'mkdir -p ~/.local/share',
+    `curl -fsSL -o /tmp/sshterm.tar.gz ${TGZ}`,
+    'tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share',
+    '~/.local/share/sshterm-desktop/sshterm-desktop',
+  ];
+  for (const { file } of Object.values(PAGES)) {
+    const html = read(file);
+    assert.match(html, /<details id="linux">/, file);
+    assert.deepEqual([...html.matchAll(/<pre>([^<]*)<\/pre>/g)].map((m) => m[1].split('\n')), [steps], file);
   }
 });
 
@@ -135,7 +154,7 @@ test('the sales page describes the app as JSON-LD with its own URL, description,
     assert.equal(app.url, SITE + url, url);
     assert.equal(app.description, meta(html, 'description'), url);
     assert.equal(app.image, meta(html, 'og:image'), url);
-    assert.deepEqual(app.downloadUrl, [DMG, EXE], url);
+    assert.deepEqual(app.downloadUrl, [DMG, EXE, TGZ], url);
     const body = html.slice(html.indexOf('<body>'));
     assert.ok(body.includes(shown[app.offers.priceCurrency](app.offers.price)), `${url}: ${app.offers.price} ${app.offers.priceCurrency} is not on the page`);
   }

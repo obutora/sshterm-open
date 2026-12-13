@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>SSH Term Desktop（Mac・Windows）｜スマホと PC の AI 作業を、1 画面でまとめて見守る</title>
-<meta name="description" content="Mac・Windows で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは OS の通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。">
+<title>SSH Term Desktop（Mac・Windows・Linux）｜スマホと PC の AI 作業を、1 画面でまとめて見守る</title>
+<meta name="description" content="Mac・Windows・Linux で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。">
 <link rel="canonical" href="https://sshterm.iru-yo.com/ja/desktop">
 <link rel="alternate" hreflang="en" href="https://sshterm.iru-yo.com/desktop">
 <link rel="alternate" hreflang="ja" href="https://sshterm.iru-yo.com/ja/desktop">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://sshterm.iru-yo.com/ja/desktop">
 <meta property="og:site_name" content="SSH Term">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="SSH Term Desktop（Mac・Windows）｜スマホと PC の AI 作業を、1 画面でまとめて見守る">
-<meta property="og:description" content="Mac・Windows で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは OS の通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。">
+<meta property="og:title" content="SSH Term Desktop（Mac・Windows・Linux）｜スマホと PC の AI 作業を、1 画面でまとめて見守る">
+<meta property="og:description" content="Mac・Windows・Linux で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。">
 <meta property="og:image" content="https://sshterm.iru-yo.com/desktop/img/og-ja.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,13 +27,14 @@
   "@type": "SoftwareApplication",
   "name": "SSH Term Desktop",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS 13 以降, Windows 11",
-  "description": "Mac・Windows で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは OS の通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。",
+  "operatingSystem": "macOS 13 以降, Windows 11, Linux（x86_64、glibc 2.39 以降）",
+  "description": "Mac・Windows・Linux で、手元のマシンとリモートサーバーの Claude Code・Codex を 1 つの画面で見守るアプリ。承認待ちは通知で知らせ、スマホで始めたセッションもそのまま開けます。14 日間無料、続けるなら買い切り ¥1,500。",
   "url": "https://sshterm.iru-yo.com/ja/desktop",
   "image": "https://sshterm.iru-yo.com/desktop/img/og-ja.jpg",
   "downloadUrl": [
     "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg",
-    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe"
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz"
   ],
   "offers": { "@type": "Offer", "price": "1500", "priceCurrency": "JPY" }
 }
@@ -76,9 +77,13 @@
             <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Windows で 14 日間 無料で試す</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Linux で 14 日間 無料で試す</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="btn btn-light" href="#price">料金と返金保証を見る</a>
         </div>
-        <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · Windows 11（x64。SmartScreen の確認が出たら「詳細情報」→「実行」） · スマホ版なしでも単体で利用可 · 続けるなら <b>¥1,500</b> 買い切り（月額 0 円）</p>
+        <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · Windows 11（x64。SmartScreen の確認が出たら「詳細情報」→「実行」） · Linux x86_64（glibc 2.39 以降。<a href="#linux">入れ方</a>） · スマホ版なしでも単体で利用可 · 続けるなら <b>¥1,500</b> 買い切り（月額 0 円）</p>
       </div>
 
       <div class="wall">
@@ -290,7 +295,7 @@
             </div>
             <p class="reason-so">↓ だから</p>
             <h3 class="reason-gain"><b>クラウド中継なし・SSH 直結</b>で、仕事の<wbr>リポジトリでも<wbr>安心</h3>
-            <p class="reason-body">リモートホストとの通り道は標準の SSH だけ。間にクラウドサーバーを一切挟まないため、コードや会話が外部に預けられることはありません。パスワードやパスフレーズは macOS キーチェーン等の OS 保管庫に保存され、ライセンスキーもアプリ内で検証します。運営者に確かめるのは、その機械が登録済みかどうかだけです。</p>
+            <p class="reason-body">リモートホストとの通り道は標準の SSH だけ。間にクラウドサーバーを一切挟まないため、コードや会話が外部に預けられることはありません。パスワードやパスフレーズは、Mac と Windows では macOS キーチェーン等の OS 保管庫に保存され（Linux 版は保管庫に保存しません）、ライセンスキーもアプリ内で検証します。運営者に確かめるのは、その機械が登録済みかどうかだけです。</p>
           </div>
           <div class="koma" role="img" aria-label="クラウド中継なし、試用は登録不要、OSキーチェーン保管、メールアドレスは送信なしのチェックリスト">
             <div class="koma-bar"><i></i><i></i><i></i><span>security_check.log</span></div>
@@ -314,7 +319,7 @@
             </div>
             <p class="reason-so">↓ だから</p>
             <h3 class="reason-gain">14&nbsp;日間すべて<wbr>無料で<wbr>試せて、続けるなら <b>¥1,500&nbsp;の<wbr>買い切りだけ</b></h3>
-            <p class="reason-body">最初の 14 日間は登録もカードも不要で、購入後とまったく同じ全機能を試せます。気に入ったときだけ ¥1,500 を一度払えば完了。サブスクは一切なく、1 つの購入でご自身の Mac とWindows PC を 5 台まで使えます。</p>
+            <p class="reason-body">最初の 14 日間は登録もカードも不要で、購入後とまったく同じ全機能を試せます。気に入ったときだけ ¥1,500 を一度払えば完了。サブスクは一切なく、1 つの購入でご自身の Mac・Windows PC・Linux マシンを 5 台まで使えます。</p>
           </div>
           <div class="koma" role="img" aria-label="月額サブスクと買い切り¥1,500の比較図">
             <div class="koma-bar"><i></i><i></i><i></i><span>pricing_model.csv</span></div>
@@ -348,6 +353,10 @@
         </a>
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
           <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Windows で 14 日間 無料で試す</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+          <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Linux で 14 日間 無料で試す</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -461,11 +470,12 @@
           <h3>環境・安心</h3>
           <ul>
             <li><code>~/.ssh/config</code> 自動読込</li>
-            <li>OS キーチェーン / 資格情報マネージャー保管</li>
+            <li>OS キーチェーン / 資格情報マネージャー保管（Mac・Windows）</li>
             <li>カスタムテーマ・背景画像・ウィンドウ透過</li>
             <li>6 言語対応（日・英・韓・中・越）</li>
             <li>macOS 13+（Apple Silicon / Intel）</li>
             <li>Windows 11（x64 · 同じキーで利用可）</li>
+            <li>Linux（x86_64・glibc 2.39 以降 · 同じキーで利用可）</li>
           </ul>
         </div>
       </div>
@@ -484,7 +494,7 @@
             <span class="flow-no">01</span>
             <div class="flow-card">
               <h3>インストーラーを<wbr>ダウンロード<wbr>（無料）</h3>
-              <p>このページのボタンから Mac 用 DMG か Windows 用インストーラーをそのまま取得。メールアドレスの登録やアカウント作成は一切ありません。</p>
+              <p>このページのボタンから Mac 用 DMG・Windows 用インストーラー・Linux 用アーカイブをそのまま取得。メールアドレスの登録やアカウント作成は一切ありません。</p>
             </div>
           </li>
           <li class="flow-step">
@@ -505,7 +515,7 @@
             <span class="flow-no">04</span>
             <div class="flow-card">
               <h3>気に入ったら ¥1,500&nbsp;の<wbr>買い切りで<wbr>購入</h3>
-              <p>続けたいと感じたときだけ Stripe の決済画面で購入。購入完了ページとメールでライセンスキーが届きます。キーを入れて Google か GitHub のアカウントに結べば、ご自身の Mac やWindows PC を 5 台まで使えます。</p>
+              <p>続けたいと感じたときだけ Stripe の決済画面で購入。購入完了ページとメールでライセンスキーが届きます。キーを入れて Google か GitHub のアカウントに結べば、ご自身の Mac・Windows PC・Linux マシンを 5 台まで使えます。</p>
             </div>
           </li>
           <li class="flow-step flow-step-goal">
@@ -543,6 +553,10 @@
               <span class="btn-txt"><small>登録・カード不要</small>Windows で 14 日間 無料で試す</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+              <span class="btn-txt"><small>登録・カード不要</small>Linux で 14 日間 無料で試す</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
             <a class="btn btn-light" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
           </div>
           <p class="cta-meta">サブスクなし・自動課金なし · 購入後 14 日以内は返金対応</p>
@@ -551,13 +565,13 @@
         <ul class="price-list">
           <li><b>試用中も、買ったあとと同じ全機能が使えます。</b>14 日を過ぎるとライセンスキーを入れるまでアプリは使えなくなりますが、自動課金はなく、ホストで動いている agent と保持シェルは止まりません。</li>
           <li><b>購入から 14 日以内なら返金します。</b>買ったときのメールアドレスから<a href="/ja/contact">お問い合わせ</a>ください。返金した購入のライセンスキーは、アプリが次に返金した購入の一覧を取ったときから使えなくなります。詳しくは<a href="/ja/terms">利用規約</a>をご覧ください。</li>
-          <li><b>1 つの購入で、本人の Mac と Windows を 5 台まで。</b>最初に 1 回、Google か GitHub のアカウントに結びます。仕事用・自宅用どちらの機械でも使え、Windows 11（x64）にも対応します。登録した機械はいつでも外せ、30 日使わなかった機械は数えなくなります。キーは購入後の画面に出し、メールでも送ります。</li>
+          <li><b>1 つの購入で、本人の Mac・Windows・Linux を 5 台まで。</b>最初に 1 回、Google か GitHub のアカウントに結びます。仕事用・自宅用どちらの機械でも使え、Windows 11（x64）と Linux（x86_64）にも対応します。登録した機械はいつでも外せ、30 日使わなかった機械は数えなくなります。キーは購入後の画面に出し、メールでも送ります。</li>
           <li><b>スマホ版とは別の購入です。</b>スマホ版（iPhone・iPad・Android の <a href="/app">SSH Term</a>）を買っていても、デスクトップ版にはライセンスキーが必要です。</li>
           <li><b>メールアドレスは、どこにも送りません。</b>キーはアプリの中で確かめます。起動のときに最大 1 日 1 回、その機械が登録済みかを運営者に確かめ、このサイトから返金した購入の一覧を取ります。詳しくは<a href="/ja/privacy">プライバシーポリシー</a>をご覧ください。</li>
         </ul>
       </div>
 
-      <p class="price-fine">ほかの通貨では、決済の画面にその国の通貨での値段が出ます（Stripe の Adaptive Pricing）。決済は Stripe の画面で行い、販売者は Link（Stripe の決済サービス）です。対応環境：macOS 13 以降（Apple Silicon・Intel）、Windows 11（x64。管理者の権限なしでユーザーごとに入り、自動で更新）。アプリの言語：English、日本語、한국어、简体中文、繁體中文、Tiếng Việt。</p>
+      <p class="price-fine">ほかの通貨では、決済の画面にその国の通貨での値段が出ます（Stripe の Adaptive Pricing）。決済は Stripe の画面で行い、販売者は Link（Stripe の決済サービス）です。対応環境：macOS 13 以降（Apple Silicon・Intel）、Windows 11（x64。管理者の権限なしでユーザーごとに入り、自動で更新）、Linux（x86_64、glibc 2.39 以降、Wayland・X11。Linux 版にないものは FAQ に）。アプリの言語：English、日本語、한국어、简体中文、繁體中文、Tiếng Việt。</p>
     </div>
   </section>
 
@@ -582,7 +596,7 @@
         </details>
         <details>
           <summary>仕事用の Mac と自宅の Mac など、複数台で使えますか？</summary>
-          <p>はい。1 つの購入で、購入したご本人の Mac と Windows PC を同時に 5 台まで使えます。</p>
+          <p>はい。1 つの購入で、購入したご本人の Mac・Windows PC・Linux マシンを同時に 5 台まで使えます。</p>
         </details>
         <details>
           <summary>スマホ版と Mac で、同じ agent を同時に開いても大丈夫ですか？</summary>
@@ -596,6 +610,15 @@
           <summary>Windows にはどう入れますか？</summary>
           <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">SSHTermDesktop-Setup.exe</a> を落として実行します（Windows 11・x64）。「Windows によって PC が保護されました」と出たら「詳細情報」→「実行」を選んでください。管理者の権限なしでユーザーごとに入り、自動で更新されます。ライセンスキーは Mac と同じものを使えます。</p>
         </details>
+        <details id="linux">
+          <summary>Linux にはどう入れますか？</summary>
+          <p>x86_64 の Linux で、glibc 2.39 以降（たとえば Ubuntu 24.04 以降・Fedora 40 以降・Arch 系）が要ります。Wayland と X11 のどちらでも動きます。端末で、次を 1 行ずつ実行してください。</p>
+          <pre>mkdir -p ~/.local/share
+curl -fsSL -o /tmp/sshterm.tar.gz https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz
+tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
+~/.local/share/sshterm-desktop/sshterm-desktop</pre>
+          <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">アーカイブ</a>は <code>~/.local/share/sshterm-desktop/</code> に展開され、本体の <code>sshterm-desktop</code> と <code>stagent</code> が並びます。最後の行でアプリが起動します。Linux 版は自動では更新されません（新しい版は、アプリが動いていればコマンドパレットの「終了」で終えてから、同じ手順で上書きして起動します）。メニューバーや通知領域のアイコン、ログイン時の起動、パスワードの OS の保管庫への保存もありません。ライセンスキーは Mac・Windows と同じものを使えます。購入後は、購入完了ページかメールのキーをコピーして、アプリの「ライセンスキー」の欄に貼り付けてください。</p>
+        </details>
         <details>
           <summary>ライセンスキーをなくしたり、返金したいときは？</summary>
           <p>キーをなくしたときは<a href="/ja/desktop/resend">送り直しのページ</a>から購入時のメールアドレスへ再送できます。購入から 14 日以内の返金は<a href="/ja/contact">お問い合わせ</a>からご連絡ください。</p>
@@ -608,7 +631,7 @@
     <div class="wrap">
       <div class="closing-card">
         <h2>次に AI が<wbr>承認を<wbr>待つ<wbr>瞬間から、 <span class="soft">開発の<wbr>テンポが<wbr>変わります。</span></h2>
-        <p class="lead">登録もカードも不要。まずは 14 日間、いつもの Mac や Windows PC で試してみてください。</p>
+        <p class="lead">登録もカードも不要。まずは 14 日間、いつもの Mac や Windows PC、Linux マシンで試してみてください。</p>
         <div class="cta cta-center">
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
             <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Mac で 14 日間 無料で試す</span>
@@ -618,9 +641,13 @@
             <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Windows で 14 日間 無料で試す</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span class="btn-txt"><small>登録・カード不要 · 自動課金なし</small>Linux で 14 日間 無料で試す</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="btn btn-light" href="https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja">¥1,500 で購入する</a>
         </div>
-        <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · Windows 11（x64） · 買い切り ¥1,500（5 台まで） · 14 日以内返金対応</p>
+        <p class="cta-meta">macOS 13 以降（Apple Silicon / Intel） · Windows 11（x64） · Linux（x86_64） · 買い切り ¥1,500（5 台まで） · 14 日以内返金対応</p>
       </div>
     </div>
   </section>

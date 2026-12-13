@@ -229,7 +229,7 @@ policy link to it from their foot.
 ## The SSH Term Desktop sales page
 
 `https://sshterm.iru-yo.com/desktop` (English) and `/ja/desktop` (Japanese)
-sell SSH Term Desktop, the Mac and Windows app. They speak to the broad
+sell SSH Term Desktop, the Mac, Windows and Linux app. They speak to the broad
 majority of developers running Claude Code, Codex, and other coding agents
 (whether standalone on Mac or alongside the mobile app): monitor local and
 remote agents in one window with OS approval notifications, chat view, split
@@ -239,7 +239,7 @@ Mac+phone visual, 4-pillar overview, 5 problem->benefit reasons with CSS
 diagrams, mid-page CTA, 4 Before/After use cases, a 3-column feature list,
 5-step onboarding flow, price & risk-free guarantees (¥1,500 / $9.99
 one-time, 14-day trial, 14-day refunds, one purchase for up to 5 of the
-buyer's own Macs and Windows PCs once linked to a Google or GitHub account,
+buyer's own Macs, Windows PCs and Linux machines once linked to a Google or GitHub account,
 separate from the mobile app), FAQ, closing
 CTA, and a floating trial button on narrow screens.
 
@@ -266,11 +266,11 @@ images (`/desktop/img/*`), `public/sitemap.xml` lists the two and
 `hreflang` alternates, and has `og:` and `twitter:` tags for link previews:
 the card image is `desktop/img/og-en.jpg` / `og-ja.jpg` (1200×630, the hero's
 `mac-chat-*.webp` on the page's ground `#111318`; make them again when that
-screen changes). The meta description says what the app is, for Mac and
-Windows, and the price, within about 160 characters (English) or 130
+screen changes). The meta description says what the app is, for Mac,
+Windows and Linux, and the price, within about 160 characters (English) or 130
 (Japanese), which is what a result shows. A `SoftwareApplication` JSON-LD
 block says the same in a form search engines read: the name, the systems,
-the page's own URL, description and card image, the two downloads and the
+the page's own URL, description and card image, the three downloads and the
 price shown on the page ($9.99 / ¥1,500); change it with the page. The pages
 for mobile users (`/desktop/from-mobile`), the purchase-complete and the
 resend pages stay `noindex`. `public/_redirects` sends the bare host to the
@@ -283,8 +283,15 @@ the release workflow uploads that unchanging name alongside the versioned DMG
 for every general release (1.0.0 on), and `latest` skips prereleases. The
 Windows buttons download
 `https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe`
-(an unsigned Velopack installer, so the pages say how to get past SmartScreen);
-the license key covers it too. "Buy" is the live Managed Payments Payment Link for the
+(an unsigned Velopack installer, so the pages say how to get past SmartScreen),
+and beside each of them a Linux button downloads
+`https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz`
+(x86_64, glibc 2.39 or later). The FAQ entry `#linux` gives the four commands that
+install and start it, one command per line in a `<pre>` that never wraps, and
+what the Linux version lacks (updating itself, a tray icon, launch at login,
+keeping passwords in an OS keychain); the purchase-complete page tells Linux
+users to paste the key, since `sshterm-desktop://` does not open there.
+The license key covers both. "Buy" is the live Managed Payments Payment Link for the
 page's language (`?locale=en` / `?locale=ja`); it comes back to
 `/desktop/purchased` or `/ja/desktop/purchased` with the Checkout Session's id
 (`workers/license` in obutora/agent-orchestra makes the key from it).
