@@ -1,10 +1,12 @@
 // The SSH Term Desktop sales page (/desktop, /ja/desktop): it must work under
-// the site's CSP (no script, no inline style, only the site's own images) and
-// keep the live download and Payment Links of its language.
+// the site's CSP (no script, no inline style, only the site's own images),
+// keep the live download and Payment Links of its language, and be findable:
+// indexable, canonical, in the sitemap, with a card for link previews.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { headersFor } from './headers.js';
 
 const path = (p) => new URL(`../public/${p}`, import.meta.url);
 const read = (p) => readFileSync(path(p), 'utf8');
@@ -75,4 +77,44 @@ test('every in-page anchor on the sales page points to an existing id', () => {
       assert.ok(ids.has(target), `${file}: missing #${target}`);
     }
   }
+});
+
+// Search engines and link previews: /desktop and /ja/desktop only. The pages
+// for mobile users, the purchase-complete and the resend pages stay noindex.
+const SITE = 'https://sshterm.iru-yo.com';
+const SEARCHABLE = { en: '/desktop', ja: '/ja/desktop' };
+const meta = (html, key) => html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)">`))?.[1];
+
+test('_headers lets search engines index the sales page and its images, and no other page under /desktop', () => {
+  for (const p of [...Object.values(SEARCHABLE), '/desktop/img/og-en.jpg']) {
+    const headers = headersFor(p);
+    assert.equal(headers.has('x-robots-tag'), false, p);
+    assert.match(headers.get('content-security-policy'), /^default-src 'none'; script-src 'self';/, p);
+  }
+  for (const p of ['/desktop/from-mobile', '/ja/desktop/from-mobile', '/desktop/purchased', '/ja/desktop/purchased', '/desktop/resend', '/ja/desktop/resend']) {
+    assert.equal(headersFor(p).get('x-robots-tag'), 'noindex', p);
+  }
+});
+
+test('the sales page names itself as canonical, both languages as alternates, and a card image that exists', () => {
+  for (const [lang, url] of Object.entries(SEARCHABLE)) {
+    const html = read(PAGES[lang].file);
+    const self = SITE + url;
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]), [self], url);
+    const alternates = Object.fromEntries(
+      [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+    assert.deepEqual(alternates, { en: SITE + SEARCHABLE.en, ja: SITE + SEARCHABLE.ja, 'x-default': SITE + SEARCHABLE.en }, url);
+    assert.equal(meta(html, 'og:url'), self, url);
+    assert.equal(meta(html, 'og:title'), html.match(/<title>(.*)<\/title>/)[1], url);
+    assert.equal(meta(html, 'og:description'), meta(html, 'description'), url);
+    const image = meta(html, 'og:image');
+    assert.ok(image.startsWith(`${SITE}/desktop/img/`), `${url}: ${image}`);
+    assert.ok(existsSync(path(image.slice(SITE.length + 1))), `${url}: ${image} is missing`);
+  }
+});
+
+test('sitemap.xml lists the sales page of each language, and robots.txt points to it', () => {
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, Object.values(SEARCHABLE).map((url) => SITE + url));
+  assert.match(read('robots.txt'), /^Sitemap: https:\/\/sshterm\.iru-yo\.com\/sitemap\.xml$/m);
 });

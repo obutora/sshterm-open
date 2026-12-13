@@ -168,7 +168,8 @@ its `main` changes.
   the site's own JS, CSS and SVG, and its icon.
 - `/themes/sitemap.xml` lists the gallery, and `robots.txt` points to it.
   `_headers` removes `X-Robots-Tag: noindex` from `/themes` and `/themes/*`
-  only; the CSP is the same as everywhere.
+  (and from the SSH Term Desktop sales page, below); the CSP is the same as
+  everywhere.
 - A theme taken down from sshterm-themes leaves the site at the next build.
   Themes already imported and theme links already shared stay: a link
   carries the whole theme. The list says so; each theme's page links to how
@@ -255,6 +256,20 @@ headings, buttons and case labels break only at spaces, punctuation and the
 `<wbr>` between phrases (`word-break: keep-all`; `auto-phrase` is
 Chrome-only), so a new or reworded heading needs its own `<wbr>`s, and
 `&nbsp;` keeps a number with its counter (`14&nbsp;日間`).
+
+The two pages are for search engines, like the theme gallery: `_headers`
+removes `X-Robots-Tag: noindex` from `/desktop`, `/ja/desktop` and their
+images (`/desktop/img/*`), `public/sitemap.xml` lists the two and
+`robots.txt` points to it. Each names itself as `canonical` (so a link with
+`?utm_…` counts for the page), both languages and `x-default` (English) as
+`hreflang` alternates, and has `og:` and `twitter:` tags for link previews:
+the card image is `desktop/img/og-en.jpg` / `og-ja.jpg` (1200×630, the hero's
+`mac-chat-*.webp` on the page's ground `#111318`; make them again when that
+screen changes). The meta description says what the app is, for Mac and
+Windows, and the price, within about 160 characters (English) or 130
+(Japanese), which is what a result shows. The pages for mobile users
+(`/desktop/from-mobile`), the purchase-complete and the resend pages stay
+`noindex`.
 
 Every "Try it free" / 無料で試す button is the Mac download,
 `https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg`:

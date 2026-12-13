@@ -4,7 +4,8 @@
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
 
-# The theme gallery is for search engines; every other page stays noindex.
+# The theme gallery and the SSH Term Desktop sales page (with its images) are
+# for search engines; every other page stays noindex.
 # Pages applies the matching blocks in order, so these remove the header /* set.
 /themes
   ! X-Robots-Tag
@@ -15,6 +16,15 @@
 /themes/schema/*
   Content-Type: application/schema+json
   Access-Control-Allow-Origin: *
+
+/desktop
+  ! X-Robots-Tag
+
+/ja/desktop
+  ! X-Robots-Tag
+
+/desktop/img/*
+  ! X-Robots-Tag
 
 # The purchase-complete pages call the license Worker on the same origin
 # (POST /api/license); no other page may connect anywhere.
