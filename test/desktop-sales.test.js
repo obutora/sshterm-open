@@ -20,9 +20,12 @@ const PAGES = {
   jaFromMobile: { lang: 'ja', file: 'ja/desktop/from-mobile.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
 };
 
-test('the sales page has no script and no inline style, so the CSP lets it render', () => {
+// The JSON-LD block is data the browser never runs, so the CSP does not apply to it.
+const JSON_LD = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+
+test('the sales page has no script that runs and no inline style, so the CSP lets it render', () => {
   for (const { file } of Object.values(PAGES)) {
-    assert.doesNotMatch(read(file), /<script|<style|\sstyle=|\son\w+=/, file);
+    assert.doesNotMatch(read(file).replace(JSON_LD, ''), /<script|<style|\sstyle=|\son\w+=/, file);
   }
 });
 
@@ -117,4 +120,32 @@ test('sitemap.xml lists the sales page of each language, and robots.txt points t
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs, Object.values(SEARCHABLE).map((url) => SITE + url));
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/sshterm\.iru-yo\.com\/sitemap\.xml$/m);
+});
+
+// What the structured data says must be what the page says: a price that
+// differs from the one shown is against the search engines' rules.
+test('the sales page describes the app as JSON-LD with its own URL, description, card image and shown price', () => {
+  const shown = { USD: (price) => `$${price}`, JPY: (price) => `¥${Number(price).toLocaleString('en-US')}` };
+  for (const [lang, url] of Object.entries(SEARCHABLE)) {
+    const html = read(PAGES[lang].file);
+    const blocks = [...html.matchAll(JSON_LD)].map((m) => JSON.parse(m[1]));
+    assert.equal(blocks.length, 1, url);
+    const [app] = blocks;
+    assert.equal(app['@type'], 'SoftwareApplication', url);
+    assert.equal(app.url, SITE + url, url);
+    assert.equal(app.description, meta(html, 'description'), url);
+    assert.equal(app.image, meta(html, 'og:image'), url);
+    assert.deepEqual(app.downloadUrl, [DMG, EXE], url);
+    const body = html.slice(html.indexOf('<body>'));
+    assert.ok(body.includes(shown[app.offers.priceCurrency](app.offers.price)), `${url}: ${app.offers.price} ${app.offers.priceCurrency} is not on the page`);
+  }
+  for (const file of [PAGES.enFromMobile.file, PAGES.jaFromMobile.file]) {
+    assert.equal([...read(file).matchAll(JSON_LD)].length, 0, file);
+  }
+});
+
+test('_redirects sends the bare host to the sales page of each language', () => {
+  const rules = read('_redirects').trim().split('\n').map((line) => line.split(/\s+/));
+  assert.deepEqual(rules, [['/', '/desktop', '302'], ['/ja', '/ja/desktop', '302'], ['/ja/', '/ja/desktop', '302']]);
+  for (const [, to] of rules) assert.ok(Object.values(SEARCHABLE).includes(to), to);
 });
