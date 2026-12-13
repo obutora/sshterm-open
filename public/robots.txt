@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sshterm.iru-yo.com/themes/sitemap.xml
+Sitemap: https://sshterm.iru-yo.com/sitemap.xml
