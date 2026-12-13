@@ -243,7 +243,8 @@ buyer's own Macs and Windows PCs once linked to a Google or GitHub account,
 separate from the mobile app), FAQ, closing
 CTA, and a floating trial button on narrow screens.
 
-Plain HTML with no script, on their own `sales.css` (the app's dark terminal
+Plain HTML with no script that runs (the one `<script>` is the JSON-LD data
+block, below), on their own `sales.css` (the app's dark terminal
 ground, one mint for every button). The screens in `desktop/img/` are real
 UI with made-up data, in each language: the phone ones are the mobile app's
 store shots (its own widgets; the host card rendered with the user `dev`);
@@ -267,9 +268,14 @@ the card image is `desktop/img/og-en.jpg` / `og-ja.jpg` (1200×630, the hero's
 `mac-chat-*.webp` on the page's ground `#111318`; make them again when that
 screen changes). The meta description says what the app is, for Mac and
 Windows, and the price, within about 160 characters (English) or 130
-(Japanese), which is what a result shows. The pages for mobile users
-(`/desktop/from-mobile`), the purchase-complete and the resend pages stay
-`noindex`.
+(Japanese), which is what a result shows. A `SoftwareApplication` JSON-LD
+block says the same in a form search engines read: the name, the systems,
+the page's own URL, description and card image, the two downloads and the
+price shown on the page ($9.99 / ¥1,500); change it with the page. The pages
+for mobile users (`/desktop/from-mobile`), the purchase-complete and the
+resend pages stay `noindex`. `public/_redirects` sends the bare host to the
+sales page (`/` to `/desktop`, `/ja` and `/ja/` to `/ja/desktop`, all 302),
+which answered 404 before.
 
 Every "Try it free" / 無料で試す button is the Mac download,
 `https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg`:
