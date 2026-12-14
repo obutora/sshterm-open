@@ -303,10 +303,15 @@ page's language (`?locale=en` / `?locale=ja`); it comes back to
 to, with `?session_id=cs_…`. `purchased.js` sends that id and the page's
 language to the license Worker on the same origin (`POST /api/license`, in
 `obutora/agent-orchestra` at `_OUTPUT_APPS/ssh-term/workers/license/`),
-which checks the payment with Stripe, returns the license key and emails
-the same key in that language. The page shows the key with a copy button
-and an "Open in SSH Term Desktop" button with the key's link
+which checks the payment with Stripe and returns the license key (the
+Worker's Stripe webhook emails the same key). The page shows the key with a
+copy button and an "Open in SSH Term Desktop" button with the key's link
 (`sshterm-desktop://license/<key>`, and nothing else is ever put on it).
+Within a day of the purchase the Worker also returns the address the key
+email goes to, and the page names it and says to keep the key if that address
+is wrong, since the email, a resend and a relink code all go there
+(obutora/agent-orchestra#2304); after that the page says only that the key
+was emailed, so an old URL from the history no longer shows the address.
 The same session always gives the same key, so a reload shows it again.
 An unpaid session, a missing id and a failure each say so and show no key.
 The page stores nothing. `_headers` adds `connect-src 'self'` to the CSP of
