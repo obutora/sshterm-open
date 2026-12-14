@@ -39,6 +39,13 @@
   cursor: pointer;
 }
 
+/* The purchase-complete page names the address the key went to; a long one
+   breaks rather than running off a narrow screen. */
+
+#status {
+  overflow-wrap: break-word;
+}
+
 /* The resend page (/desktop/resend): the email field and the send button. */
 
 .license input[type="email"] {

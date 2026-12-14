@@ -58,6 +58,22 @@ test('the Japanese page asks for the Japanese email', async () => {
   assert.equal(ids.status.textContent, STRINGS.ja.done);
 });
 
+test('the status names the address the key email went to, when the Worker gives one', async () => {
+  for (const lang of ['en', 'ja']) {
+    for (const email of ['buyer@example.com', 'a$&b$1@example.com']) {
+      const { env, ids } = fakePage(lang, `?session_id=${SID}`, { status: 200, body: { key: KEY, link: LINK, email } });
+      await run(env);
+      assert.equal(ids.result.hidden, false, `${lang} ${email}`);
+      assert.ok(ids.status.textContent.includes(email), `${lang} ${email}`);
+    }
+    for (const email of [undefined, '', 42]) {
+      const { env, ids } = fakePage(lang, `?session_id=${SID}`, { status: 200, body: { key: KEY, link: LINK, email } });
+      await run(env);
+      assert.equal(ids.status.textContent, STRINGS[lang].done, `${lang} ${email}`);
+    }
+  }
+});
+
 test('only an sshterm-desktop link is ever put on the button', async () => {
   const { env, ids } = fakePage('en', `?session_id=${SID}`, { status: 200, body: { key: KEY, link: 'javascript:alert(1)' } });
   await run(env);
