@@ -24,16 +24,21 @@ function reset() {
   showProposal();
 }
 
+function focusControl(control) {
+  control.focus({ preventScroll: true });
+  control.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
+
 function respond(approved) {
   const limit = Number(timeout.value);
   decision.hidden = true;
   outcome.hidden = false;
-  again.focus({ preventScroll: true });
   if (!approved) {
     demo.dataset.state = 'denied';
     status.textContent = text('拒否', 'Denied');
     find('.reply').textContent = text('あなた › 拒否', 'You › Denied');
     result.textContent = text('変更せずに終了しました。待ち時間は 3 秒のままです。', 'No changes applied. Timeout remains 3 seconds.');
+    focusControl(again);
     return;
   }
 
@@ -41,6 +46,7 @@ function respond(approved) {
   status.textContent = text('実行中', 'Running');
   find('.reply').textContent = text(`あなた › ${limit / 1000} 秒で許可`, `You › Approved ${limit / 1000} s`);
   result.textContent = text('api.ts を更新。応答をテスト中…', 'Updated api.ts. Testing response…');
+  focusControl(again);
   // Simulate the same response time for each run, without making a request.
   timer = setTimeout(() => {
     const passed = limit >= responseMs;
@@ -57,7 +63,7 @@ find('.approve').addEventListener('click', () => respond(true));
 find('.deny').addEventListener('click', () => respond(false));
 again.addEventListener('click', () => {
   reset();
-  timeout.focus({ preventScroll: true });
+  focusControl(timeout);
 });
 reset();
 demo.hidden = false;

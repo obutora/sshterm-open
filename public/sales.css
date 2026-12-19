@@ -353,6 +353,7 @@ h3 { font-size: 19px; line-height: 1.48; }
 .decision:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .decision label { margin-right: auto; }
 .sandbox :is(button, select) {
+  scroll-margin-block: 96px 120px;
   padding: 8px 14px;
   min-height: 44px;
   background: #242d39;
