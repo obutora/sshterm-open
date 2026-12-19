@@ -66,27 +66,49 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="nb">Running AI across phone and PC—</span><span class="nb">losing track of what’s going on?</span> <span class="soft">Put it all in one window.</span></h1>
-        <p class="lead">SSH Term Desktop puts every Claude Code and Codex session—on your local machine, remote servers, and started from your phone—into one clear window. Agents waiting for approval rise to the top with OS notifications, so you can pick up right where you left off from either device.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Mac</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-light" href="#price">See price &amp; guarantee</a>
-        </div>
-        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64; if SmartScreen warns, choose “More info” → “Run anyway”) · Linux x86_64 (glibc 2.39+; <a href="#linux">install steps</a>) · Works standalone without the mobile app · Then <b>$9.99</b> once ($0/month)</p>
+        <h1>See who needs you.<br><span>Reply from either device.</span></h1>
+        <p class="lead">Bring local and remote Claude Code and Codex sessions into one window. See pending approvals first and reply from your computer or phone.</p>
       </div>
 
-      <div class="wall">
+      <script type="module" src="/desktop/demo.js"></script>
+      <fieldset class="tour">
+        <legend>Explore the app</legend>
+        <input type="radio" name="view" id="view-0"><label for="view-0">Find requests</label>
+        <input type="radio" name="view" id="view-1" checked><label for="view-1">Reply</label>
+        <input type="radio" name="view" id="view-2"><label for="view-2">Check edits</label>
+        <div class="wall">
+          <section class="sandbox" aria-label="Approval demo" hidden>
+            <p>Interactive demo · No server connection</p>
+            <div class="console">
+              <div class="session-rail">
+                <b>SSH Term Desktop</b>
+                <div class="current">build-linux <span role="status"></span></div>
+                <div>web-app <span>Running</span></div>
+                <div>infra <span>Done</span></div>
+              </div>
+              <div class="conversation">
+                <div class="prompt">dev@build-linux <span>~/payment</span></div>
+                <p>The API took 4 seconds to respond and timed out after 3. Change the timeout?</p>
+                <div class="patch">
+                  <b>src/payment/api.ts</b>
+                  <code>− const timeout = 3000;</code>
+                  <code>+ const timeout = <span>5000</span>;</code>
+                </div>
+                <div class="decision">
+                  <label>Timeout <select><option value="2000">2 s</option><option value="4000">4 s</option><option value="5000" selected>5 s</option><option value="10000">10 s</option></select></label>
+                  <button class="approve">Approve & test</button>
+                  <button class="deny">Deny</button>
+                </div>
+                <div class="outcome" hidden>
+                  <p class="reply"></p>
+                  <p class="result" role="status"></p>
+                  <button class="again">Try again</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <a class="preview requests" href="/desktop/img/mac-list-en.webp"><img src="/desktop/img/mac-list-en.webp" width="636" height="420" alt="Enlarge the session list with pending approvals first"></a>
+          <a class="preview edits" href="/desktop/img/mac-filer-en.webp"><img src="/desktop/img/mac-filer-en.webp" width="1284" height="544" alt="Enlarge the changed line in api.ts over SFTP"></a>
         <div class="devices" role="img" aria-label="The same Claude Code session open in SSH Term Desktop on Mac and SSH Term on a phone">
           <div class="device-mac">
             <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
@@ -106,7 +128,27 @@
           </div>
         </div>
       </div>
+      </fieldset>
       <p class="shot-note">Screens are from the apps themselves, with sample data.</p>
+      <div class="hero-copy">
+        <p class="cta-kicker">14 days free · No sign-up, card or automatic billing</p>
+        <div class="cta cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>Try on Mac</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>Try on Windows</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>Try on Linux</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="#price">See price &amp; guarantee</a>
+        </div>
+        <p class="cta-meta">macOS 13+ (Apple Silicon &amp; Intel) · Windows 11 (x64; if SmartScreen warns, choose “More info” → “Run anyway”) · Linux x86_64 (glibc 2.39+; <a href="#linux">install steps</a>) · Works standalone without the mobile app · Then <b>$9.99</b> once ($0/month)</p>
+      </div>
     </div>
   </section>
 
@@ -348,15 +390,15 @@
       <p class="lead">Claude Code and Codex, free for 14 days. No sign-up, no card, up and running in 3 minutes.</p>
       <div class="cta cta-center">
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
-          <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Mac</span>
+          <span>Try on Mac</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
-          <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
+          <span>Try on Windows</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
-          <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
+          <span>Try on Linux</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -546,15 +588,15 @@
           </div>
           <div class="cta">
             <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
-              <span class="btn-txt"><small>No sign-up · No card</small>Try free for 14 days on Mac</span>
+              <span>Try on Mac</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
-              <span class="btn-txt"><small>No sign-up · No card</small>Try free for 14 days on Windows</span>
+              <span>Try on Windows</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
-              <span class="btn-txt"><small>No sign-up · No card</small>Try free for 14 days on Linux</span>
+              <span>Try on Linux</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en">Buy for $9.99</a>
@@ -634,15 +676,15 @@ tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
         <p class="lead">No sign-up, no credit card. Try SSH Term Desktop free on your Mac, Windows PC or Linux machine for 14 days.</p>
         <div class="cta cta-center">
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Mac</span>
+            <span>Try on Mac</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Windows</span>
+            <span>Try on Windows</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
-            <span class="btn-txt"><small>No sign-up · No card · No auto-billing</small>Try free for 14 days on Linux</span>
+            <span>Try on Linux</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en">Buy for $9.99</a>

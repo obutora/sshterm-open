@@ -66,28 +66,49 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="nb">スマホと PC の<wbr>AI 作業、</span><span class="nb">混乱しませんか？</span> <span class="soft nb">1&nbsp;画面に<wbr>まとめましょう。</span></h1>
-        <p class="lead">手元のマシンもサーバーも、スマホの続きも 1 画面に。承認待ちは先頭に集まり、OS 通知で即わかります。</p>
-        <p class="cta-kicker">登録・カード不要 · 14 日間すべて無料 · 自動課金なし</p>
-        <div class="cta cta-compact">
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
-            <span>Mac で試す</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
-            <span>Windows で試す</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
-            <span>Linux で試す</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-light" href="#price">料金と保証</a>
-        </div>
-        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64（<a href="#linux">入れ方</a>） · 単体利用可 · 続けるなら買い切り <b>¥1,500</b>（月額 0 円）</p>
+        <h1>AI の承認待ちを、<br><span>ひと目で。</span></h1>
+        <p class="lead">Claude Code と Codex の作業を、手元の PC も SSH 接続先もまとめて表示。スマホで始めたセッションにも、そのまま返信できます。</p>
       </div>
 
-      <div class="wall">
+      <script type="module" src="/desktop/demo.js"></script>
+      <fieldset class="tour">
+        <legend>操作と画面を見る</legend>
+        <input type="radio" name="view" id="view-0"><label for="view-0">承認待ち</label>
+        <input type="radio" name="view" id="view-1" checked><label for="view-1">返信</label>
+        <input type="radio" name="view" id="view-2"><label for="view-2">変更確認</label>
+        <div class="wall">
+          <section class="sandbox" aria-label="承認の操作デモ" hidden>
+            <p>操作デモ · 実際のサーバーには接続しません</p>
+            <div class="console">
+              <div class="session-rail">
+                <b>SSH Term Desktop</b>
+                <div class="current">build-linux <span role="status"></span></div>
+                <div>web-app <span>実行中</span></div>
+                <div>infra <span>完了</span></div>
+              </div>
+              <div class="conversation">
+                <div class="prompt">dev@build-linux <span>~/payment</span></div>
+                <p>API の応答に 4 秒かかり、3 秒でタイムアウトしました。待ち時間を変更しますか？</p>
+                <div class="patch">
+                  <b>src/payment/api.ts</b>
+                  <code>− const timeout = 3000;</code>
+                  <code>+ const timeout = <span>5000</span>;</code>
+                </div>
+                <div class="decision">
+                  <label>待ち時間 <select><option value="2000">2 秒</option><option value="4000">4 秒</option><option value="5000" selected>5 秒</option><option value="10000">10 秒</option></select></label>
+                  <button class="approve">許可して試す</button>
+                  <button class="deny">拒否</button>
+                </div>
+                <div class="outcome" hidden>
+                  <p class="reply"></p>
+                  <p class="result" role="status"></p>
+                  <button class="again">もう一度試す</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <a class="preview requests" href="/desktop/img/mac-list-ja.webp"><img src="/desktop/img/mac-list-ja.webp" width="636" height="420" alt="承認待ちが先頭に並ぶ一覧を拡大"></a>
+          <a class="preview edits" href="/desktop/img/mac-filer-ja.webp"><img src="/desktop/img/mac-filer-ja.webp" width="1284" height="544" alt="SFTP で開いた api.ts の変更行を拡大"></a>
         <div class="devices" role="img" aria-label="Mac の SSH Term Desktop とスマホ版 SSH Term で、同じ Claude Code のセッションを開いている画面">
           <div class="device-mac">
             <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
@@ -107,7 +128,27 @@
           </div>
         </div>
       </div>
+      </fieldset>
       <p class="shot-note">実際のアプリ画面（データは見本）</p>
+      <div class="hero-copy">
+        <p class="cta-kicker">登録・カード不要 · 14 日間すべて無料 · 自動課金なし</p>
+        <div class="cta cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>Mac で試す</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>Windows で試す</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>Linux で試す</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="#price">料金と保証</a>
+        </div>
+        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64（<a href="#linux">入れ方</a>） · 単体利用可 · 続けるなら買い切り <b>¥1,500</b>（月額 0 円）</p>
+      </div>
     </div>
   </section>
 
