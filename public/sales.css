@@ -297,6 +297,7 @@ h3 { font-size: 19px; line-height: 1.48; }
 .hero-copy { max-width: 900px; margin: auto; text-align: center; }
 .hero h1 { color: var(--text); font-size: clamp(30px, 5vw, 70px); line-height: 1.16; }
 .hero h1 > span { color: var(--accent); }
+:lang(ja) .hero h1 { font-size: min(7.2vw, 5vw + 8px, 70px); }
 .hero .lead { margin-inline: auto; }
 .hero .cta { justify-content: center; }
 .hero .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
