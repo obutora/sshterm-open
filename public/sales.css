@@ -304,11 +304,13 @@ h3 { font-size: 19px; line-height: 1.48; }
 /* Local approval sandbox */
 .sandbox {
   max-width: 1000px;
-  margin: 32px auto 48px;
+  margin: 0 auto 32px;
   text-align: center;
 }
-.sandbox h2 { font-size: 20px; }
-.sandbox > p { font-size: 14px; color: var(--muted); }
+.sandbox > p { font-size: 14px; color: var(--text); }
+.tour .sandbox { display: none; }
+#view-0:checked ~ .wall .sandbox:not([hidden]) { display: block; }
+.tour:has(#view-0:checked):has(.sandbox:not([hidden])) + .shot-note { display: none; }
 .console {
   display: grid;
   grid-template-columns: 26% 1fr;
@@ -393,6 +395,8 @@ h3 { font-size: 19px; line-height: 1.48; }
   .session-rail { padding: 8px; }
   .session-rail b, .session-rail div:not(.current) { display: none; }
   .decision label { width: 100%; }
+  .sandbox { margin-inline: -8px; }
+  .sandbox button { padding-inline: 10px; }
   .prompt, .patch { font-size: 13px; }
   .conversation { font-size: 15px; }
 }
@@ -427,7 +431,7 @@ h3 { font-size: 19px; line-height: 1.48; }
 }
 .preview, .tour .devices { display: none; }
 #view-1:checked ~ .wall .devices { display: grid; }
-#view-0:checked ~ .wall .requests,
+#view-0:checked ~ .wall .sandbox[hidden] ~ .requests,
 #view-2:checked ~ .wall .edits {
   display: grid;
   place-items: center;
