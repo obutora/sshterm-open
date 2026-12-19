@@ -382,12 +382,11 @@ h3 { font-size: 19px; line-height: 1.48; }
     margin-top: 8px;
     height: 3px;
     background: var(--accent);
-    transform-origin: left;
-    animation: test-progress 4s linear both;
+    width: 32%;
+    animation: test-activity 900ms ease-in-out alternate infinite;
   }
-  .sandbox:has(option[value="2000"]:checked) .result::after { animation-duration: 2s; }
-  @keyframes test-progress {
-    from { transform: scaleX(0); }
+  @keyframes test-activity {
+    to { transform: translateX(210%); }
   }
 }
 @media (max-width: 759px) {
