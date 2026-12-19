@@ -70,6 +70,38 @@
         <p class="lead">Bring local and remote Claude Code and Codex sessions into one window. See pending approvals first and reply from your computer or phone.</p>
       </div>
 
+      <script type="module" src="/desktop/demo.js"></script>
+      <section class="sandbox" aria-labelledby="try-title" hidden>
+        <h2 id="try-title">Try an approval</h2>
+        <p>Interactive demo · No server connection</p>
+        <div class="console">
+          <div class="session-rail">
+            <b>SSH Term Desktop</b>
+            <div class="current">build-linux <span role="status"></span></div>
+            <div>web-app <span>Running</span></div>
+            <div>infra <span>Done</span></div>
+          </div>
+          <div class="conversation">
+            <div class="prompt">dev@build-linux <span>~/payment</span></div>
+            <p>The API took 4 seconds to respond and timed out after 3. Change the timeout?</p>
+            <div class="patch">
+              <b>src/payment/api.ts</b>
+              <code>− const timeout = 3000;</code>
+              <code>+ const timeout = <span>5000</span>;</code>
+            </div>
+            <div class="decision">
+              <label>Timeout <select><option value="2000">2 s</option><option value="4000">4 s</option><option value="5000" selected>5 s</option><option value="10000">10 s</option></select></label>
+              <button class="approve">Approve & test</button>
+              <button class="deny">Deny</button>
+            </div>
+            <div class="outcome" hidden>
+              <p class="reply"></p>
+              <p class="result" role="status"></p>
+              <button class="again">Try again</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <fieldset class="tour">
         <legend>Explore the app</legend>
         <input type="radio" name="view" id="view-0"><label for="view-0">Find requests</label>

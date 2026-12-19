@@ -1,5 +1,5 @@
 // The SSH Term Desktop sales page (/desktop, /ja/desktop): it must work under
-// the site's CSP (no script, no inline style, only the site's own images),
+// the site's CSP (only local assets, no inline script or style),
 // keep the live download and Payment Links of its language, and be findable:
 // indexable, canonical, in the sitemap, with a card for link previews.
 
@@ -24,9 +24,14 @@ const PAGES = {
 // The JSON-LD block is data the browser never runs, so the CSP does not apply to it.
 const JSON_LD = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 
-test('the sales page has no script that runs and no inline style, so the CSP lets it render', () => {
+test('sales pages only run the local demo module and use no inline code', () => {
   for (const { file } of Object.values(PAGES)) {
-    assert.doesNotMatch(read(file).replace(JSON_LD, ''), /<script|<style|\sstyle=|\son\w+=/, file);
+    const html = read(file).replace(JSON_LD, '');
+    const demo = '<script type="module" src="/desktop/demo.js"></script>';
+    const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([tag]) => tag);
+    assert.deepEqual(scripts, file.endsWith('/from-mobile.html') ? [] : [demo], file);
+    assert.doesNotMatch(html.replace(demo, ''), /<script|<style|\sstyle=|\son\w+=/i, file);
+    assert.ok(existsSync(path('desktop/demo.js')));
   }
 });
 

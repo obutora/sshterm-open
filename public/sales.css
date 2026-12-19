@@ -3,7 +3,7 @@
    Sections are rounded cards laid out as a grid (bento); headings are two
    tiers, a bold sentence then a muted one; app screens sit on the mint
    gradient wallpaper the store images use (agent-orchestra #2182).
-   No script, no inline style; loads only the site's own CSS and images
+   No inline code; loads only the site's own assets
    (enforced by _headers CSP and test/desktop-sales.test.js). */
 
 :root {
@@ -293,7 +293,7 @@ h3 { font-size: 19px; line-height: 1.48; }
 }
 
 /* ---------- Hero / FV ---------- */
-.hero { padding: 44px 0 0; }
+.hero { padding: 44px 0 48px; }
 .hero-copy { max-width: 900px; margin: auto; text-align: center; }
 .hero h1 { color: var(--text); font-size: clamp(30px, 5vw, 70px); line-height: 1.16; }
 .hero h1 > span { color: var(--accent); }
@@ -301,6 +301,100 @@ h3 { font-size: 19px; line-height: 1.48; }
 .hero .cta { justify-content: center; }
 .hero .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
 .hero .btn-light:hover { background: var(--surface-2); }
+/* Local approval sandbox */
+.sandbox {
+  max-width: 1000px;
+  margin: 32px auto 48px;
+  text-align: center;
+}
+.sandbox h2 { font-size: 20px; }
+.sandbox > p { font-size: 14px; color: var(--muted); }
+.console {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  margin-top: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--term);
+  text-align: left;
+  box-shadow: 0 24px 64px #0004;
+}
+.session-rail {
+  padding: 24px 12px;
+  background: #12181f;
+  font: 14px/1.6 var(--mono);
+}
+.session-rail b { display: block; margin: 0 10px 24px; color: var(--text); }
+.session-rail div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+.session-rail span { font: 600 12px/1.5 var(--sans); color: var(--muted); }
+.session-rail .current { background: #263441; color: white; }
+.current span, .sandbox[data-state="failed"] .result { color: #ffb480; }
+.sandbox:is([data-state="passed"], [data-state="running"]) .current span,
+.sandbox[data-state="passed"] .result, .prompt { color: var(--accent); }
+.conversation { min-width: 0; padding: clamp(16px, 3vw, 36px); }
+.prompt, .patch { font: 15px/1.8 var(--mono); }
+.prompt { margin-bottom: 12px; }
+.prompt span { color: var(--blue); }
+.patch { margin: 20px 0; background: #10161e; border-radius: 10px; overflow: hidden; }
+.patch b, .patch code { display: block; padding: 5px 14px; }
+.patch b { font-size: 13px; color: var(--muted); }
+.patch code { font: inherit; border-radius: 0; color: #ffaba4; background: #351f29; }
+.patch code:last-child { color: #8af5c9; background: #11352e; }
+.sandbox[data-state="denied"] .patch code { text-decoration: line-through; color: var(--muted); background: none; }
+.decision:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.decision label { margin-right: auto; }
+.sandbox :is(button, select) {
+  padding: 8px 14px;
+  min-height: 44px;
+  background: #242d39;
+  color: var(--text);
+  border: 1px solid #516071;
+  border-radius: 8px;
+  font: 600 15px/1.4 var(--sans);
+  cursor: pointer;
+}
+.sandbox button.approve { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.sandbox button:hover { filter: brightness(1.12); }
+.reply { color: var(--text); font-weight: 600; }
+.result { margin: 6px 0 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .outcome:not([hidden]), .sandbox:is([data-state="passed"], [data-state="failed"]) .result {
+    animation: reply-in 220ms ease-out;
+  }
+  @keyframes reply-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+  .sandbox[data-state="running"] .result::after {
+    content: "";
+    display: block;
+    margin-top: 8px;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: test-progress 4s linear both;
+  }
+  .sandbox:has(option[value="2000"]:checked) .result::after { animation-duration: 2s; }
+  @keyframes test-progress {
+    from { transform: scaleX(0); }
+  }
+}
+@media (max-width: 759px) {
+  .console { grid-template-columns: 1fr; }
+  .session-rail { padding: 8px; }
+  .session-rail b, .session-rail div:not(.current) { display: none; }
+  .decision label { width: 100%; }
+  .prompt, .patch { font-size: 13px; }
+  .conversation { font-size: 15px; }
+}
 .tour {
   min-width: 0;
   margin: 24px 0 0;
@@ -327,7 +421,6 @@ h3 { font-size: 19px; line-height: 1.48; }
 .tour input:focus-visible + label { outline: 2px solid var(--accent); }
 .tour .wall { margin-top: 0; text-align: left; border: 1px solid #286259; padding-top: 28px; }
 .hero .shot-note { text-align: center; }
-.hero { padding-bottom: 48px; }
 @media (min-width: 900px) {
   .tour .devices { grid-template-columns: minmax(0, 1fr) auto 20%; }
 }

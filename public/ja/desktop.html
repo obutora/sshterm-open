@@ -70,6 +70,38 @@
         <p class="lead">Claude Code と Codex の作業を、手元の PC も SSH 接続先もまとめて表示。スマホで始めたセッションにも、そのまま返信できます。</p>
       </div>
 
+      <script type="module" src="/desktop/demo.js"></script>
+      <section class="sandbox" aria-labelledby="try-title" hidden>
+        <h2 id="try-title">承認の操作を試す</h2>
+        <p>操作デモ · 実際のサーバーには接続しません</p>
+        <div class="console">
+          <div class="session-rail">
+            <b>SSH Term Desktop</b>
+            <div class="current">build-linux <span role="status"></span></div>
+            <div>web-app <span>実行中</span></div>
+            <div>infra <span>完了</span></div>
+          </div>
+          <div class="conversation">
+            <div class="prompt">dev@build-linux <span>~/payment</span></div>
+            <p>API の応答に 4 秒かかり、3 秒でタイムアウトしました。待ち時間を変更しますか？</p>
+            <div class="patch">
+              <b>src/payment/api.ts</b>
+              <code>− const timeout = 3000;</code>
+              <code>+ const timeout = <span>5000</span>;</code>
+            </div>
+            <div class="decision">
+              <label>待ち時間 <select><option value="2000">2 秒</option><option value="4000">4 秒</option><option value="5000" selected>5 秒</option><option value="10000">10 秒</option></select></label>
+              <button class="approve">許可して試す</button>
+              <button class="deny">拒否</button>
+            </div>
+            <div class="outcome" hidden>
+              <p class="reply"></p>
+              <p class="result" role="status"></p>
+              <button class="again">もう一度試す</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <fieldset class="tour">
         <legend>実際の画面で見る</legend>
         <input type="radio" name="view" id="view-0"><label for="view-0">承認待ち</label>

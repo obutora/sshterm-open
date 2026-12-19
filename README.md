@@ -243,8 +243,9 @@ buyer's own Macs, Windows PCs and Linux machines once linked to a Google or GitH
 separate from the mobile app), FAQ, closing
 CTA, and a floating trial button on narrow screens.
 
-Plain HTML with no script that runs (the one `<script>` is the JSON-LD data
-block, below), on their own `sales.css` (the app's dark terminal
+The interactive approval demo (`desktop/demo.js`) runs locally without
+network requests or storage. Without JavaScript the real screen gallery
+stays available. The pages use their own `sales.css` (the app's dark terminal
 ground, one mint for every button). The screens in `desktop/img/` are real
 UI with made-up data, in each language: the phone ones are the mobile app's
 store shots (its own widgets; the host card rendered with the user `dev`);
