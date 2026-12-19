@@ -7,9 +7,9 @@
    (enforced by _headers CSP and test/desktop-sales.test.js). */
 
 :root {
-  --bg: #111318;
-  --surface: #1b1f2a;
-  --surface-2: #212634;
+  --bg: #090e10;
+  --surface: #111a1d;
+  --surface-2: #192529;
   --text: #f3f4f7;
   --body: #ccd1dc;
   --muted: #98a0b0;
@@ -30,14 +30,11 @@
   --warn-soft: rgb(240 122 106 / 0.14);
   --run: #4ed38a;
   --blue: #6aa7ff;
-  /* The wallpaper behind app screens: the mint and a little of the blue
-     over a deep teal, as on the store images. */
   --wall:
-    radial-gradient(55% 70% at 15% 0%, rgb(46 230 182 / 0.55), transparent 70%),
-    radial-gradient(45% 60% at 92% 12%, rgb(106 167 255 / 0.32), transparent 70%),
-    radial-gradient(80% 60% at 50% 110%, rgb(46 230 182 / 0.25), transparent 70%),
-    linear-gradient(165deg, #17504a 0%, #11303a 52%, #151b2d 100%);
-  --card-radius: 28px;
+    linear-gradient(90deg, #abffed0d 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(#abffed0d 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(135deg, #10554d, #10222b 80%);
+  --card-radius: 16px;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --wrap: 1160px;
@@ -127,7 +124,8 @@ h3 { font-size: 19px; line-height: 1.48; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgb(17 19 24 / 0.86);
+  background: rgb(9 14 16 / 0.94);
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
 .top .wrap {
@@ -295,8 +293,66 @@ h3 { font-size: 19px; line-height: 1.48; }
 }
 
 /* ---------- Hero / FV ---------- */
-.hero { padding: 64px 0 0; }
-.hero-copy { max-width: 900px; }
+.hero { padding: 44px 0 0; }
+.hero-copy { max-width: 900px; margin: auto; text-align: center; }
+.hero h1 { color: var(--text); font-size: clamp(30px, 5vw, 70px); line-height: 1.16; }
+.hero h1 > span { color: var(--accent); }
+.hero .lead { margin-inline: auto; }
+.hero .cta { justify-content: center; }
+.hero .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+.hero .btn-light:hover { background: var(--surface-2); }
+.tour {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.tour legend {
+  margin: auto;
+  font: 600 13px/1.6 var(--mono);
+  color: var(--muted);
+}
+.tour input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tour label {
+  display: inline-block;
+  padding: 12px clamp(6px, 3vw, 38px);
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.tour label:hover { color: var(--text); }
+.tour input:checked + label { color: var(--accent); border-color: currentColor; }
+.tour input:focus-visible + label { outline: 2px solid var(--accent); }
+.tour .wall { margin-top: 0; text-align: left; border: 1px solid #286259; padding-top: 28px; }
+.hero .shot-note { text-align: center; }
+.hero { padding-bottom: 48px; }
+@media (min-width: 900px) {
+  .tour .devices { grid-template-columns: minmax(0, 1fr) auto 20%; }
+}
+.preview, .tour .devices { display: none; }
+#view-1:checked ~ .wall .devices { display: grid; }
+#view-0:checked ~ .wall .requests,
+#view-2:checked ~ .wall .edits {
+  display: grid;
+  place-items: center;
+  min-height: clamp(250px, 44vw, 520px);
+  padding-bottom: 32px;
+  cursor: zoom-in;
+}
+.preview img { border-radius: 10px; box-shadow: 0 16px 36px #0005; }
+.section-head h2 .soft {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.section { border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .reasons .reason:nth-child(even) > :last-child { grid-area: 1 / 1; }
+}
 
 /* The Mac window and the phone on the wallpaper, cut by its bottom edge. */
 .wall {
@@ -371,8 +427,8 @@ h3 { font-size: 19px; line-height: 1.48; }
 }
 
 /* ---------- Cards (bento) ---------- */
-/* One look for every card: rounded, the surface colour, no border. */
 :is(.tile, .reason, .case-card, .cap-group, .flow-card, .price-card, .price-list li) {
+  border: 1px solid var(--line);
   border-radius: var(--card-radius);
   background: var(--surface);
 }
@@ -1186,11 +1242,8 @@ h3 { font-size: 19px; line-height: 1.48; }
 .demo-stage {
   position: relative;
   padding: 20px;
-  border-radius: 22px;
-  background:
-    radial-gradient(80% 80% at 15% 0%, rgb(46 230 182 / 0.14), transparent 65%),
-    radial-gradient(70% 70% at 95% 100%, rgb(106 167 255 / 0.11), transparent 65%),
-    #131722;
+  border-radius: 12px;
+  background: var(--wall);
   border: 1px solid var(--line-strong);
   overflow: hidden;
 }
