@@ -22,7 +22,7 @@
     <p>SSH Term sends none of your data to the operator’s servers. Only for SSH Term Desktop does what is listed below pass through the operator’s Worker, to make and deliver your license key and to check your machines and trial. The Worker stores only what “SSH Term Desktop accounts and machines” lists.</p>
     <p>It has no analytics, advertising, tracking or crash-reporting SDK. Your connection details, passwords and SSH keys stay on your device, encrypted.</p>
     <p>Polls are answered on this site, not in the app. Only if you choose to answer one does the operator receive and keep your answer, as described in “Answering polls on the web”.</p>
-    <p class="dates">Effective: November 5, 2026 · Revised: December 14, 2026</p>
+    <p class="dates">Effective: November 5, 2026 · Revised: December 25, 2026</p>
   </div>
 </div>
 <main>
@@ -63,6 +63,7 @@
     <p>The mobile app connects only to these:</p>
     <ul>
       <li><strong>The SSH servers you specify</strong>: what you type, files and commands go straight from your device to that server.</li>
+      <li><strong>Your other phone</strong>: only when you use “Move to a New Phone”, your hosts (with their passwords), SSH keys, settings, command history and so on go directly to it over the same network (such as Wi-Fi), end-to-end encrypted. They do not pass through the operator or any other server. Sending requires the transfer password you registered. The app-lock PIN is not sent.</li>
       <li><strong>Google Fonts</strong> (<code>fonts.gstatic.com</code>): the first time a Google Fonts typeface is used, its file is downloaded. Google receives your IP address and other connection details, handled under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</li>
       <li><strong>The App Store and Google Play</strong>: to show and buy tips (in-app purchases) and to open the review prompt.</li>
       <li><strong>GitHub</strong> (releases of <code>github.com/obutora/stagent</code>): when stagent is installed, your host downloads it. Only if the host cannot, your device downloads it and sends it to the host over SFTP.</li>
@@ -175,12 +176,13 @@
   <section>
     <h2>Mobile app device permissions</h2>
     <ul>
-      <li>Network and local network: to connect to SSH servers.</li>
+      <li>Network and local network: to connect to SSH servers, and to connect your two phones directly for “Move to a New Phone”.</li>
       <li>Foreground service and notifications (Android): to keep SSH connections while you switch apps, and to show their state in a notification.</li>
       <li>Photos (iOS): to send photos and files you pick to a server, or to use one as a background image.</li>
-      <li>Face ID and fingerprint: to unlock the app. Biometric data is handled by the OS; the app never receives it.</li>
+      <li>Camera: only to scan the QR code shown on your old phone for “Move to a New Phone”. The picture is read on your device and is neither saved nor sent.</li>
+      <li>Face ID and fingerprint: to unlock the app, and to confirm it is you when you register the transfer password. Biometric data is handled by the OS; the app never receives it.</li>
     </ul>
-    <p>The app does not use the camera, location or contacts.</p>
+    <p>The app does not use location or contacts.</p>
   </section>
 
   <section>
@@ -210,6 +212,7 @@
     <h2>Changes</h2>
     <p>When this policy changes, the date at the top is updated and the change is listed here.</p>
     <ul>
+      <li>December 25, 2026: added the mobile app’s “Move to a New Phone” (sending directly between your two phones, encrypted, and scanning a QR code with the camera)</li>
       <li>December 14, 2026: for a day after buying SSH Term Desktop, the page you land on shows the email address the license key is sent to</li>
       <li>December 13, 2026: added SSH Term Desktop for Linux (it does not check GitHub for updates, and does not keep passwords in an OS credential store)</li>
       <li>December 5, 2026: the SSH Term Desktop Worker stores whether the account a purchase is linked to is a Google or a GitHub account</li>
