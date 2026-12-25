@@ -2,8 +2,6 @@
 title: SSH Term Desktop Docs
 description: How to use every feature, from installing the app to watching agents, chat, panes, the filer, tasks and scheduled runs.
 ---
-New here? Read [Install and start](getting-started), then [Connect hosts](hosts), then [The agent list](agents). If you know what you are looking for, open it from the list below.
-
 Keys are written as “Mac / Windows and Linux”.
 
 <!-- digest -->
