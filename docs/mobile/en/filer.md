@@ -24,6 +24,8 @@ The filer is separate from the terminal and does not follow its `cd` commands. Y
 - Tap the path to edit it. Enter the folder you want and confirm.
 - “Refresh” reads the list again.
 
+![A folder in the filer, with the path and the buttons Refresh, Sort, Hidden files and Upload on top](/mobile/img/filer-list-en.webp "300x431")
+
 “Hidden files” shows files that start with `.`. They are hidden at first.
 
 “Sort” orders by name, size (largest first) or date (newest or oldest first). It is by name at first. Folders always come first.
@@ -31,6 +33,8 @@ The filer is separate from the terminal and does not follow its `cd` commands. Y
 ## Look inside a file {#preview}
 
 Tap a file to see what is in it. On a wide screen the list is on the left and the file on the right.
+
+![The contents of api.ts, its TypeScript code in color](/mobile/img/filer-preview-en.webp "300x649")
 
 | File | What you see |
 |---|---|

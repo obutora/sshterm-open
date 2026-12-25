@@ -8,6 +8,8 @@ A host is a machine that runs your agents and terminals. Your own machine needs 
 
 The hosts in `~/.ssh/config` are listed from the start. Choose “Connect”. If the host has no stagent yet, it is installed for you. Hosts you haven't connected yet are gathered under “Not connected”, which you can fold.
 
+![The list: three hosts under “not connected” below the local machine, each with a connect button on its right](/desktop/img/docs/hosts-list-en.webp "300x624")
+
 The first time, you see the fingerprint of the host's key and decide whether to trust it. If the key of a host you trusted changes, the app does not connect.
 
 From `~/.ssh/config`, the app reads `Include`, `ProxyJump`, `IdentityFile` and `IdentityAgent`. It does not support `Match`, `ProxyCommand` or `%` tokens, and marks hosts that use them.
@@ -20,6 +22,8 @@ To add a host that is not in `~/.ssh/config`, use the add button (+) to the righ
 - Passwords go into the OS keychain (Keychain on Mac, Credential Manager on Windows), never into the app's files. On Linux they cannot be saved: leave the password empty, and you are asked for it when you connect.
 - “Commands on connect” are sent in order once the shell opens. If “Commands on reconnect” is empty, the same ones are sent again.
 - For servers that only know old ciphers, choose “Allow legacy algorithms for this connection only”.
+
+![The “Add connection” form with its name, host, port and user fields and the commands on connect](/desktop/img/docs/hosts-add-en.webp "428x737")
 
 To change a connection later, choose “Edit” from the right-click menu of its row or under “Hosts” in the settings. Hosts from the mobile app or from Orca can be [imported together](import).
 
@@ -46,6 +50,8 @@ If a Linux host stops your programs when you log out, the preparation offers “
 ## The host page {#host-page}
 
 Open it from the host's heading. Its tabs are:
+
+![The page of the host build-linux, with its tabs along the top and “Overview” open](/desktop/img/docs/hosts-page-en.webp "800x504")
 
 | Tab | What it is for |
 |---|---|

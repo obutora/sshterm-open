@@ -4,7 +4,7 @@ description: Read the list, use the blocks view, organize agents with groups, ni
 ---
 The left side lists the agents of every connected host. Agents waiting for your approval or input come above the others.
 
-![The agent list, split into Needs you, Working and Done](/desktop/img/mac-list-en.webp "636x420")
+![The list by status: below the hosts, the agents under “needs you”, “working” and “done”](/desktop/img/docs/agents-list-en.webp "380x758")
 
 ## Read the states {#states}
 
@@ -17,7 +17,7 @@ The left side lists the agents of every connected host. Agents waiting for your 
 Switch the order with “By status” and “By host” at the top.
 
 - By host (the default) shows the agents and terminals of each host together.
-- By status gathers the agents of all hosts by state, so the ones that need you are at the very top, whatever their host.
+- By status gathers the agents of all hosts by state, so the ones that need you come before all other agents, whatever their host.
 
 Click a row to open it in the pane on the right. “Answer” on a row that needs you opens the chat view, where you answer. On Mac, `Ctrl+Cmd+↑` and `Ctrl+Cmd+↓` step through the rows.
 
@@ -31,6 +31,8 @@ If an agent is missing, “Not shown here” on the host page gives the reason a
 
 Switch with “Blocks” and “List” in the top bar. Each host is a board, and each agent a pillar on it.
 
+![The blocks view: agents as pillars on the boards of their hosts, the waiting ones with a colored top](/desktop/img/docs/agents-blocks-en.webp "568x696")
+
 - The taller the pillar, the longer ago the agent was started (1 block = 10 minutes). The color on top shows how long it has been waiting for you.
 - Drag the ground to rotate the view.
 - Drop a pillar on another of the same host to group them.
@@ -38,6 +40,8 @@ Switch with “Blocks” and “List” in the top bar. Each host is a board, an
 ## Group agents {#groups}
 
 Drag an agent's row onto the middle of another one. Groups can hold agents from different hosts, terminals, and other groups.
+
+![A group named “Release 2.4” with two agents of the local machine and one of build-linux](/desktop/img/docs/agents-groups-en.webp "440x219")
 
 Right-click the group's heading to rename it, choose “Open in pane”, or “Ungroup”. Group names and members are stored on the hosts, so your other PCs connected to the same hosts show them too. The order and what is folded stay on each PC.
 
@@ -54,6 +58,8 @@ Turn on “Name sessions from their first prompt” on the host page to use the 
 - Remove [worktree](tasks#worktrees)…
 - [Mute](notifications#mute), or mark as unread
 - End and close…: end the agent and take it off the list
+
+![The right-click menu of an agent's row: nickname, color, mute, relay, worktree and end](/desktop/img/docs/agents-menu-en.webp "300x367")
 
 To carry on with an ended agent, choose “Continue this conversation” from its right-click menu. It leaves the list after 10 minutes; after that, use [Past conversations](chat#past) on the host page.
 

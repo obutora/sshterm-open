@@ -42,6 +42,8 @@ After the first start, you can also open it from your app launcher. The Linux ve
 
 The list on the left shows “Local machine” and the hosts in `~/.ssh/config`. The app connects to the local machine by itself and installs its helper, stagent, in `~/.ssh-term/agent`.
 
+![The app window: agents under their hosts on the left, one agent's conversation with its approval buttons on the right](/desktop/img/docs/getting-started-window-en.webp "800x497")
+
 To see your agents, prepare the host once:
 
 1. Open the host page of “Local machine” from the list.
@@ -49,11 +51,15 @@ To see your agents, prepare the host once:
 3. Check the files that will change (your shell's settings and the agents' hooks), then choose “Set up”.
 4. Start `claude` or `codex` in a new terminal. It appears in the list.
 
+![“Prepare this host” on the host page, with the files to change and “Set up”](/desktop/img/docs/getting-started-prepare-en.webp "800x449")
+
 [Prepare a host](hosts#prepare) explains what this does.
 
 ## Grant permissions on Mac {#mac-permissions}
 
 “System permissions” opens on the first launch. Later, open it from “Grant System Permissions…” in the app menu, or from “Permissions” in the settings.
+
+![“Permissions” in the settings: notifications and Full Disk Access granted, screen recording not granted](/desktop/img/docs/getting-started-permissions-en.webp "672x279")
 
 | Permission | Granted to | Used for |
 |---|---|---|

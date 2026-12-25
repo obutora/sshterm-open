@@ -14,6 +14,8 @@ First turn on “Agent features” in the settings. While it is off, nothing is 
 4. Clear the check marks you don't want and tap “Set up”.
 5. Open a new terminal on the PC and start an agent.
 
+![The files to change, with what each is for, the items you can untick and the Set up button](/mobile/img/host-setup-files-en.webp "300x748")
+
 The host first says “Set up · no launch seen yet”, then “Active” once an agent has started. Terminals opened before the preparation do not pick it up. Restart agents that were already running to get their states too.
 
 The next time it starts, Codex asks whether you trust the new hooks. Review them and accept.
@@ -52,6 +54,8 @@ If a Mac says “After you log out of the PC, the agent's tools can't use the ne
 ## Change it later {#options}
 
 Tap the “Prepare this host” row of the host to open its state and options.
+
+![The settings of an active host: what happens when the PC terminal closes, the worktree folder and push notifications](/mobile/img/host-setup-done-en.webp "300x361")
 
 - “End the agent when the PC terminal closes”: off at first, so agents continue after the terminal closes.
 - When you install another agent later, the row says it was found. Tap “Add to the preparation” and check the files to change.

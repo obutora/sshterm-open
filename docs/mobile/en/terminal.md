@@ -28,6 +28,8 @@ You can scroll back 10,000 lines at first. “Scrollback Lines” in the setting
 2. Drag the dots at both ends to change the range.
 3. Tap “Copy” in the menu.
 
+![The word “test” selected in the terminal, with a handle at each end and a menu: Copy, Paste and Select All](/mobile/img/terminal-select-en.webp "300x323")
+
 The menu also has “Paste” and “Select All”. “Select All” takes the screen you are looking at. Long-press an empty spot to get the menu without a selection.
 
 With a mouse or trackpad, right-click for a similar menu. The keys for external keyboards are in [Typing](typing#hardware-keyboard).
@@ -56,9 +58,13 @@ Tap “Select” again to leave. You cannot type into the terminal in select mod
 - “Search”, “Copy all” and changing the text size are available.
 - Output that comes after you open it is not included. Tap “Refresh” to get it.
 
+![The Terminal output screen: search and the buttons for text size, copy and refresh on top, the output below](/mobile/img/terminal-text-en.webp "300x649")
+
 ## Search {#search}
 
 “Search” on the mode bar looks through the screen and the scrollback. It starts at the newest match. The up arrow goes to older matches, the down arrow to newer ones.
+
+![A search for “error” in the terminal; both matches are colored](/mobile/img/terminal-search-en.webp "300x323")
 
 “Aa” matches case, “.*” uses regular expressions. On an external keyboard, `Enter` goes to the older match, `Shift+Enter` to the newer one, and `Esc` closes the search.
 

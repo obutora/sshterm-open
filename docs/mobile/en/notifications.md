@@ -15,6 +15,8 @@ First [prepare the host](host-setup) you want to hear from.
    - iPhone and iPad: install it with “Get ntfy”, tap “Copy the topic URL”, then tap + in the ntfy app and paste it.
 4. Tap “Next” to get a test from a host. If it arrived, tap “Yes”.
 
+![The “Subscribe in the ntfy app” sheet with Open in ntfy and Copy the topic URL](/mobile/img/notifications-ntfy-en.webp "300x328")
+
 With ntfy from F-Droid, subscribe with + in the ntfy app instead of the link.
 
 Prepared hosts get the destination by themselves when they are connected. If none is connected yet, the test is sent when the first host has been prepared.
@@ -26,6 +28,8 @@ Prepared hosts get the destination by themselves when they are connected. If non
 3. Paste it and save. A test arrives.
 
 “Copy for an agent” gives you instructions you can hand to an agent.
+
+![The Push notifications page with ntfy and Slack as destinations](/mobile/img/notifications-page-en.webp "300x423")
 
 - ntfy and a chat destination work at the same time. You can have one chat destination.
 - Use a channel only you are in. Anyone who knows the URL or token can post there or control the bot.
@@ -41,6 +45,8 @@ Set this under “What to send”.
 | Exited | Only abnormal exits |
 | Notifications from the terminal (the bell and so on) | Off |
 | [Schedules](schedules), [usage limits](usage#limits), agent requests | On |
+
+![The “What to send” list with a switch for each kind](/mobile/img/notifications-kinds-en.webp "300x581")
 
 No push is sent:
 

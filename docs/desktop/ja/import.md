@@ -6,7 +6,7 @@ description: スマホ版 SSH Term のホストと鍵・テーマを QR コー�
 
 ## スマホ版から取り込む {#mobile}
 
-![スマホ版から取り込む画面。左に QR コード、右に届いたファイルを落とす枠](/desktop/img/from-mobile/mac-import-ja.webp "648x504")
+![スマホ版から取り込む画面。左に QR コード、下に届いたファイルを落とす枠](/desktop/img/docs/import-mobile-ja.webp "628x428")
 
 1. 設定の「ホスト」か、「接続を足す」の画面で「スマホ版から取り込む」を押すと、QR コードが出ます。
 2. スマホのカメラで読み、スマホ版 SSH Term で写すホストを選びます。

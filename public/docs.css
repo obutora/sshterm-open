@@ -88,6 +88,9 @@ html { scroll-padding-top: 88px; }
 .docs-body strong { color: var(--text); }
 .docs-body code { overflow-wrap: anywhere; }
 .docs-body img { margin: 24px 0; border: 1px solid var(--line-strong); border-radius: 12px; }
+/* Phone screens in one paragraph stand side by side. */
+.docs-body p:has(> img + img) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin: 24px 0; }
+.docs-body p > img:has(+ img), .docs-body p > img + img { margin: 0; }
 .docs-body blockquote {
   margin: 20px 0;
   padding: 14px 18px;

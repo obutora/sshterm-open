@@ -28,9 +28,11 @@ In kept shells on Windows, tools reached through a junction (a link to a folder)
 
 ## Check that the shell is kept {#marks}
 
-The tab of a kept shell has a mark beside its name.
+In the “Open tabs” list, the tab of a kept shell has a pin beside its name. The tabs along the top of the screen do not show it.
 
-If the shell could not be kept, the tab has a warning mark (“Not kept on the host”). Tap it to see why. That tab is plain SSH, and its shell ends when the connection drops.
+![Open tabs, with a pin beside the name of the kept shell's tab](/mobile/img/kept-shells-mark-en.webp "300x257")
+
+If the shell could not be kept, a warning mark (“Not kept on the host”) is in the same place. Tap it to see why. That tab is plain SSH, and its shell ends when the connection drops.
 
 ## Reconnecting {#reconnect}
 
@@ -59,6 +61,8 @@ Closing the tab of a kept shell asks what to do.
 - “Keep running on host” closes only the tab. The shell keeps running.
 - “End kept shell” ends the shell. Whatever runs in it stops.
 
+![The “Close this tab?” dialog with End kept shell and Keep running on host](/mobile/img/kept-shells-close-en.webp "300x365")
+
 Tick “Do this from now on” and you are not asked again. Change it with “Closing a kept shell's tab” under “Agent” in the settings.
 
 If you end the shell with `exit`, a new shell opens in the same tab.
@@ -78,6 +82,8 @@ You can open the kept shells on a host even when they have no tab.
 1. Open “Agent” on the home screen.
 2. Under the host's card, tap “View N ended · N kept shells”.
 3. Pick one under “Kept shells” and tap “Open in terminal”.
+
+![The list of kept shells, each with Open in terminal and End](/mobile/img/kept-shells-list-en.webp "300x438")
 
 While tabs are open, the same host cards are under the tab count at the top → “New Tab” → “Connections”.
 

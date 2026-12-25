@@ -23,6 +23,8 @@ If the message starts with “Jump host …”, the failure is at the jump host,
 
 Once fixed, tap “Retry”.
 
+![“Could not connect” in the terminal, with the reason, a failed authentication, and the Retry button](/mobile/img/troubleshooting-failed-en.webp "300x462")
+
 ## It says the server key changed {#host-key}
 
 Tap “Trust the new key” only if you know why, for example because the server was reinstalled. If you do not, stay disconnected and ask its administrator. See [Check a server's key](security#host-keys).
@@ -66,6 +68,8 @@ How to type is on [Typing](typing), and the shortcuts are on [Wide screens and k
 ## An agent is not in the list {#agent-missing}
 
 Check that “Agent features” is on in the settings. Then, under “Agent” on the home screen, tap the line on the host's card that says how many agents are not shown here. It gives the reason and what to do.
+
+![The “Agents not shown here” sheet: why each agent is missing and what to do](/mobile/img/troubleshooting-missing-en.webp "300x478")
 
 | Cause | Fix |
 |---|---|

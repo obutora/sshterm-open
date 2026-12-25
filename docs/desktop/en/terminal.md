@@ -16,6 +16,8 @@ Set the starting folder with “Folder to open terminals in” on the host page.
 
 `Cmd+F` / `Ctrl+Shift+F` searches the screen and up to 10,000 lines of scrollback. `Enter` goes to the previous (older) match, `Shift+Enter` to the next. “Aa” matches case, “.*” uses regular expressions.
 
+![Searching a terminal for “payment”: the search box at the top right, the matches highlighted](/desktop/img/docs/terminal-search-en.webp "800x458")
+
 ## Copy and paste {#copy}
 
 | Action | Mac | Windows and Linux |
@@ -31,6 +33,8 @@ Copying a command's output and moving between prompts need a shell that marks it
 
 `Cmd+Shift+X` / `Ctrl+Shift+X` lets you select and copy from the keyboard, with vi keys.
 
+![Copy mode with three lines of output selected and the keys shown at the top right](/desktop/img/docs/terminal-copy-mode-en.webp "800x458")
+
 | Keys | What they do |
 |---|---|
 | `h` `j` `k` `l`, `w` `b` `e`, `0` `^` `$`, `gg` `G` | Move the cursor |
@@ -42,6 +46,8 @@ Copying a command's output and moving between prompts need a shell that marks it
 ## Open links and file paths {#links}
 
 Click a URL to get “Copy” and “Open” at the edge of the pane. `Cmd`-click / `Ctrl`-click opens it in the browser at once.
+
+![A terminal after clicking a URL: the address with “Copy” and “Open” at the top edge of the pane](/desktop/img/docs/terminal-link-en.webp "800x458")
 
 File paths such as `src/app.rs:42` work the same way and open at that line in the [filer](filer). Relative paths are looked up from the terminal's current folder. Relative paths without an extension, such as `Makefile` or `src/lib`, are not links.
 

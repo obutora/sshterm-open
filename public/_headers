@@ -44,6 +44,9 @@
 /mobile/docs/*
   ! X-Robots-Tag
 
+/mobile/img/*
+  ! X-Robots-Tag
+
 /ja/mobile/docs
   ! X-Robots-Tag
 

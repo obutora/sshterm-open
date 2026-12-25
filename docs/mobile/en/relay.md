@@ -12,6 +12,8 @@ A relay packs up a conversation and the work in progress and hands them to a new
 4. Write a “First instruction” if you like. If it is blank, the new agent is asked to read the handed-over document and continue.
 5. Tap “Relay”.
 
+![The Relay sheet: the host, the harness, the model and what to do with the current agent](/mobile/img/relay-sheet-en.webp "300x679")
+
 When it is done, a tab opens with the new agent. If you chose to end the current agent, it ends only after the new one has started.
 
 The new agent starts in the worktree of a [new task](tasks). No task is created in these cases:
@@ -63,6 +65,8 @@ To use this, include “Let … ask another agent (MCP)” when you [prepare the
 1. Tap the request, on its host under “Agent” on the home screen or in “Open tabs”.
 2. Check the text, the agent and model to start, what it may do and where it works.
 3. Tap “Approve and start” or “Refuse”.
+
+![The “Request from an agent” sheet: the request, what the agent may do, where it works, and Refuse and “Approve and start”](/mobile/img/relay-request-en.webp "300x290")
 
 | Item | What to look at |
 |---|---|

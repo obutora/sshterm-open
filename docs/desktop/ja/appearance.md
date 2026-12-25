@@ -12,6 +12,8 @@ description: テーマの選び方・作り方・共有、背景画像と透過�
 - 「配布されているテーマ」から試して、「カスタムに加える」で足せます。
 - 「テーマの色をアプリにも使う」をオフにすると、端末だけに色が付きます。
 
+![設定の「テーマ」。左にテーマの一覧、右に見本](/desktop/img/docs/appearance-theme-ja.webp "800x550")
+
 ## テーマを作る・読み込む {#custom}
 
 「新しいテーマ」で元にするテーマを選び、色を直します。「読み込む」では、SSH Term のテーマ・Windows Terminal の JSON・iTerm2 の `.itermcolors` をファイルかクリップボードから入れられます。
@@ -22,6 +24,8 @@ description: テーマの選び方・作り方・共有、背景画像と透過�
 
 - 背景画像: PNG・JPEG・WebP・GIF・BMP を選び、濃さを決めます。端末とチャットの後ろに出ます。
 - ウィンドウの透過と、後ろのぼかし: Mac と Windows で使えます。Windows では、ぼかしの強さは変えられません。
+
+![設定の「背景と透過」。透過 30%・ぼかし 60% にした見本](/desktop/img/docs/appearance-background-ja.webp "800x560")
 
 ## 文字 {#text}
 

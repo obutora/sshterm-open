@@ -15,6 +15,8 @@ It appears when the shorter side of the app's window is at least 600 (pt on iPad
 
 The strip on the left holds the open tabs, the connections and the settings. While tabs are open, the connections fold into one line, “Connections”. Tap it to unfold them.
 
+![An iPad: the open tabs in the sidebar on the left, a terminal on the right](/mobile/img/wide-sidebar-en.webp "760x570")
+
 In a window where the terminal would get narrower than 80 columns, the sidebar hides. The button at the top left brings it out over the terminal. In a wider window the same button hides it, giving the terminal its width.
 
 Tap “Sessions” under a host to fold that host's tabs.
@@ -22,6 +24,8 @@ Tap “Sessions” under a host to fold that host's tabs.
 ## Switch to the rail {#rail}
 
 Choose “Rail” for “Getting around on a wide screen” in the “Appearance” settings. The left side becomes a narrow column with “Home”, “Tabs” and “Settings”. Next to it is the list of open tabs, then the terminal. A button folds the list. In a narrow window the list folds or hides by itself.
+
+![An iPad with the rail: a narrow column with Home, Tabs and Settings, then the list of tabs and a terminal](/mobile/img/wide-rail-en.webp "760x570")
 
 In both the rail's list and the sidebar's, tap a tab to switch to it. Touch and hold a tab to reorder it among the tabs of the same host. You cannot reorder in the folded rail list.
 
@@ -37,6 +41,8 @@ Choose it for “Home on a wide screen” in the “Appearance” settings.
 ## Two tabs side by side {#side-by-side}
 
 With two or more tabs open, tap the “Show two tabs side by side” button at the top. The current tab and the one you looked at before it appear together. To go back, tap “Show one tab” in the same place.
+
+![Two tabs side by side on an iPad: Claude Code asking for approval on the left, an ordinary terminal on the right](/mobile/img/wide-panes-en.webp "760x570")
 
 - The side you touch becomes the current tab. A line marks its top edge, and your keys go there.
 - A tab you pick opens on the current side.

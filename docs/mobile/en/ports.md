@@ -10,6 +10,8 @@ It works while [Agent features](agents) are on and the host has stagent, the sma
 
 When an agent or a kept shell listens on a port, “Open 3000” or the like appears on its row: under “Agent” on the home screen, in “Open tabs”, and in the list of kept shells. It can also be in the menu you get by long-pressing a tab, which lists every port if there are several. If the menu does not show it, tap the tab count and use “Open tabs”.
 
+![A working agent's row with “Open 3000” on it](/mobile/img/ports-open-en.webp "300x339")
+
 1. Tap “Open 3000”.
 2. The port is forwarded and the page opens in a browser shown over the app.
 
@@ -44,6 +46,8 @@ It does the same as `ssh -L`. If “Port on this device” is blank, the host's 
 
 - “Open” opens the page again, with `http://`.
 - “Close” stops the forward.
+
+![The Port forwards screen: two forwards, each with Open and Close](/mobile/img/ports-list-en.webp "300x269")
 
 A forward stays until you close it or quit the app. While there is one, the app stays connected to the host even after you leave the screen. If SSH drops and reconnects, the forward keeps working. Turning Agent features off stops them all.
 

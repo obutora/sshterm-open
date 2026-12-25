@@ -19,6 +19,8 @@ An agent or a [kept shell](kept-shells) has one tab per session. Opening it agai
 - With 6 or more tabs and agents in total, or with a hardware keyboard, you can type a connection, title or host in the field at the top to narrow the list.
 - With a hardware keyboard, use the [shortcuts](wide#keyboard) for the next and previous tab.
 
+![Open tabs, grouped by host; one is marked Needs approval](/mobile/img/tabs-open-en.webp "300x649")
+
 ## Choose the tab bar style {#tab-bar}
 
 Choose it under “Tab bar” in the “Appearance” settings.
@@ -50,6 +52,8 @@ Touch and hold a tab to open its menu. In “Open tabs”, the ⋮ on each row o
 - “Open …” opens a [port](ports) the session uses in your browser.
 - Adding to and removing from a group, moving, and closing.
 
+![The menu of an agent's tab: Relay, Set nickname, Mute, Add to new group and Close tab](/mobile/img/tabs-menu-en.webp "300x338")
+
 ## Reorder tabs {#reorder}
 
 Touch and hold a tab, then drag it. “Move earlier” and “Move later” in the tab menu work too.
@@ -60,6 +64,8 @@ Touch and hold a tab, then drag it. “Move earlier” and “Move later” in t
 
 1. Touch and hold a tab and choose “Add to new group”.
 2. For other tabs, choose “Add to group “…””, or drag them into the group.
+
+![A group named Payments in Open tabs, with two tabs under its heading](/mobile/img/tabs-group-en.webp "300x649")
 
 A group can hold tabs of different hosts. A tab is in one group at a time.
 

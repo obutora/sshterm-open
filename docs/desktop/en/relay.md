@@ -11,6 +11,8 @@ A relay packs up a conversation and the work in progress and hands them to a new
 3. Choose whether to keep the source agent running or end it.
 4. Write a first instruction if you like, and choose “Relay”.
 
+![The “Relay” sheet: target host, harness, model, source agent and first instruction](/desktop/img/docs/relay-sheet-en.webp "568x522")
+
 A new agent starts on the target, reads a document that sums up the conversation, and continues. “Relay source” and “Relay target” appear under the pane's header; click one to go to the other conversation.
 
 ### What is carried over {#relay-contents}
@@ -33,6 +35,8 @@ Together they can be up to 512 MiB. If it is more, you see the large files; comm
 When an agent wants to give part of its work to another agent, you get a request under “Requests from agents”. Nothing starts until you approve it.
 
 A request shows the agent that asks, the agent and model to start, what it may do (read only, or read and write), and where it works. Then choose “Approve and start” or “Refuse”. The text of a request is written by the agent, so decide by what it may do and where.
+
+![A request on the host page: what is asked, what it may do and where, then “Approve and start” and “Refuse”](/desktop/img/docs/relay-request-en.webp "800x400")
 
 The new agent is listed under the one that asked. When it finishes, the result goes back to that agent.
 

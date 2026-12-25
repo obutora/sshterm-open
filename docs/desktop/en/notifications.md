@@ -10,6 +10,8 @@ The Linux version shows no OS notifications. Use the marks in the list.
 
 Under “Notifications” in the settings, choose how each state tells you.
 
+![“Notifications” in the settings: a table of states with checkboxes for row mark, notification, badge and sound](/desktop/img/docs/notifications-activity-en.webp "672x407")
+
 | State | Row mark | Notification | Badge | Sound |
 |---|---|---|---|---|
 | Working | On | Not available | Off | Not available |

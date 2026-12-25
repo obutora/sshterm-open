@@ -20,6 +20,8 @@ One purchase covers up to 5 of your own Macs, Windows PCs and Linux machines tog
 
 Linking makes the PC a registered machine. Open “Registered machines” under “License key” in the settings to unregister ones you no longer use.
 
+![“License key” in the settings, with the “Registered machines” button](/desktop/img/docs/license-settings-en.webp "672x177")
+
 - The app checks the registration at launch, at most once a day. If no check has passed for 30 days, it pauses until you connect and check.
 - A PC without a check for 30 days no longer counts.
 - To move to another account, choose “Relink” on the page in the browser or on the app's linking screen. A code is sent to the address you bought with. This is possible once every 30 days and unregisters every machine.
