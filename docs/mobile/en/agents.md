@@ -32,7 +32,7 @@ While a host reconnects, you see its agents as they were last seen. You cannot u
 | Claude Code, Codex, Oh My Pi, Pi, Copilot CLI, Antigravity CLI | Supported |
 | Qwen Code, OpenCode, Grok Build | Beta |
 
-Beta agents carry a badge. Tap it to report a problem.
+Beta agents carry a badge. To report a problem, tap the “Beta” badge in the agent's details or at the top of the chat view. The badge in the list is only a mark.
 
 ## Start a new agent {#start}
 
@@ -47,9 +47,9 @@ If the button is grey, tap it to see why and what to do next.
 
 ## Ended and stopped agents {#ended}
 
-Open “Ended agents and kept shells” from the links under the host.
+Open “Ended agents and kept shells” from the links under the host. The links appear only when there is an ended agent, a stopped agent or a kept shell.
 
-- “Ended agents” finished by themselves. They leave the list 10 minutes after they end. “Continue this conversation” opens the same conversation in a new session.
+- “Ended agents” finished by themselves or were stopped with “End”. They leave the list 10 minutes after they end. “Continue this conversation” opens the same conversation in a new session.
 - “Stopped agents” were cut off, for example by a host restart. Continue them with “Resume” or “Resume all”. They never resume by themselves, because that costs usage. If you don't resume them, they leave after 7 days. Not available on Windows hosts.
 
 [Kept shells](kept-shells) are listed on the same screen.
@@ -74,7 +74,7 @@ Automated runs such as `claude -p` are not listed. The list is not available on 
 - Mute: choose “Mute” in the agent's details or the tab's menu. Push and in-app notifications both stop, but the list still shows the state. Muting is stored on the host and applies to your other devices as well.
 - Nickname: long-press the tab and choose “Set nickname”, up to 40 characters. It appears in the list, on the tab and in notifications, and is stored on the host.
 
-With “Name sessions from their first prompt” on, an agent without a nickname gets the first line of its first prompt. The switch is in “Ended agents and kept shells”. It is on by default where stagent supports it.
+With “Name sessions from their first prompt” on, an agent without a nickname gets the first line of its first prompt. The switch is in “Ended agents and kept shells”. It is on by default where stagent supports it. While no link to that screen appears, you cannot change it.
 
 ## When an agent is missing {#missing}
 
@@ -84,7 +84,7 @@ Tap “N agents not shown here” for the reason and what to do. Most often the 
 - Where: “Agent” on the home screen. Per host: “Needs you”, “Working”, “Done”. Tap a row for the chat; long-press or “⋮” for details and ending. “Answer” opens an agent that needs you.
 - Supported: Claude Code, Codex, Oh My Pi, Pi, Copilot CLI, Antigravity CLI. Beta: Qwen Code, OpenCode, Grok Build.
 - Start: “Start agent” on the host → agent and directory → “Start”. Needs a prepared host.
-- Ended agents leave the list after 10 minutes; “Continue this conversation” continues them.
+- Ended agents (also those stopped with “End”) leave the list after 10 minutes; “Continue this conversation” continues them.
 - Stopped agents (host restart and so on): “Resume”. Never automatic, gone after 7 days, not on Windows hosts.
 - Past conversations: host name → “AI agent sessions”, up to 50 per agent. “Open with” defaults to “None”. Not available when connecting straight to Windows.
 - Mute and nicknames (up to 40 characters) are stored on the host. Unread marks are on this phone only.

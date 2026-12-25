@@ -68,7 +68,7 @@ Change it under “Text” in the “Appearance” settings.
 | Letter Spacing | -2.0–8.0 | 0.0 |
 | Bottom Spacing | 0–48 px | 8 px |
 
-D2Coding and the fonts with “Nerd Font” or “NF” in their name come with the app. The others, except “System Default”, are downloaded from Google Fonts when you choose them, so you need a network connection.
+D2Coding and the fonts with “Nerd Font” or “NF” in their name come with the app. The others, except “System Default”, are downloaded from Google Fonts, so you need a network connection. Even with the default settings, the fonts for the app's own screens, Japanese and similar text, and symbols (Noto Sans) are downloaded the first time they are used.
 
 The text size of the box for typing Japanese and similar languages is under “IME Input Box” in the “Terminal & Input” settings.
 
@@ -102,6 +102,6 @@ For how tabs are shown, see [Tabs](tabs#tab-bar). For the layout of a wide scree
 - Custom themes: “New Theme”. Imports SSH Term JSON and links, Windows Terminal schemes and iTerm2 `.itermcolors` (64 KB, 32 themes per file).
 - Export: file, clipboard, link or QR code. Gallery: https://sshterm.iru-yo.com/themes/ .
 - Background image: “Background Image” in the settings. Opacity starts at 30%.
-- Text: size 8–32 (default 14), line height 1.0–2.0 (1.2), letter spacing -2–8 (0), bottom spacing 0–48 px (8). Fonts not in the app come from Google Fonts.
+- Text: size 8–32 (default 14), line height 1.0–2.0 (1.2), letter spacing -2–8 (0), bottom spacing 0–48 px (8). Fonts not in the app come from Google Fonts, including the default Noto Sans, the first time they are used.
 - The chat's text and theme are set apart from the terminal's, under “Chat View” in the settings.
 - Cursor: Auto (default), Block, Underline, Bar. Languages: English, Japanese, Korean, Simplified and Traditional Chinese, Vietnamese.

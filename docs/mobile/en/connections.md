@@ -6,7 +6,7 @@ A connection saves how to reach a host. Once it is saved, one tap on the home sc
 
 ## Add a connection {#add}
 
-Tap “Add Connection” on the home screen. While tabs are open, you can also use the + in the tab bar, then “Connections”, then the + at the top right.
+Tap “Add Connection” on the home screen. While tabs are open, tap the tab count at the top → “New Tab” → “Connections”, then the + at the top right.
 
 These are the fields:
 
@@ -81,7 +81,7 @@ This allows SHA-1 key exchange and host key signatures, CBC ciphers and hmac-md5
 
 - Edit: long-press the connection on the home screen, or choose “Edit connection settings” from its ⋮ menu.
 - Delete: choose “Delete” from the ⋮ menu. This cannot be undone. Only the connection on your phone goes away; kept shells and agents on the host keep running. If you get notifications from the host, you can choose to stop them too.
-- Reorder: tap the + in the tab bar, open “Connections”, then long-press a host and drag it.
+- Reorder: while tabs are open, tap the tab count → “New Tab” → “Connections”, then long-press a host and drag it.
 
 If you delete a jump host that another connection uses, that connection stops working. Choose another host to go through.
 
@@ -96,7 +96,7 @@ Automation apps such as Tasker can open a saved connection. Under “External Ap
 The connection is chosen by name. If two have the same name, the first match opens. With the app lock on, it connects after you unlock.
 
 <!-- digest -->
-- Add: “Add Connection” on the home screen, or the + in the tab bar → “Connections”. Name, host and user name are required. Defaults: port 22, user root, password authentication.
+- Add: “Add Connection” on the home screen. While tabs are open: the tab count → “New Tab” → “Connections”, then the + at the top right. Name, host and user name are required. Defaults: port 22, user root, password authentication.
 - Authentication: password, public key, or keyboard interactive (answers with the saved password; no one-time codes). The app does not ask for a password when connecting, so save it first.
 - Jump host: save it as a connection, then pick it in “Connect through (ProxyJump)”. Up to 8 deep.
 - Commands: “Initial Commands” are sent in order once connected. Reconnecting sends “Reconnect Commands”, or the initial ones if empty. With a kept shell, only the initial ones are sent, and only to a new shell.

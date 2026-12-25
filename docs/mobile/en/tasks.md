@@ -12,7 +12,7 @@ You need [Agent features](agents) on and the [host prepared](host-setup).
 2. Under “How to start”, choose “From an Issue / PR”.
 3. Pick a repository, then one of its open PRs and issues. You can filter by number or title.
 4. Under “What to open”, choose an agent or “Terminal”.
-5. Check the “Prompt” and tap “Create the task and start”.
+5. Check the “Prompt” and tap “Create the task and start”. With “Terminal” there is no prompt, and the button reads “Create the task and open a terminal”.
 
 Only GitHub repositories that are open in a terminal on the host are listed. If yours is missing, `cd` into it in a terminal and try again. Up to 30 PRs and 30 issues are shown.
 
@@ -110,7 +110,7 @@ If a repository is missing, add the folder that holds its worktrees under “Wat
 
 <!-- digest -->
 - Task = a working folder (usually its own worktree) and branch tied to one issue, PR or name.
-- Create: “Agent” on the home screen → “Start agent” on a host → “How to start”: “From an Issue / PR” or “With a name”. Needs Agent features and a prepared host.
+- Create: “Agent” on the home screen → “Start agent” on a host → “How to start”: “From an Issue / PR” or “With a name”. Opens an agent or a “Terminal” (no prompt). Needs Agent features and a prepared host.
 - Only GitHub repositories open in a terminal on the host can be picked. The issue and PR list needs `gh` signed in on the host.
 - Location: `<worktree folder>/<repository>/<name>`. An issue or PR can also use the “Source checkout”.
 - `.worktreeinclude` and added patterns = gitignored files to copy. `orca.yaml`: `sharedDirectories` = shared, `scripts.setup` = runs after creation. If the branch's setup differs from the source's, it waits for “Approve and run”.

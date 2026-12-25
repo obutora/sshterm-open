@@ -37,7 +37,7 @@ If a server supports only old methods such as SHA-1 or CBC, the app shows the re
 
 - **Keep the shell when the connection drops**: use a [kept shell](kept-shells). Turn on “Keep the shell on the host” in the connection's settings and open the tab again. The shell keeps running on the host, and you continue where you were after reconnecting.
 - **You use tmux or similar**: put a command such as `tmux attach` in “Reconnect Commands” in the connection's settings.
-- **It drops when you leave the app**: if you come back more than 15 minutes after you last did something, the app reconnects. To stay away longer, use a kept shell or tmux.
+- **It drops when you leave the app**: Android keeps the connection in the background for 15 minutes after you last did something. On iPhone and iPad it can drop sooner. If it is gone when you come back, the app reconnects. To stay away longer, use a kept shell or tmux.
 - **It drops when you are moving**: the app reconnects by itself when you switch between Wi-Fi and mobile data. A VPN app that gives the host a fixed address can also help.
 
 The app keeps trying to reconnect for about 100 seconds, then stops. After that, tap “Retry” or open the tab again.
@@ -103,7 +103,7 @@ The PIN cannot be reset. What you can do is under [If you forget the PIN](securi
 - No connection: the terminal shows the reason. Authentication = user name, password, key; cannot reach = server, network, VPN; refused = port and sshd; timed out = address and firewall; host name not found = typos and DNS. “Jump host …” means it failed at the jump host.
 - “Server key changed”: tap “Trust the new key” only if you know why.
 - Servers with old methods only: “Allow legacy algorithms for this connection and reconnect”.
-- Drops: use a kept shell, or `tmux attach` in “Reconnect Commands”. Coming back more than 15 minutes after the last action reconnects. Automatic tries stop after about 100 seconds.
+- Drops: use a kept shell, or `tmux attach` in “Reconnect Commands”. In the background, Android keeps the connection for 15 minutes after the last action; iPhone and iPad can drop it sooner. The app reconnects when you return. Automatic tries stop after about 100 seconds.
 - tmux scrolling: `set -g mouse on` in `~/.tmux.conf`, or copy mode (Ctrl+b, [).
 - Typing: “IME” on the mode bar (Ctrl+E) for Japanese and similar. Ctrl+E and Ctrl+R are taken by the app; both can be turned off in the settings.
 - Agent missing: check “Agent features”, the host's preparation and the card's line about agents not shown. Start it again in a new terminal after preparing. Agents in IDE extensions cannot be shown.

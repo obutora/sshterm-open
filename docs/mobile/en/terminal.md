@@ -12,9 +12,11 @@ In full-screen programs such as vim, less and tmux, the swipe goes to the progra
 
 Tap “Scroll” for scroll mode.
 
-- The keyboard hides, and swiping never types anything.
+- The keyboard hides.
 - Full-screen programs always get a mouse wheel.
 - Programs that take mouse input get your taps as clicks.
+
+In a full-screen program that does not take mouse input, the wheel can arrive as stray input. Swipe without scroll mode there.
 
 If you cannot scroll inside tmux, add `set -g mouse on` to `~/.tmux.conf` on the host.
 
@@ -36,7 +38,9 @@ What tmux or vim on the host copies to the clipboard (OSC 52) goes to your phone
 
 ### Select mode {#select-mode}
 
-Use select mode to start selecting as soon as you touch the screen. In “Input Assist Toolbar” in the settings, turn on “Select” under “Mode bar buttons”, and it appears on the mode bar.
+Use select mode to start selecting as soon as you touch the screen. Long-press an empty spot and tap “Select”, or press `Ctrl+Shift+S` on an external keyboard.
+
+If you use it often, turn on “Select” under “Mode bar buttons” in “Input Assist Toolbar” in the settings. It then always shows on the mode bar.
 
 - Drag to select a range.
 - Double-tap for a word, triple-tap for a line.
@@ -105,8 +109,8 @@ If you open a session that is also open in a terminal on a PC, it keeps the PC's
 “Fit to this device” at the top changes it to your phone's size. The PC's display is then garbled until its terminal is resized.
 
 <!-- digest -->
-- Scroll back by swiping. 10,000 lines by default, 1,000–50,000 with “Scrollback Lines” in the settings. Full-screen programs get a mouse wheel or arrow keys. tmux needs `set -g mouse on`.
-- Copy: long-press selects a word, drag the dots, then “Copy”. “Select All” takes only the visible screen. Select mode is not on the mode bar at first.
+- Scroll back by swiping. 10,000 lines by default, 1,000–50,000 with “Scrollback Lines” in the settings. Full-screen programs get a mouse wheel or arrow keys. Scroll mode always sends a wheel, which can be stray input in programs that take no mouse. tmux needs `set -g mouse on`.
+- Copy: long-press selects a word, drag the dots, then “Copy”. “Select All” takes only the visible screen. Select mode: long-press an empty spot → “Select”, or Ctrl+Shift+S. The settings can add it to the mode bar.
 - For long output, “Output” shows it as text you can select, search and copy whole.
 - Search: “Search” on the mode bar covers the screen and scrollback, with match case and regular expressions.
 - With prompt marks (OSC 133): move between prompts and copy one command's output. Preparing the host adds the marks.

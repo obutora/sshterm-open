@@ -19,6 +19,7 @@ The filer is separate from the terminal and does not follow its `cd` commands. Y
 ## Move between folders {#navigate}
 
 - Tap a folder to go in, and `..` to go up.
+- Tapping a symbolic link to a folder does not open it. Enter its path instead, as described below.
 - The arrow at the top goes back to the previous folder, and the house goes to your home folder. On a phone, swiping sideways on the list goes back too.
 - Tap the path to edit it. Enter the folder you want and confirm.
 - “Refresh” reads the list again.
@@ -37,7 +38,7 @@ Tap a file to see what is in it. On a wide screen the list is on the left and th
 | Images (PNG, JPEG, GIF, BMP, ICO, WebP) | Up to 10 MB. Zoom with two fingers |
 | Anything else, or larger files | Not shown, but you can download it |
 
-Whether a file is text is decided by its extension and name. A file with an unknown extension is not shown.
+Whether a file is text is decided by its extension and name. A file with an unknown extension is not shown. Neither are files such as `.bashrc` and `.gitignore`.
 
 Copy a selection of the text, or everything with “Copy all”. Long lines wrap at first. Change that with “Word Wrap” under “File Preview” in the settings.
 
@@ -76,9 +77,9 @@ The filer needs SFTP on the host.
 - A tab showing a host's files over SFTP: preview, upload, download, rename, delete. No editing and no creating files or folders.
 - Open: the folder button on a connection's row, “Filer” on a host under “Agent” on the home screen, or a task's details. Starts in the home folder; change it in the settings under “File Preview” → “Default Opening Path”.
 - Does not follow `cd` in the terminal. File paths in the terminal do not open in it.
-- Preview limits: text 512 KB, images 10 MB.
+- Preview limits: text 512 KB, images 10 MB. Files with an unknown extension, and files such as `.bashrc` and `.gitignore`, are not shown.
+- Tapping a symbolic link to a folder does not open it; enter its path.
 - Upload takes several files and replaces files of the same name without asking. Folders cannot be downloaded.
 - Deleting is final. Folders can be deleted only when empty.
-- Sort by name (default), size or date. Hidden files are not shown at first.
-- Bookmarks are per host and are also offered when starting an agent.
+- Sort by name (default), size or date. Hidden files are not shown at first. Bookmarks are per host and are also offered when starting an agent.
 - Not available without SFTP, or with WSL through Windows' SSH server.

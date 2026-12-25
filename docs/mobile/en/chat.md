@@ -4,6 +4,8 @@ description: Read an agent's conversation as a chat, send prompts, answer approv
 ---
 The chat view shows the conversation of an agent running in a terminal in an easy-to-read form. The agent keeps running on the host, so you can switch between the chat and the terminal at any time. The chat view is a beta.
 
+It needs “Agent features” and, under “Chat view”, “Show the chat view” turned on in the settings.
+
 ## Open {#open}
 
 - Tap a row in the [list of agents](agents).
@@ -75,7 +77,7 @@ An agent stopped by a usage limit shows “Continue at reset (time)”. Tap it a
 Close any menu on the agent's screen before you book. If anything is typed into the agent after that, the booking is not sent.
 
 <!-- digest -->
-- Open: a row in the list of agents, or “Chat” on the terminal's mode bar. Back with “Show the terminal”. A beta.
+- Open: a row in the list of agents, or “Chat” on the terminal's mode bar. Back with “Show the terminal”. Needs “Agent features” and “Show the chat view” on in the settings. A beta.
 - Send: the send button; on a hardware keyboard Enter sends and Shift+Enter breaks the line. Messages wait while disconnected. `/` commands can be sent, but are not suggested.
 - No attach button. Send the file with “Upload” on the mode bar and paste the copied path.
 - “Sent prompts” puts an earlier prompt back into the box.

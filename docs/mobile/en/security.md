@@ -13,6 +13,8 @@ The app locks:
 - when you start it
 - when you come back after being away for the number of seconds you set
 
+The lock screen appears over the home screen and the terminals. If a page such as Settings is open, it appears when you go back to the home screen.
+
 Unlock with the PIN. On devices that support it, you can also tap the button on the screen and use biometrics or the device's passcode.
 
 | Item | Range | Default |
@@ -36,7 +38,7 @@ There is no way to reset the PIN. Changing it and turning the app lock off both 
 
 Saved connections, passwords, private keys, the command history and push notification destinations are stored encrypted on the phone. The encryption key is in the OS keychain on iPhone and iPad, and in storage protected by the Keystore on Android.
 
-- A private key leaves the phone only when you back it up, move to a new phone or export it to the desktop app. See [Keys](keys).
+- A private key leaves the phone when you back it up, move to a new phone or export it to the desktop app. See [Keys](keys). Apart from that, the device backup your OS makes may include the data, still encrypted.
 - A settings backup has no passwords or keys in it.
 - On Android, encrypted data may not open after it is restored from a device backup. When you change phones, use [Move to a New Phone](transfer#new-phone).
 
@@ -61,10 +63,13 @@ The app does not collect or send usage data or crash reports. Besides SSH, the a
 
 | To | When | What |
 |---|---|---|
-| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications, with project and tool names |
+| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications, with the host name, the project (or nickname and task), tool names and the text of an agent's question |
 | sshterm.iru-yo.com | At most once a day | Reads a file of polls and announcements. Nothing is sent |
 | GitHub | When stagent, a small helper program, is installed on a host | Downloads stagent, on the host or, if that fails, on the phone |
-| Google Fonts | When you use a font that does not come with the app | Downloads the font |
+| GitHub | When you use the [GitHub screen or tasks](tasks) | `gh` on the host talks to GitHub |
+| Anthropic, OpenAI, Google | When [usage limits](usage) are measured | The host asks for them. Measuring with the private API, off at first, uses the agent's login token |
+| App Store, Google Play | For tips and reviews | Handles the purchase or review |
+| Google Fonts | The first time you use a font that does not come with the app | Downloads the font. Even with the default settings, this includes the fonts for the app's screens, Japanese and similar text, and symbols (Noto Sans) |
 
 To stop reading the polls file, turn off “Show polls” under “About” in the settings. Tapping a poll opens your browser, and you answer on that page. The link has a random string, different for each poll, so that one person is not counted twice.
 
@@ -72,7 +77,7 @@ The theme gallery, the contact form and the terms open in your browser when you 
 
 ## What goes on your hosts {#on-host}
 
-Using the agent features or kept shells puts stagent on the host, in `~/.ssh-term/agent`. With the agent features off, nothing is installed on your hosts. To remove it, see [Preparing a host](host-setup).
+Using the agent features or kept shells puts stagent on the host, in `~/.ssh-term/agent`. Preparing a host also adds lines to the settings files of the shell and the agents, after showing you the changes. With the agent features off, nothing is installed on your hosts. To remove it, see [Preparing a host](host-setup).
 
 ## Connections from other apps (Android) {#external}
 
@@ -81,9 +86,9 @@ With “Connect via Intent” on, under “External App Integration” in the se
 <!-- digest -->
 - SSH goes straight from the phone to the host, never through the developer's servers. No usage data or crash reports are sent.
 - App lock: “App Lock” under “Security” in the settings. Off at first. PIN of 4–8 digits; biometrics or the device's passcode also unlock.
-- Locks at start and after 30 s away (10–300 s). 5 wrong PINs (3–10) mean a 5-minute wait.
+- Locks at start and after 30 s away (10–300 s). The lock screen appears over the home screen and the terminals; with a page such as Settings open, it appears when you go back to the home screen. 5 wrong PINs (3–10) mean a 5-minute wait.
 - A forgotten PIN cannot be reset. If biometrics still opens the app, transfer or back up. If not, the only way is to erase the app's data, connections and keys included.
-- Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore.
+- Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore. The OS's device backup may include them, still encrypted.
 - Server keys: you trust one the first time, and it is checked every time after. If it changes, the connection is blocked with “Server key changed”.
-- Other traffic: push destinations (from the host, with project and tool names), the polls file (read at most once a day, can be turned off), GitHub (stagent), Google Fonts.
+- Other traffic: push destinations (from the host, with host, project and tool names and question text), the polls file (read at most once a day, can be turned off), GitHub (stagent, and `gh` on the host), usage limits (from the host to Anthropic, OpenAI or Google), the stores (tips, reviews), Google Fonts (including the default Noto Sans).
 - “Connect via Intent” on Android is off at first.

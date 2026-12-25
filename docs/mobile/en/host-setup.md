@@ -69,11 +69,12 @@ Tap the “Prepare this host” row of the host to open its state and options.
 Choose “Remove the preparation of this host” from “⋮” on the “Prepare this host” row, check the files and tap “Remove”.
 
 - This removes the shell settings, the agents' hooks, the statusLine relay and this host's [push notification](notifications) settings.
+- It also undoes “Start automatically” for [schedules](schedules).
 - Running agents are not stopped.
 - Terminals already open on the PC keep the preparation until you close them.
 - If the app turned on “Keep running after logout” or “Keep WSL running”, you can choose whether to undo them as well.
 
-stagent itself stays. To delete it, choose “Remove stagent from the server” in the menu at the top right of the chat view. Agents and kept shells then stop being available to your other devices that use this host too.
+stagent itself stays. To delete it, choose “Remove stagent from the server” in the menu at the top right of the chat view. Agents and kept shells then stop being available to your other devices that use this host too. The host's preparation and its scheduled runs are deleted as well.
 
 <!-- digest -->
 - Where: “Agent” on the home screen → “Make the agents on this host available” on the host → review “Files to change” → “Set up”. Turn on “Agent features” in the settings first.
@@ -82,5 +83,5 @@ stagent itself stays. To delete it, choose “Remove stagent from the server” 
 - Optional items: MCP (Claude Code, Codex), Claude's statusLine, keep running after logout (Linux), Terminal's confirmation (Mac), keep WSL running.
 - Supported: Linux, macOS, Windows (x86-64, ARM64); bash, zsh, fish, PowerShell. Not with Git Bash as the Windows default shell. On Windows, closing the console ends the agent.
 - stagent on a prepared host updates by itself. New hooks go in only after you review them with “Update”.
-- “Remove the preparation of this host” undoes the settings, including push settings. Running agents continue and stagent stays.
-- Delete stagent with “Remove stagent from the server” in the chat view's menu.
+- “Remove the preparation of this host” undoes the settings, including push settings and the automatic start for schedules. Running agents continue and stagent stays.
+- Delete stagent with “Remove stagent from the server” in the chat view's menu. The preparation and scheduled runs go too.

@@ -23,7 +23,7 @@ Tap “Sessions” under a host to fold that host's tabs.
 
 Choose “Rail” for “Getting around on a wide screen” in the “Appearance” settings. The left side becomes a narrow column with “Home”, “Tabs” and “Settings”. Next to it is the list of open tabs, then the terminal. A button folds the list. In a narrow window the list folds or hides by itself.
 
-In both the rail's list and the sidebar's, tap a tab to switch to it. In the sidebar's list you can also touch and hold a tab to reorder it.
+In both the rail's list and the sidebar's, tap a tab to switch to it. Touch and hold a tab to reorder it among the tabs of the same host. You cannot reorder in the folded rail list.
 
 ## Home layout {#home}
 
@@ -58,7 +58,7 @@ Nothing changes when the fold is vertical, or on small foldables that fold top t
 
 ## Shortcuts of a hardware keyboard {#keyboard}
 
-They work while a tab is open. On a Mac keyboard, use `Ctrl` too.
+They work while a tab is open. On a Mac keyboard, use `Ctrl` for them as well. In the terminal on iPhone and iPad, `Cmd+C`, `Cmd+V` and `Cmd+A` also copy, paste and select all.
 
 | Action | Default keys |
 |---|---|
@@ -96,11 +96,11 @@ To type Japanese and similar languages on a hardware keyboard, see [Typing](typi
 
 <!-- digest -->
 - Wide layout: the window's shorter side is at least 600 (iPad, tablets, unfolded foldables). A narrow split window uses the phone layout. A phone on its side does not count.
-- Sidebar (default): open tabs, connections, settings. Hides where the terminal would drop below 80 columns; the top left button brings it out. “Getting around on a wide screen” in the “Appearance” settings switches to “Rail”.
+- Sidebar (default): open tabs, connections, settings. Hides where the terminal would drop below 80 columns; the top left button brings it out. “Getting around on a wide screen” in the “Appearance” settings switches to “Rail”. In either list, touch and hold to reorder among the same host's tabs (not in the folded rail).
 - Home: “Side by side” (default; needs a prepared host) or “Switch”, under “Home on a wide screen”. Shown only on a wide screen.
 - Two tabs side by side: open two or more tabs and use the tab bar's button. Wide screens only. Left and right above 70 columns each, else stacked. Two at most.
 - Settings have two panes. The filer has two from a width of 600, on a phone on its side too.
 - Half fold a foldable with the fold across: terminal above, tabs and keys below.
-- Default shortcuts: IME Ctrl+E, copy Ctrl+Shift+C, paste Ctrl+Shift+V, next / previous tab Ctrl+Tab / Ctrl+Shift+Tab, open tabs Ctrl+Shift+Space, bottom bars Ctrl+Shift+F, Go to Anything Ctrl+Shift+K, palette Ctrl+Shift+P, select Ctrl+Shift+S.
+- Default shortcuts: IME Ctrl+E, copy Ctrl+Shift+C, paste Ctrl+Shift+V, next / previous tab Ctrl+Tab / Ctrl+Shift+Tab, open tabs Ctrl+Shift+Space, bottom bars Ctrl+Shift+F, Go to Anything Ctrl+Shift+K, palette Ctrl+Shift+P, select Ctrl+Shift+S. In the terminal on iPhone and iPad, Cmd+C, V and A work too.
 - Change them under “Keyboard Shortcuts” in the settings. “Switch Tabs by Number” (Alt+1–9) is off at first. On Android, Back can send Esc (on by default).
 - With a hardware keyboard on a wide screen the key toolbar hides; “Keys” at the bottom right shows it.

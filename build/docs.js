@@ -280,7 +280,7 @@ ${previewImage(guide.image)}
 <link rel="stylesheet" href="/docs.css">
 <script type="module" src="/docs.js"></script>
 </head>
-<body>
+<body class="docs-${app}">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="${guide.home}"><img src="/desktop/img/app-icon.png" alt="" width="30" height="30">${product}</a>

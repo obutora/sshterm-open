@@ -89,7 +89,7 @@ In the list, failed and automatically stopped ones are under “Needs attention�
 ## If it does not run {#not-running}
 
 - A time that comes while the previous run is still going is skipped.
-- After a restart, a host may run nothing until the app connects. If you are asked to “Keep scheduled runs going after a restart” when you create the first one, choose “Install”. Later, use “Start automatically” above the list.
+- After a restart, a host may run nothing until the app connects. If you are asked to “Keep scheduled runs going after a restart” when you create the first one, choose “Install”. Later, use “Start automatically” above the list. This starts stagent when you log in to the host. On a Mac host, runs may wait after a restart until someone logs in.
 - Times missed because of a restart are made up with a single run when the app connects.
 - On a Mac host, Claude Code may not run while nobody is logged in to the Mac's desktop. Open `claude` once in this app's terminal and use `/login` to fix it.
 
@@ -101,4 +101,4 @@ In the list, failed and automatically stopped ones are under “Needs attention�
 - Time limit 1 hour at first. Up to 3 retries, and an automatic stop after 3, 5 or 10 failures in a row (both off at first).
 - Notify: only when something went wrong (at first), every time, never. Turn on push notifications to get them on the phone.
 - History shows results, output and conversations; “Continue this conversation” takes over. Output of the newest 5 runs is kept.
-- A time that overlaps a running run is skipped. Times passed while paused are not made up. “Start automatically” keeps runs going after a restart.
+- A time that overlaps a running run is skipped. Times passed while paused are not made up. “Start automatically” keeps runs going after a restart; on a Mac host they may wait until someone logs in.

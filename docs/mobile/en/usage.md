@@ -8,10 +8,16 @@ See how many tokens your agents used and how much of the services' limits is gon
 
 1. Open “Open tabs” from the tab bar.
 2. Tap the usage summary at the top.
+3. In “Hosts”, tap the host you want.
 
-If you have several hosts, switch between them at the top right of the usage screen. “Hosts” there shows today's tokens and the limits of every host together.
+“Hosts” lists today's tokens and the limits of every host. If you have several hosts, you can also switch at the top right of the screen.
 
-Choose what the summary shows with “Usage summary” in the settings: “5h and week”, “5h only”, “Week only” or “Hide”. “Usage summary grouping” is “By provider” at first and can be “By host”. While there is no limit value yet, the summary does not appear.
+### Choose what the summary shows {#summary}
+
+Choose what the summary shows with “Usage summary” in the settings: “5h and week”, “5h only”, “Week only” or “Hide”. Choose how it is grouped with “Usage summary grouping”.
+
+- “By provider” (default): the summary does not appear while there is no limit value yet.
+- “By host”: prepared hosts appear even without a limit value. Tap a host to open its usage screen directly.
 
 ## Limits {#limits}
 
@@ -21,7 +27,7 @@ Choose what the summary shows with “Usage summary” in the settings: “5h an
 |---|---|---|
 | Claude Code | Its statusLine | You use Claude Code (Pro or Max) |
 | Codex | Codex's conversation records | You use Codex |
-| Antigravity CLI | `/usage` | You open the usage screen |
+| Antigravity CLI | `/usage` | SSH Term is open in front (at most every 15 minutes), and when you open the usage screen |
 
 Limits known from Oh My Pi's records are shown too.
 
@@ -29,7 +35,7 @@ Limits known from Oh My Pi's records are shown too.
 - A value measured more than an hour ago is marked “Old value”.
 - Some agents also show limits per model.
 
-Under “How limits are measured”, you can also measure Claude and Codex with a private API. This keeps the values fresh while you are not using the agent. It is off at first. When it is on, stagent on the host reads the agent's login token. It never changes it. The API is not public, so it may stop working.
+Under “How limits are measured”, you can also measure Claude and Codex with a private API. Even while you are not using the agent, it measures while SSH Term is open in front, at most every 15 minutes, and when you open the usage screen. It does not measure while the app is closed. It is off at first. When it is on, stagent on the host reads the agent's login token. It never changes it. The API is not public, so it may stop working.
 
 ### Limit notifications {#limit-notifications}
 
@@ -58,7 +64,7 @@ Copilot CLI's usage is not counted. Usage is counted from the records on the hos
 - “Achievements”: the days your tokens, streak, conversations or instructions reached a milestone, and the progress to the next one.
 - “Supporter badges”: the times you supported development from this phone.
 
-The streak is the number of days in a row your agents used tokens. If you have not used them today yet, it counts up to yesterday. “Instructions given” counts the approvals, answers and replies sent from this phone.
+The streak is the number of days in a row your agents used tokens. If you have not used them today yet, it counts up to yesterday. “Instructions given” counts the approvals, answers and replies sent from the chat view on this phone. What you type in the terminal is not counted.
 
 Reaching a milestone shows a celebration. To hide it, turn off “Celebrate achievements” in the settings. Achievements are still counted.
 
@@ -76,11 +82,12 @@ Reaching a milestone shows a celebration. To hide it, turn off “Celebrate achi
 “This week” is the 7 days up to today, and “This month” the 30 days up to today.
 
 <!-- digest -->
-- Where: “Open tabs” from the tab bar → the usage summary at the top. Covers prepared hosts.
+- Where: “Open tabs” from the tab bar → the usage summary at the top → a host in “Hosts”. Covers prepared hosts.
+- With the default “By provider”, the summary needs a limit value to appear. “By host” shows without one and opens the host you tap.
 - Limits: Claude Code (statusLine), Codex (records), Antigravity CLI (`/usage`), and Oh My Pi's records. Colors change at 60% and 80%. Values over an hour old are marked “Old value”.
-- Measuring with the private API is for Claude and Codex only and off at first.
+- Measuring with the private API is for Claude and Codex only and off at first. The private API and Antigravity CLI are measured while the app is in front (at most every 15 minutes) and when the usage screen opens.
 - Limit notifications at 80%, 100% and the reset, on by default. Switch them with “Usage limits” under push notifications.
 - Ranges: today, 7 days, 30 days, all. Breakdown by agent, model or project. Copilot CLI is not counted.
 - Estimated cost is in US dollars and not a bill. Models without a price are left out of the total.
-- Records add up all hosts: tokens, streak, conversations, instructions given, achievements. Instructions are counted on this phone only.
+- Records add up all hosts: tokens, streak, conversations, instructions given, achievements. Instructions are only those sent from the chat view on this phone.
 - Share image: top right of Records. Cost and instructions are off at first. Host names and projects never appear.

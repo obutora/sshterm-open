@@ -59,8 +59,9 @@ html { scroll-padding-top: 88px; }
   .docs-menu { display: block; }
 }
 @media (max-width: 599px) {
-  /* The language is in the foot; the bar has room for the name and the guide. */
-  .top nav .btn { display: none; }
+  /* The language is in the foot; beside the desktop app's long name there is
+     room only for the guide. */
+  .docs-desktop .top nav .btn { display: none; }
 }
 
 /* ---------- Page ---------- */

@@ -54,9 +54,11 @@ No push is sent:
 
 The title reads like “host · agent · project”. If the agent has a [nickname](agents#marks), that is shown. The text is short, such as “Needs approval”, sometimes with the name of the tool. When an agent asks a question, the text is the question.
 
-Tap the notification to open SSH Term at that agent. Notifications of a host this phone has never connected to cannot be opened.
+Tap an ntfy notification to open SSH Term at that agent. In Slack, Discord or Telegram, tap “Open in SSH Term” in the message. It opens through a page in the browser.
 
-With ntfy, project names, tool names and questions pass through the ntfy server (ntfy.sh by default). In a chat service they stay there, and everyone in the channel can read them.
+Notifications of a host this phone has never connected to cannot be opened.
+
+With ntfy, host names, nicknames, project names, tool names and questions pass through the ntfy server (ntfy.sh by default). In a chat service they stay there, and everyone in the channel can read them.
 
 | Destination | Next notification of the same agent | After you answer |
 |---|---|---|
@@ -70,6 +72,8 @@ With ntfy, project names, tool names and questions pass through the ntfy server 
 While SSH Term is open in front, a short notice appears on the screen. “Open” takes you to the agent.
 
 Under “Activity” in the settings, switch “Tab marks” and “In-app notifications” for each state. Tab marks are on at first for working, needs you, done and failed. In-app notifications do not exist for working and are on at first for the others.
+
+Schedules, usage limits and notifications from the terminal follow “[What to send](notifications#kinds)” inside the app too.
 
 ## Stop notifications {#stop}
 
@@ -92,15 +96,15 @@ The host's row shows its state and last failure. Use “Send a test” and answe
 - “Needs preparing”: [prepare the host](host-setup). “Not sent to the host yet (not connected)”: connect to it.
 - “Cannot send to chat (stagent needs an update)”: tap it to update stagent.
 - If you are asked about another phone's destination, choose “Use the same one” or “Switch to this phone's”.
-- After restoring a backup, enter the access token of your own server again.
+- After restoring a backup, enter the access token of your own server again. The URL of a chat destination is not in the backup either. It comes back when a host that has it is connected. If it does not, tap “Paste again”.
 
 <!-- digest -->
 - Where: “Push notifications” in the settings. Needs a prepared host. Destinations: the ntfy app and one of Slack, Discord or Telegram, usable together.
 - ntfy: “Open in ntfy” on Android; on iPhone and iPad copy the topic URL and paste it with + in ntfy. Then send a test.
 - Sent by default: approvals, input, finished turns, failures, abnormal exits, schedules, usage limits, agent requests. Terminal notifications are off.
 - Nothing is pushed while you use that terminal at the PC, or while SSH Term is in front watching the host.
-- Title: host, agent, project (or the nickname). Text: a short state and tool name, or the agent's question. Tapping it opens the agent.
+- Title: host, agent, project (or the nickname). Text: a short state and tool name, or the agent's question. Tapping an ntfy notification opens the agent; in chat services, tap “Open in SSH Term” in the message.
 - On Android ntfy replaces notifications and clears them when resolved; on iPhone and iPad they stay. Discord and Telegram change to “Resolved”; Slack messages stay.
 - “Mute” is per agent, “Don't send from this host” per host. Hosts stop the next time they are connected.
-- In-app notifications and tab marks are set per state under “Activity” in the settings.
+- In-app notifications and tab marks are set per state under “Activity” in the settings. Schedules, usage limits and terminal notifications follow “What to send”.
 - Nothing arrives: use “Send a test” and look at the host's row; check the notification permission, the subscription, the preparation and stagent's version.

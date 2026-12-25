@@ -53,6 +53,8 @@ test('the pages run no inline code, and every link to the site leads to a page, 
   const ids = new Map(pages.map(([path, html]) => [path, [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])]));
   for (const [path, html] of pages) {
     assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
+    const image = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
+    assert.ok(image.startsWith(`${SITE}/`) && existsSync(join(publicDir, image.slice(SITE.length))), `${path}: ${image}`);
     assert.doesNotMatch(html.replace('<script type="module" src="/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;

@@ -38,7 +38,7 @@ These tabs do not go on until you do something:
 
 When this happens to a tab that is not on screen, a red dot appears on the tab count. “Open tabs” says what it is in words, such as “Needs approval”, “Question” or “Waiting for input”. A tab whose agent finished its turn and that you have not looked at yet is marked “Done”.
 
-To keep the marks still, turn off “Bounce and scroll tabs that need you” in the “Appearance” settings. “Activity” in the settings chooses which states get a mark.
+To keep the marks still, turn off “Bounce and scroll tabs that need you” in the “Appearance” settings. “Activity” in the settings chooses which states get a mark beside the tab name, and whether “Done” shows. The red dot on the tab count and words such as “Needs approval” show whatever you choose there.
 
 ## The tab menu {#menu}
 
@@ -70,7 +70,7 @@ Tap a group's heading to fold or unfold it. Touch and hold the heading for these
 | Rename | Gives the group a name. It starts as “Group 1” and so on |
 | Change color | Red, orange, yellow, green, blue, purple or gray |
 | Ungroup | Keeps the tabs and removes the group |
-| Close the group's tabs | Closes them together. Kept shells and agents keep running on the host; other shells end |
+| Close the group's tabs | Closes them together. Kept shells and agents keep running on the host; other shells end. If a connected shell would end, the app asks first |
 
 ## Give a nickname {#nickname}
 
@@ -100,7 +100,7 @@ If you missed it, tap the tab count, open “Recently closed” and tap “Bring
 
 You have 30 seconds. “Bring back closed tabs for” in the settings offers Off, 10 s, 30 s, 1 min, 5 min and 10 min. “Undo” itself stays on screen for 8 seconds at most.
 
-The tabs of ordinary SSH terminals, filers and host screens cannot be brought back.
+The tabs of ordinary SSH terminals, filers and host screens cannot be brought back. Tabs you closed together with “Close the group's tabs” get no “Undo” and are not in “Recently closed” either. Their agents and kept shells still run on the host, so you can open them again from the home screen.
 
 ## Go to anything and the command palette {#palette}
 
@@ -112,10 +112,10 @@ In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll t
 <!-- digest -->
 - Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs and groups are gone once the app quits.
 - Tab bar style: “Tab bar” in the “Appearance” settings. “Tab strip” (default) or “Current tab only” (swipe left or right for the next one).
-- Tabs that need you: needs approval, question, waiting for input, connection error, not found. A red dot on the tab count when one is off screen.
+- Tabs that need you: needs approval, question, waiting for input, connection error, not found. A red dot on the tab count when one is off screen. “Activity” controls the marks beside names and “Done”; the red dot and the words always show.
 - Reorder: touch and hold, then drag; or “Move earlier” / “Move later”. In “Open tabs”, only among the same host's tabs.
-- Groups: touch and hold → “Add to new group”. They can span hosts. Tap the heading to fold; touch and hold it to rename, change color (7 colors), ungroup or close all.
+- Groups: touch and hold → “Add to new group”. They can span hosts. Tap the heading to fold; touch and hold it to rename, change color (7 colors), ungroup or close all (asks first if a connected ordinary shell would end).
 - Nicknames: agents and kept shells only, up to 40 characters. Kept on the host and shown in the desktop app too. Needs the agent features on.
 - Close: agents keep running; for a kept shell you choose to end or keep it; other terminals end without asking.
-- Bring back: only agent and kept shell tabs. 30 seconds by default, Off or 10 s to 10 min. “Undo”, or the tab count → “Recently closed”.
+- Bring back: only agent and kept shell tabs. 30 seconds by default, Off or 10 s to 10 min. “Undo”, or the tab count → “Recently closed”. Tabs closed as a group cannot be brought back.
 - “Go to Anything” and “Command Palette”: buttons at the right end of the key toolbar, or Ctrl+Shift+K and Ctrl+Shift+P.

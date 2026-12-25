@@ -41,7 +41,7 @@ At first it holds these keys, from the left:
 
 Hold a key to repeat it. The two buttons at the right end are [“Go to Anything” and “Command Palette”](tabs).
 
-For other Ctrl and Alt combinations, show the “Modifiers” group. Tap Ctrl, Alt or Shift, and it applies to the next key you press. The group is hidden at first.
+For other Ctrl and Alt combinations, show the “Modifiers” group. The group is hidden at first. Tap Ctrl, Alt or Shift, and it applies to the next key you press. After a key on the key toolbar it turns off by itself. After a key on the phone's keyboard it stays on, so tap the button again to turn it off.
 
 ## Rearrange and add keys {#customize-toolbar}
 
@@ -96,6 +96,8 @@ The app keeps up to 10,000 commands for each host and user. They are stored encr
 
 The history holds what you typed up to Enter. A password typed for `sudo`, for example, can end up in it. If you don't want that, turn off “Save Command History”. Suggestions stop as well.
 
+Turning it off does not delete what is already saved. If a password was saved, bring it up as a suggestion and long-press it to remove it before you turn the history off.
+
 ## External keyboards {#hardware-keyboard}
 
 Type into the terminal with a Bluetooth or USB keyboard as usual. For text that needs conversion, press `Ctrl+E` for IME mode.
@@ -127,10 +129,10 @@ Some things differ by device.
 
 <!-- digest -->
 - Text that needs conversion (Japanese and so on): IME mode, with “IME” on the mode bar or Ctrl+E on an external keyboard. Sending adds Enter. Line break: the button or Shift+Enter.
-- Key toolbar: arrows, Esc, Tab, C-C, tmux, Home/End, F1–F12 and more. Ctrl, Alt and Shift buttons (“Modifiers”) are hidden at first. Hold a key to repeat.
+- Key toolbar: arrows, Esc, Tab, C-C, tmux, Home/End, F1–F12 and more. Ctrl, Alt and Shift buttons (“Modifiers”) are hidden at first. After a key on the phone's keyboard they stay on; tap again to turn off. Hold a key to repeat.
 - Change it under “Input Assist Toolbar” in the settings: visibility, order, new buttons, your own groups, 1 or 2 rows, hiding whole bars, reset.
 - Custom commands: made in “Custom Commands” on the same screen, sent with one tap. Add Enter at the end to run them.
 - Suggestions: up to 8, from history and the names, subcommands and flags of commands. A tap runs one at once, Tab only enters it. “Suggest” on the mode bar switches them.
-- History: 10,000 commands per host and user, encrypted on the phone. Search with Ctrl+R. Typed passwords can end up in it. Turn it off under “Command History”.
+- History: 10,000 commands per host and user, encrypted on the phone. Search with Ctrl+R. Typed passwords can end up in it. Turn it off under “Command History”; that does not delete saved entries. Long-press a suggestion to delete it, before turning the history off.
 - External keyboards: change shortcuts under “Keyboard Shortcuts”. On wide screens the key toolbar hides; “Keys” at the bottom right shows it. Android sends Back as Esc (on by default).
 - Korean types directly on Android; use IME mode with an external keyboard on iPad. Vietnamese Telex and VNI need IME mode.
