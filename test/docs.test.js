@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, SOURCE, docsFiles, pagesOf } from '../build/docs.js';
 import { run } from '../public/docs.js';
+import { marked, piecesOf, search, wordsOf } from '../public/docs-search.js';
 import { headersFor } from './headers.js';
 
 const SITE = 'https://sshterm.iru-yo.com';
@@ -55,7 +56,7 @@ test('the pages run no inline code, and every link to the site leads to a page, 
     assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
     const image = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
     assert.ok(image.startsWith(`${SITE}/`) && existsSync(join(publicDir, image.slice(SITE.length))), `${path}: ${image}`);
-    assert.doesNotMatch(html.replace('<script type="module" src="/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
+    assert.doesNotMatch(html.replace(/<script type="module" src="\/docs(?:-search)?\.js"><\/script>/g, ''), /<script|<style|\sstyle=|\son\w+=/i, path);
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;
       const [target, id] = url.replace(SITE, '').split('#');
@@ -143,4 +144,48 @@ test('the copy button copies the digest; when it cannot, it opens and selects th
   assert.equal(refused.elements.digest.open, true);
   assert.equal(refused.selected(), refused.elements['digest-text']);
   assert.match(refused.elements['digest-status'].textContent, /^コピーできませんでした/);
+});
+
+const indexOf = (path) => JSON.parse(files.get(path).replace(/^export default ([\s\S]*);\n$/, '$1'));
+
+test('the search index covers every page, and each result leads to its section', () => {
+  for (const [app, base] of Object.keys(GUIDES).flatMap((a) => [[a, `${a}/docs`], [a, `ja/${a}/docs`]])) {
+    const entries = indexOf(`${base}/search.js`);
+    for (const page of pagesOf(app)) assert.ok(entries.some((e) => e.url === `/${base}/${page}`), page);
+    for (const { url, text } of entries) {
+      const [page, id] = url.slice(1).split('#');
+      const html = files.get(`${page}.html`);
+      assert.ok(html && (!id || html.includes(` id="${id}"`)), url);
+      assert.doesNotMatch(text, /<\/?(?:p|td|img|code|a)\b|&(?:lt|gt|amp|quot|#\w+);/, url);
+    }
+    assert.ok(files.get(`${base}.html`).includes(`data-src="/${base}/search.js"`), base);
+  }
+});
+
+test('the search needs every word, and does not mind case, width, kana or a missing space', () => {
+  const ja = indexOf('ja/mobile/docs/search.js');
+  const urls = (query) => search(ja, wordsOf(query)).map((e) => e.url);
+  assert.deepEqual(wordsOf('ＳＳＨ鍵　たぶ'), ['ssh', '鍵', 'タブ']);
+  assert.match(urls('SSH鍵')[0], /\/keys/);
+  assert.deepEqual(urls('ｓｓｈ　鍵'), urls('SSH鍵'));
+  assert.deepEqual(urls('たぶ'), urls('タブ'));
+  assert.ok(urls('通知 届かない').length > 0 && urls('通知 届かない').length < urls('通知').length);
+  assert.deepEqual([urls('通知 zzzz'), urls(' ')], [[], []]);
+  // What a reader types is text, not a pattern.
+  assert.doesNotThrow(() => urls('(*[\\'));
+});
+
+test('Japanese words the guide puts another way still find what is close; Latin words must be there', () => {
+  const ja = indexOf('ja/mobile/docs/search.js');
+  const near = (query) => search(ja, piecesOf(wordsOf(query)), 0.5);
+  assert.equal(search(ja, wordsOf('日本語入力')).length, 0);
+  assert.match(near('日本語入力')[0].url, /\/typing/);
+  assert.deepEqual([near('zzzz'), near('zzzz 日本語入力')], [[], []]);
+});
+
+test('a result shows the words where they are in the text', () => {
+  assert.deepEqual(marked('SSH の鍵を作る', ['ssh', '鍵']), [['SSH', true], [' の', false], ['鍵', true], ['を作る', false]]);
+  assert.deepEqual(marked('日本語を打つ', ['日本', '本語']), [['日本語', true], ['を打つ', false]]);
+  const long = marked(`${'a'.repeat(100)}鍵${'b'.repeat(200)}`, ['鍵']);
+  assert.deepEqual([long[0], long.at(-1), long.filter((p) => p[1])], [['…', false], ['…', false], [['鍵', true]]]);
 });

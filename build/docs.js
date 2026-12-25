@@ -7,6 +7,8 @@
 //   <app>/docs/md/<page>.md    the page's digest: compact Markdown to hand to
 //                              an AI, also on the page with a copy button
 //   <app>/docs/md/all.md       every digest in one file, on the contents page
+//   <app>/docs/search.js       the sections' text, for the search box
+//                              (public/docs-search.js)
 //
 // and, once for both languages, <app>/docs/sitemap.xml.
 //
@@ -117,6 +119,7 @@ export const LANGS = {
     start: 'New here? Start in this order',
     begin: 'Get started',
     features: 'Find a feature',
+    search: 'Search the docs',
     other: 'English',
     previous: 'Previous',
     next: 'Next',
@@ -141,6 +144,7 @@ export const LANGS = {
     start: '初めてなら、この順に',
     begin: '使い始める',
     features: '機能から探す',
+    search: '使い方を検索',
     other: '日本語',
     previous: '前',
     next: '次',
@@ -161,6 +165,8 @@ const docsBase = (app, lang) => `${LANGS[lang].prefix}/${app}/docs`;
 /** The address of [app]'s [page] ('index': the contents) in [lang]. */
 const docsUrl = ({ app, lang, page }) => `${docsBase(app, lang)}${page === 'index' ? '' : `/${page}`}`;
 const digestUrl = ({ app, lang, page }) => `${docsBase(app, lang)}/md/${page === 'index' ? 'all' : page}.md`;
+
+const searchUrl = ({ app, lang }) => `${docsBase(app, lang)}/search.js`;
 
 function readSource(source, app, lang, page) {
   const name = `${app}/${lang}/${page}.md`;
@@ -261,6 +267,40 @@ function previewImage([src, alt] = []) {
 <meta name="twitter:card" content="summary_large_image">`;
 }
 
+/** Rendered [content] as plain text on one line. */
+const plain = (content) => content
+  .replace(/<\/?(?:code|a|strong|em|del)\b[^>]*>/g, '')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[e])
+  .replace(/\s+/g, ' ').trim();
+
+/** What the search box finds: the opening of each page of [docs] and each of its sections. */
+function searchIndex(docs) {
+  const entries = docs.filter((d) => d.page !== 'index').flatMap((doc) => {
+    const [opening, ...sections] = String(doc.content).split(/(?=<h[2-6] id=)/);
+    return [
+      { url: docsUrl(doc), title: doc.title, heading: '', text: plain(`${escapeHtml(doc.description)} ${opening}`) },
+      ...sections.map((section) => {
+        const [, id, heading, text] = section.match(/^<h\d id="([^"]+)">([\s\S]*?)<\/h\d>([\s\S]*)$/);
+        return { url: `${docsUrl(doc)}#${id}`, title: doc.title, heading: plain(heading), text: plain(text) };
+      }),
+    ];
+  });
+  return `export default ${JSON.stringify(entries)};\n`;
+}
+
+/** The search box; public/docs-search.js shows it. `data-src` gets its version from build/stamp.js. */
+function searchBox(doc) {
+  const t = LANGS[doc.lang];
+  return html`<form class="docs-search" id="docs-search" role="search" data-src="${searchUrl(doc)}" hidden>
+      <input id="docs-search-input" type="search" placeholder="${t.search}" aria-label="${t.search}" autocomplete="off" enterkeyhint="search">
+      <div class="docs-found" id="docs-search-panel" hidden>
+        <p id="docs-search-status" role="status"></p>
+        <ul id="docs-search-results" role="list"></ul>
+      </div>
+    </form>`;
+}
+
 /** The top of the contents page: what the guide is, and the app at work. */
 function heroBlock({ app, lang, title, description }) {
   const { start, [lang]: { hero } } = GUIDES[app];
@@ -334,6 +374,7 @@ ${previewImage(guide.image)}
 <link rel="stylesheet" href="/sales.css">
 <link rel="stylesheet" href="/docs.css">
 <script type="module" src="/docs.js"></script>
+<script type="module" src="/docs-search.js"></script>
 </head>
 <body class="docs-${app}">
 <header class="top">
@@ -348,6 +389,7 @@ ${previewImage(guide.image)}
 </header>
 ${index ? html`<main class="wrap docs-home">
     ${heroBlock(doc)}
+    ${searchBox(doc)}
     <section class="docs-start" aria-labelledby="start">
       <h2 id="start">${t.start}</h2>
       <ol role="list">
@@ -368,6 +410,7 @@ ${doc.content}    </article>
   <nav class="docs-side" aria-label="${t.contents}">
 ${nav}  </nav>
   <main class="docs-main">
+    ${searchBox(doc)}
     <details class="docs-menu">
       <summary>${t.contents}</summary>
       <nav aria-label="${t.contents}">
@@ -425,6 +468,7 @@ export function docsFiles({ source = SOURCE, publicDir }) {
     for (const lang of Object.keys(LANGS)) {
       const docs = ['index', ...pagesOf(app)].map((page) => render(readSource(source, app, lang, page)));
       check(docs, publicDir);
+      files.set(searchUrl({ app, lang }).slice(1), searchIndex(docs));
       for (const doc of docs) {
         files.set(`${docsUrl(doc).slice(1)}.html`, String(pageHtml(doc, docs)));
         files.set(digestUrl(doc).slice(1), doc.page === 'index' ? allDigests(docs) : digestText(doc));
