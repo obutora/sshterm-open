@@ -1,0 +1,121 @@
+---
+title: Tabs
+description: Open and switch tabs, group and reorder them, give them nicknames, spot tabs that need you, and bring back closed ones.
+---
+Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. Tabs and groups are gone once you quit the app.
+
+## Open a tab {#open}
+
+On the home screen, tap “Open in Terminal” or “Open in Filer” on the host you want.
+
+While tabs are open, tap the tab count at the top of the screen and choose “New Tab”. The buttons at the end of a connection's row pick what to open. Tapping the row itself lists every choice.
+
+An agent or a [kept shell](kept-shells) has one tab per session. Opening it again takes you to that tab.
+
+## Switch tabs {#switch}
+
+- Tap a tab at the top of the screen.
+- Tap the tab count to show “Open tabs”, then tap a tab. With the agent features on, “Agents on this host” is listed below the tabs.
+- With 6 or more tabs and agents in total, or with a hardware keyboard, you can type a connection, title or host in the field at the top to narrow the list.
+- With a hardware keyboard, use the [shortcuts](wide#keyboard) for the next and previous tab.
+
+## Choose the tab bar style {#tab-bar}
+
+Choose it under “Tab bar” in the “Appearance” settings.
+
+| Style | What it does |
+|---|---|
+| Tab strip (default) | Shows every tab side by side, and scrolls sideways when they do not fit |
+| Current tab only | Shows the current tab and the tab count. Swipe the current tab left or right to go to the next one |
+
+## Spot tabs that need you {#needs-you}
+
+These tabs do not go on until you do something:
+
+- An agent waits for an approval, an answer or input.
+- The connection dropped and the app stopped trying to reconnect.
+- On a host screen, the page or device you were viewing is gone.
+
+When this happens to a tab that is not on screen, a red dot appears on the tab count. “Open tabs” says what it is in words, such as “Needs approval”, “Question” or “Waiting for input”. A tab whose agent finished its turn and that you have not looked at yet is marked “Done”.
+
+To keep the marks still, turn off “Bounce and scroll tabs that need you” in the “Appearance” settings. “Activity” in the settings chooses which states get a mark.
+
+## The tab menu {#menu}
+
+Touch and hold a tab to open its menu. In “Open tabs”, the ⋮ on each row opens it too. What it offers depends on the tab:
+
+- “Reconnect” connects a dropped terminal or host screen again.
+- “Relay” [hands an agent's work to another agent](relay).
+- “Set nickname”, “Mark as unread” and “Mute”.
+- “Open …” opens a [port](ports) the session uses in your browser.
+- Adding to and removing from a group, moving, and closing.
+
+## Reorder tabs {#reorder}
+
+Touch and hold a tab, then drag it. “Move earlier” and “Move later” in the tab menu work too.
+
+“Open tabs” lists tabs by host, so there you move a tab among those of the same host. To move it past another host's tabs, drag it in the tab strip at the top. You cannot reorder while the list is narrowed.
+
+## Group tabs {#groups}
+
+1. Touch and hold a tab and choose “Add to new group”.
+2. For other tabs, choose “Add to group “…””, or drag them into the group.
+
+A group can hold tabs of different hosts. A tab is in one group at a time.
+
+Tap a group's heading to fold or unfold it. Touch and hold the heading for these actions:
+
+| Action | What happens |
+|---|---|
+| Rename | Gives the group a name. It starts as “Group 1” and so on |
+| Change color | Red, orange, yellow, green, blue, purple or gray |
+| Ungroup | Keeps the tabs and removes the group |
+| Close the group's tabs | Closes them together. Kept shells and agents keep running on the host; other shells end |
+
+## Give a nickname {#nickname}
+
+Touch and hold the tab of an agent or a kept shell and choose “Set nickname”. It can have up to 40 characters. Leave it empty to remove it.
+
+The nickname is kept on the host, so it also shows on other phones and in the desktop app when they connect to that host. It goes when the session ends. Ordinary SSH terminals, filers and host screens cannot have one, and neither can any tab while the agent features are off.
+
+A tab without a nickname is named after the program running in it and its folder. To use the title the shell sets first, turn off “Prefer generated tab names” in the “Terminal & Input” settings.
+
+## Close a tab {#close}
+
+Tap the × on the tab. In “Open tabs” you can also swipe a row to the left.
+
+| Tab | When you close it |
+|---|---|
+| Agent | The agent keeps running on the host |
+| Kept shell | You choose “End kept shell” or “Keep running on host” |
+| Any other terminal | It closes without asking, and the shell ends |
+
+If you do not want to be asked each time, tick “Do this from now on”. You can change it later under “Closing a kept shell's tab” in the settings.
+
+## Bring back a closed tab {#reopen}
+
+Right after you close the tab of an agent or a kept shell, tap “Undo” to put it back where it was. One you closed with “End kept shell” also comes back as it was, if you are in time.
+
+If you missed it, tap the tab count, open “Recently closed” and tap “Bring back”. After you close the last tab, nothing opens this list, so tap “Undo” before it goes.
+
+You have 30 seconds. “Bring back closed tabs for” in the settings offers Off, 10 s, 30 s, 1 min, 5 min and 10 min. “Undo” itself stays on screen for 8 seconds at most.
+
+The tabs of ordinary SSH terminals, filers and host screens cannot be brought back.
+
+## Go to anything and the command palette {#palette}
+
+In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll the toolbar sideways if you do not see them. The [shortcuts](wide#keyboard) of a hardware keyboard open them too.
+
+- “Go to Anything”: type the name of a host, agent, kept shell or tab to go there. If the current tab's host uses kept shells, you can also create a new session with the name you typed.
+- “Command Palette”: find an action by name and run it, such as “Settings”, “Search” or “Reopen closed tab”. Terminal actions appear only while a terminal tab is open.
+
+<!-- digest -->
+- Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs and groups are gone once the app quits.
+- Tab bar style: “Tab bar” in the “Appearance” settings. “Tab strip” (default) or “Current tab only” (swipe left or right for the next one).
+- Tabs that need you: needs approval, question, waiting for input, connection error, not found. A red dot on the tab count when one is off screen.
+- Reorder: touch and hold, then drag; or “Move earlier” / “Move later”. In “Open tabs”, only among the same host's tabs.
+- Groups: touch and hold → “Add to new group”. They can span hosts. Tap the heading to fold; touch and hold it to rename, change color (7 colors), ungroup or close all.
+- Nicknames: agents and kept shells only, up to 40 characters. Kept on the host and shown in the desktop app too. Needs the agent features on.
+- Close: agents keep running; for a kept shell you choose to end or keep it; other terminals end without asking.
+- Bring back: only agent and kept shell tabs. 30 seconds by default, Off or 10 s to 10 min. “Undo”, or the tab count → “Recently closed”.
+- “Go to Anything” and “Command Palette”: buttons at the right end of the key toolbar, or Ctrl+Shift+K and Ctrl+Shift+P.

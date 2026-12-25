@@ -1,4 +1,4 @@
-// The guide's copy button: puts the page's Markdown digest on the clipboard.
+// The guides' copy button: puts the page's Markdown digest on the clipboard.
 // Without this script the digest is still in the page, and as a file.
 
 const STRINGS = {
