@@ -13,7 +13,7 @@ The app locks:
 - when you start it
 - when you come back after being away for the number of seconds you set
 
-The lock screen appears over the home screen and the terminals. If a page such as Settings is open, it appears when you go back to the home screen.
+The lock screen appears over whatever page is open. Once you unlock, you are back on that page.
 
 Unlock with the PIN. On devices that support it, you can also tap the button on the screen and use biometrics or the device's passcode.
 
@@ -86,7 +86,7 @@ With “Connect via Intent” on, under “External App Integration” in the se
 <!-- digest -->
 - SSH goes straight from the phone to the host, never through the developer's servers. No usage data or crash reports are sent.
 - App lock: “App Lock” under “Security” in the settings. Off at first. PIN of 4–8 digits; biometrics or the device's passcode also unlock.
-- Locks at start and after 30 s away (10–300 s). The lock screen appears over the home screen and the terminals; with a page such as Settings open, it appears when you go back to the home screen. 5 wrong PINs (3–10) mean a 5-minute wait.
+- Locks at start and after 30 s away (10–300 s). The lock screen covers any open page, and unlocking returns to it. 5 wrong PINs (3–10) mean a 5-minute wait.
 - A forgotten PIN cannot be reset. If biometrics still opens the app, transfer or back up. If not, the only way is to erase the app's data, connections and keys included.
 - Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore. The OS's device backup may include them, still encrypted.
 - Server keys: you trust one the first time, and it is checked every time after. If it changes, the connection is blocked with “Server key changed”.
