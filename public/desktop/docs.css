@@ -1,0 +1,163 @@
+/* The user guide of SSH Term Desktop (/desktop/docs, /ja/desktop/docs), on top
+   of /sales.css, whose colours, top bar, buttons and foot it uses. */
+
+/* The top bar and the contents beside the page stay in view while it scrolls. */
+html { scroll-padding-top: 88px; }
+
+.docs {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+/* ---------- Contents ---------- */
+.docs-side {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  /* Room for the rows' background, which starts left of the text. */
+  margin-left: -12px;
+  padding-left: 12px;
+}
+:is(.docs-side, .docs-menu) p {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.docs-side p:first-child { margin-top: 0; }
+:is(.docs-side, .docs-menu, .docs-toc, .docs-cards) ul { margin: 0; padding: 0; list-style: none; }
+:is(.docs-side, .docs-menu) li a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+:is(.docs-side, .docs-menu) li a:hover { background: var(--surface); color: var(--text); }
+:is(.docs-side, .docs-menu) li a[aria-current] { background: var(--surface-2); color: var(--accent); font-weight: 700; }
+.docs-side ul, .docs-menu ul { margin: 6px 0 0 -12px; }
+
+.docs-menu {
+  display: none;
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+}
+.docs-menu nav { padding: 0 12px 8px; }
+
+@media (max-width: 979px) {
+  .docs { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .docs-side { display: none; }
+  .docs-menu { display: block; }
+}
+@media (max-width: 599px) {
+  /* The language is in the foot; the bar has room for the name and the guide. */
+  .top nav .btn { display: none; }
+}
+
+/* ---------- Page ---------- */
+.docs-main { max-width: 800px; }
+.docs :is(h1, h2, h3) { text-wrap: pretty; }
+/* Titles here come from the Markdown, without <wbr>: they may break anywhere
+   where the browser has no phrase breaks. */
+.docs:lang(ja) :is(h1, h2, h3, .btn) { word-break: normal; word-break: auto-phrase; }
+.docs h1 { font-size: clamp(28px, 4vw, 40px); }
+.docs-lead { margin-top: 14px; font-size: 18px; }
+
+.docs-toc { margin-top: 32px; }
+.docs-toc p { color: var(--muted); font-size: 13px; font-weight: 700; }
+.docs-toc ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 6px; }
+.docs-toc a { font-size: 15px; }
+
+.docs-body { margin-top: 32px; }
+.docs-body h2 { margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 25px; }
+.docs-body h3 { margin: 32px 0 8px; }
+.docs-body > p { margin: 14px 0; }
+.docs-body :is(ul, ol) { margin: 14px 0; padding-left: 1.5em; }
+.docs-body li { margin: 6px 0; }
+.docs-body li > :is(ul, ol) { margin: 4px 0; }
+.docs-body strong { color: var(--text); }
+.docs-body code { overflow-wrap: anywhere; }
+.docs-body img { margin: 24px 0; border: 1px solid var(--line-strong); border-radius: 12px; }
+.docs-body blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.docs-body pre, .digest pre {
+  margin: 16px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--term-edge);
+  border-radius: 12px;
+  background: var(--term);
+  color: var(--term-text);
+  font: 14px/1.7 var(--mono);
+}
+.docs-body pre code { padding: 0; background: none; font: inherit; }
+.table { margin: 18px 0; overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.table :is(th, td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.table td { min-width: 9em; }
+
+/* ---------- Digest for an AI ---------- */
+.digest {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.digest-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.digest h2 { font-size: 17px; }
+.digest-head p { color: var(--muted); font-size: 14px; }
+.digest .btn { flex: none; border: 0; font-family: inherit; cursor: pointer; }
+.digest .btn[hidden] { display: none; }
+.digest-status:not(:empty) { margin-top: 8px; color: var(--accent); }
+.digest details { margin-top: 10px; }
+.digest summary, .docs-menu summary { color: var(--text); font-weight: 700; cursor: pointer; }
+.digest pre { max-height: 420px; overflow: auto; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.digest-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-size: 14px; }
+
+@media (max-width: 599px) {
+  .digest-head { flex-direction: column; align-items: stretch; gap: 14px; }
+}
+
+/* ---------- Contents page, previous and next ---------- */
+.docs-cards { margin-top: 48px; }
+.docs-cards h2 { font-size: 21px; }
+.docs-cards ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 14px; }
+:is(.docs-cards, .docs-step) a {
+  display: block;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.7;
+  text-decoration: none;
+}
+:is(.docs-cards, .docs-step) a:hover { border-color: var(--accent-line); background: var(--surface-2); }
+.docs-cards b { display: block; margin-bottom: 4px; color: var(--text); font-size: 16px; }
+.docs-step { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
+.docs-step a { color: var(--text); font-size: 16px; font-weight: 700; }
+.docs-step a[rel="next"] { grid-column: 2; text-align: right; }
+.docs-step small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+/* No floating trial button here, so the foot needs no room for it. */
+@media (max-width: 767px) { .foot { padding-bottom: 48px; } }

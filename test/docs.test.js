@@ -1,0 +1,124 @@
+// The guide of SSH Term Desktop (/desktop/docs, /ja/desktop/docs): what the
+// build refuses, the pages it writes, the digests, and the copy button.
+
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PAGES, SOURCE, docsFiles } from '../build/docs.js';
+import { run } from '../public/desktop/docs.js';
+import { headersFor } from './headers.js';
+
+const SITE = 'https://sshterm.iru-yo.com';
+const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+const files = docsFiles({ publicDir });
+const dirs = [];
+after(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+/** Builds a copy of the sources with [name] rewritten by [edit]. */
+function buildWith(name, edit) {
+  const source = mkdtempSync(join(tmpdir(), 'sshterm-docs-'));
+  dirs.push(source);
+  cpSync(SOURCE, source, { recursive: true });
+  const file = join(source, name);
+  writeFileSync(file, edit(readFileSync(file, 'utf8')));
+  return docsFiles({ source, publicDir });
+}
+
+const pages = [...files].filter(([path]) => path.endsWith('.html'));
+
+test('the build refuses a page that is missing a digest, or whose link, anchor or image leads nowhere', () => {
+  const add = (text) => (page) => page.replace('\n<!-- digest -->\n', `\n${text}\n\n<!-- digest -->\n`);
+  assert.throws(() => buildWith('en/chat.md', (p) => p.split('<!-- digest -->')[0]), /en\/chat\.md needs one digest/);
+  assert.throws(() => buildWith('ja/chat.md', add('[x](nowhere)')), /ja\/chat\.md links to nowhere/);
+  assert.throws(() => buildWith('ja/chat.md', add('[x](hosts#nowhere)')), /links to hosts#nowhere/);
+  assert.throws(() => buildWith('en/chat.md', add('![x](/desktop/img/none.webp "1x1")')), /none\.webp, which does not exist/);
+  assert.throws(() => buildWith('en/chat.md', add('## No anchor')), /"No anchor" names no anchor/);
+  assert.throws(() => buildWith('en/chat.md', add('Run ssh <host> now')), /<host> is HTML/);
+  assert.throws(() => buildWith('en/index.md', (p) => p.replace('title: ', 'name: ')), /does not start with its title/);
+});
+
+test('both languages have the same headings, so a link works in either', () => {
+  const ids = (path) => [...files.get(path).matchAll(/<h[23] id="([^"]+)"/g)].map((m) => m[1]);
+  for (const page of PAGES) assert.deepEqual(ids(`ja/desktop/docs/${page}.html`), ids(`desktop/docs/${page}.html`), page);
+});
+
+test('the pages run no inline code, and every link to the site leads to a page, a file or an anchor', () => {
+  const ids = new Map(pages.map(([path, html]) => [path, [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])]));
+  for (const [path, html] of pages) {
+    assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
+    assert.doesNotMatch(html.replace('<script type="module" src="/desktop/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;
+      const [target, id] = url.replace(SITE, '').split('#');
+      const file = target ? target.slice(1) : path.replace(/\.html$/, '');
+      const built = [file, `${file}.html`].find((f) => files.has(f));
+      // /themes/ is the gallery's build, not this one's.
+      assert.ok(built || file === 'themes/' || existsSync(join(publicDir, file)) || existsSync(join(publicDir, `${file}.html`)), `${path}: ${url}`);
+      if (id && built) assert.ok(ids.get(built).includes(id), `${path}: ${url}`);
+    }
+  }
+});
+
+test('the text to copy is the served Markdown file; the contents page has every page\'s digest', () => {
+  const unescape = (s) => s.replace(/&(lt|gt|quot|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#x27': "'", amp: '&' })[e]);
+  for (const base of ['desktop/docs', 'ja/desktop/docs']) {
+    const shown = (path) => unescape(files.get(path).match(/<pre id="digest-text"[^>]*>([\s\S]*?)<\/pre>/)[1]);
+    const all = files.get(`${base}/md/all.md`);
+    assert.equal(shown(`${base}.html`), all);
+    for (const page of PAGES) {
+      const digest = files.get(`${base}/md/${page}.md`);
+      assert.equal(shown(`${base}/${page}.html`), digest, page);
+      const facts = digest.split('\n').filter((l) => l.startsWith('- '));
+      assert.ok(facts.length > 0, page);
+      for (const fact of facts) assert.ok(all.includes(fact), `${page}: ${fact}`);
+      assert.ok(all.includes(`${SITE}/${base}/${page}\n`), page);
+    }
+  }
+});
+
+test('search engines get the pages, listed in the sitemap; the digests are UTF-8 Markdown and stay out', () => {
+  const locs = [...files.get('desktop/docs/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs.sort(), pages.map(([path]) => `${SITE}/${path.replace(/\.html$/, '')}`).sort());
+  for (const loc of locs) assert.equal(headersFor(loc.slice(SITE.length)).has('x-robots-tag'), false, loc);
+  for (const path of [...files.keys()].filter((p) => p.endsWith('.md'))) {
+    const headers = headersFor(`/${path}`);
+    assert.equal(headers.get('x-robots-tag'), 'noindex', path);
+    assert.equal(headers.get('content-type'), 'text/markdown; charset=utf-8', path);
+  }
+  assert.match(readFileSync(join(publicDir, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/sshterm\.iru-yo\.com\/desktop\/docs\/sitemap\.xml$/m);
+});
+
+/** The parts of a page the copy button touches; a click runs the handler. */
+function fakePage(writeText) {
+  const elements = {
+    'digest-copy': { hidden: true, addEventListener: (_, f) => { elements['digest-copy'].click = f; } },
+    'digest-text': { textContent: '# 要約' },
+    'digest-status': { textContent: '' },
+    digest: { open: false },
+  };
+  let selected = null;
+  run({
+    document: { documentElement: { lang: 'ja' }, getElementById: (id) => elements[id] },
+    navigator: { clipboard: { writeText } },
+    getSelection: () => ({ selectAllChildren: (e) => { selected = e; } }),
+  });
+  return { elements, selected: () => selected };
+}
+
+test('the copy button copies the digest; when it cannot, it opens and selects the text', async () => {
+  let copied;
+  const ok = fakePage(async (text) => { copied = text; });
+  assert.equal(ok.elements['digest-copy'].hidden, false);
+  await ok.elements['digest-copy'].click();
+  assert.equal(copied, '# 要約');
+  assert.match(ok.elements['digest-status'].textContent, /^コピーしました/);
+
+  const refused = fakePage(async () => { throw new Error('NotAllowedError'); });
+  await refused.elements['digest-copy'].click();
+  assert.equal(refused.elements.digest.open, true);
+  assert.equal(refused.selected(), refused.elements['digest-text']);
+  assert.match(refused.elements['digest-status'].textContent, /^コピーできませんでした/);
+});

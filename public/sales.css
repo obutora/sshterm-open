@@ -165,12 +165,12 @@ h3 { font-size: 19px; line-height: 1.48; }
   border-left: 1px solid var(--line);
 }
 
-@media (max-width: 979px) {
+@media (max-width: 1059px) {
   .top nav .nav-link { display: none; }
   .top nav .nav-lang { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 599px) {
-  .top nav .nav-lang { display: none; }
+  .top nav :is(.nav-lang, .nav-docs) { display: none; }
   .brand { font-size: 14.5px; gap: 8px; }
   .btn-sm { padding: 0 14px; font-size: 13px; }
 }
@@ -1036,6 +1036,7 @@ h3 { font-size: 19px; line-height: 1.48; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.cap-more { margin-bottom: 64px; }
 .cap-group { padding: 28px; }
 .cap-group h3 {
   font-size: 17px;
