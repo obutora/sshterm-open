@@ -1,0 +1,53 @@
+---
+title: Reply in the chat view
+description: Read an agent's conversation, answer approvals and questions, send replies, check changed files, and continue past conversations.
+---
+The chat view shows an agent's conversation in a readable form. The agent itself stays on the host, so you can switch between chat, terminal and the mobile app and carry on.
+
+![The chat view of Claude Code, with the reply box under the conversation](/desktop/img/mac-chat-pane-en.webp "1284x1200")
+
+Switch with “Chat” and “Terminal” in the pane's header. The choice is remembered for each agent.
+
+## Answer approvals and questions {#answer}
+
+When an agent waits for an answer, its choices appear as buttons under the conversation. Click one to send it. If you already answered on the phone or in the terminal, the buttons go away.
+
+While a menu is open, answer it first. The reply box cannot send until then.
+
+## Send a reply {#reply}
+
+- `Enter` sends, `Shift+Enter` starts a new line.
+- Type `/` for slash commands: the built-in ones, and your own commands and skills on the host. Pick with `↑` `↓`, insert with `Tab` or `Enter`.
+- To stop a working agent, switch to the terminal and press the agent's own key, such as `Esc`.
+
+## Tool calls and changed files {#tools}
+
+Each tool call is one line. Click it to see its input and output.
+
+At the end of a turn you see the number of changed files with the lines added and removed. Open it for the list, and click a file for its diff. To edit the file itself, open the [filer](filer).
+
+Point at a reply or a tool line to get a copy button on its right. Replies are copied as Markdown.
+
+## Read earlier messages {#earlier}
+
+The view opens with the latest 60 messages. Scroll up past the top to load earlier ones.
+
+## Continue after a usage limit {#resume-at-reset}
+
+An agent that stopped at a usage limit offers “Continue at reset” with the time. Book it, and the agent is told to continue once the limit resets. If you type anything after booking, it is not sent.
+
+If a menu such as `/rate-limit-options` is open on the agent's screen, close it before booking.
+
+## Continue a past conversation {#past}
+
+1. Open “Past conversations” on the host page.
+2. Pick a conversation to read it.
+3. Choose “Continue this conversation” to open it in a new session. If it is already running somewhere, that session opens instead.
+
+<!-- digest -->
+- Switch between “Chat” and “Terminal” in the pane's header. The agent runs on the host, so chat, terminal and phone share one conversation.
+- Approvals and questions are answered with buttons. The reply box cannot send while a menu is open.
+- Reply: Enter sends, Shift+Enter adds a line, `/` suggests slash commands (built-in, your own, skills). There is no stop button; use Esc or the agent's key in the terminal.
+- Click a tool line for its input and output; open the changed-files line at the end of a turn for a diff per file.
+- After a usage limit, “Continue at reset” books a resume for when the limit resets.
+- Host page → “Past conversations” → “Continue this conversation” reopens an ended conversation in a new session.
