@@ -2,7 +2,7 @@
 title: SSH Term の使い方
 description: スマホとタブレットの SSH Term の使い方です。最初の接続から、日本語入力・保持シェル・agent の見守り・タスク・定期実行まで、機能ごとに説明します。
 ---
-iOS と Android で違うところは、そのつど書いています。ボタンやメニューの名前は、アプリを日本語で使っているときのものです。Mac・Windows・Linux 版の使い方は、[SSH Term Desktop の使い方](/ja/desktop/docs)にあります。
+iOS と Android で違うところは、そのつど書いています。ボタンやメニューの名前は、アプリを日本語で使っているときのものです。
 
 <!-- digest -->
 - 何か: iOS（名前は SSH Term X）と Android（SSH Term）の SSH クライアント。端末・SFTP のファイラに加え、ホストで動く coding agent（Claude Code・Codex など）を見守り、返事・承認する。

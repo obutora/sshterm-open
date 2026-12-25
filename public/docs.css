@@ -201,6 +201,21 @@ html { scroll-padding-top: 88px; }
   background: var(--surface);
 }
 .docs-hero figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; text-align: center; }
+.docs-peer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  margin-top: 72px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.docs-peer h2 { font-size: clamp(20px, 2.4vw, 26px); }
+.docs-peer h2 + p { margin-top: 10px; }
+.docs-peer img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
 .docs-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .docs-start { margin-top: 72px; }
@@ -229,7 +244,7 @@ html { scroll-padding-top: 88px; }
 
 @media (max-width: 899px) {
   .docs-home { padding-top: 32px; }
-  .docs-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  :is(.docs-hero, .docs-peer) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 
 /* ---------- Cards, previous and next ---------- */

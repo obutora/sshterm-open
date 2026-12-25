@@ -42,6 +42,10 @@ export const SOURCE = fileURLToPath(new URL('../docs', import.meta.url));
  * its poster), then the pages of `start` as numbered steps (`when`: whom a step
  * is for, if not everyone). A page's card there
  * shows the page's first picture, or the one of its pictures `covers` names.
+ *
+ * `invite` is how the other app's guide points here: a block at the end of its
+ * contents page and two links at the foot of every page, to `home` and to this
+ * guide.
  */
 export const GUIDES = {
   desktop: {
@@ -60,14 +64,16 @@ export const GUIDES = {
       get: ['/desktop#price', 'Try free for 14 days'],
       image: ['/desktop/img/og-en.jpg', 'SSH Term Desktop: agents listed by status on the left, a Claude Code chat on the right'],
       hero: { picture: '/desktop/img/docs/panes-split-en.webp', width: 1600, height: 994, label: 'SSH Term Desktop: hosts and agents on the left, a Claude Code conversation and two terminals on the right' },
-      foot: [['/mobile/docs', 'Docs of the mobile app']],
+      invite: { name: 'SSH Term Desktop', title: 'Also on your Mac or PC', lead: 'SSH Term Desktop shows the same hosts and agents in one window on Mac, Windows and Linux. Try it free for 14 days.', see: 'See SSH Term Desktop', docs: 'Docs of SSH Term Desktop' },
+      foot: [],
     },
     ja: {
       home: '/ja/desktop',
       get: ['/ja/desktop#price', '14日間 無料'],
       image: ['/desktop/img/og-ja.jpg', 'SSH Term Desktop の画面。左にステータス別の agent の一覧、右に Claude Code のチャット表示'],
       hero: { picture: '/desktop/img/docs/panes-split-ja.webp', width: 1600, height: 994, label: 'SSH Term Desktop の画面。左にホストと agent の一覧、右に Claude Code との会話と 2 つの端末' },
-      foot: [['/ja/mobile/docs', 'スマホ版の使い方'], ['https://iru-yo.com/tokushoho/', '特定商取引法に基づく表記']],
+      invite: { name: 'デスクトップ版', title: 'PC で使うなら、デスクトップ版', lead: '同じホストと agent を、Mac・Windows・Linux の 1 つのウィンドウで見守れます。14 日間は無料です。', see: 'デスクトップ版を見る', docs: 'デスクトップ版の使い方' },
+      foot: [['https://iru-yo.com/tokushoho/', '特定商取引法に基づく表記']],
     },
   },
   mobile: {
@@ -94,13 +100,15 @@ export const GUIDES = {
       home: 'https://iru-yo.com/en/ssh-term/',
       get: ['https://iru-yo.com/en/ssh-term/', 'Get the app'],
       hero: { video: '/mobile/video/promo-en.mp4', picture: '/mobile/video/promo-en.webp', width: 1280, height: 720, label: 'SSH Term introduction video', caption: 'SSH Term in 32 seconds (with sound)' },
-      foot: [['/desktop/docs', 'Docs of SSH Term Desktop']],
+      invite: { name: 'Mobile app', title: 'Also on your phone', lead: 'SSH Term for iPhone, iPad and Android opens the same hosts and agents, so you can answer them away from your desk.', see: 'See the mobile app', docs: 'Docs of the mobile app' },
+      foot: [],
     },
     ja: {
       home: 'https://iru-yo.com/ssh-term/',
       get: ['https://iru-yo.com/ssh-term/', 'アプリを入手'],
       hero: { video: '/mobile/video/promo-ja.mp4', picture: '/mobile/video/promo-ja.webp', width: 1280, height: 720, label: 'SSH Term の紹介動画', caption: '32 秒でわかる SSH Term（音が出ます）' },
-      foot: [['/ja/desktop/docs', 'デスクトップ版の使い方']],
+      invite: { name: 'スマホ版', title: '外で使うなら、スマホ版', lead: 'iPhone・iPad・Android から同じホストと agent を開けます。席を離れていても、承認や質問に答えられます。', see: 'スマホ版を見る', docs: 'スマホ版の使い方' },
+      foot: [],
     },
   },
 };
@@ -321,6 +329,23 @@ function heroBlock({ app, lang, title, description }) {
     </section>`;
 }
 
+/** The app of the other guide. */
+const peerOf = (app) => Object.keys(GUIDES).find((a) => a !== app);
+
+/** The end of the contents page: the other app, its sales page and its guide. */
+function peerBlock({ app, lang }) {
+  const peer = peerOf(app);
+  const { home, hero, invite } = GUIDES[peer][lang];
+  return html`<section class="docs-peer" aria-labelledby="peer">
+      <div>
+        <h2 id="peer">${invite.title}</h2>
+        <p>${invite.lead}</p>
+        <p class="docs-go"><a class="btn" href="${home}">${invite.see}</a> <a class="btn btn-light" href="${docsUrl({ app: peer, lang, page: 'index' })}">${invite.docs}</a></p>
+      </div>
+      <img src="${hero.picture}" width="${hero.width}" height="${hero.height}" alt="" loading="lazy">
+    </section>`;
+}
+
 /** The picture on the card of [doc]: its first, or the one GUIDES names. */
 function cover(doc) {
   const name = GUIDES[doc.app].covers[doc.page];
@@ -334,6 +359,7 @@ function pageHtml(doc, docs) {
   const { product, sections, [lang]: guide } = GUIDES[app];
   const t = LANGS[lang];
   const other = lang === 'en' ? 'ja' : 'en';
+  const peer = GUIDES[peerOf(app)][lang];
   const index = page === 'index';
   const byPage = new Map(docs.map((d) => [d.page, d]));
   const title = index ? doc.title : doc.title + t.suffix(product);
@@ -406,6 +432,7 @@ ${s.pages.map((p) => html`        <li><a href="${to(p)}">${cover(byPage.get(p))}
     </section>
 `)}    <article class="docs-body">
 ${doc.content}    </article>
+    ${peerBlock(doc)}
 </main>` : html`<div class="wrap docs">
   <nav class="docs-side" aria-label="${t.contents}">
 ${nav}  </nav>
@@ -436,7 +463,7 @@ ${doc.content}    </article>
 <footer class="foot">
   <div class="wrap">
     <a href="${guide.home}">${product}</a>
-${[...t.foot, ...guide.foot].map(([href, label]) => html`    <a href="${href}">${label}</a>
+${[[peer.home, peer.invite.name], [docsUrl({ app: peerOf(app), lang, page: 'index' }), peer.invite.docs], ...t.foot, ...guide.foot].map(([href, label]) => html`    <a href="${href}">${label}</a>
 `)}    <a href="${inLang(other)}" hreflang="${other}" lang="${other}">${LANGS[other].other}</a>
   </div>
 </footer>
