@@ -297,31 +297,35 @@ page's language (`?locale=en` / `?locale=ja`); it comes back to
 `/desktop/purchased` or `/ja/desktop/purchased` with the Checkout Session's id
 (`workers/license` in obutora/agent-orchestra makes the key from it).
 
-## The SSH Term Desktop guide
+## The user guides
 
-`https://sshterm.iru-yo.com/desktop/docs` (English) and `/ja/desktop/docs`
-(Japanese) explain how to use each feature, one page per feature. The sales
-pages and the pages for mobile users link to them from the top bar, the
-feature list and the foot.
+`https://sshterm.iru-yo.com/desktop/docs` (SSH Term Desktop) and
+`https://sshterm.iru-yo.com/mobile/docs` (the mobile app) explain how to use
+each feature, one page per feature, in English and, under `/ja`, in Japanese.
+The desktop sales pages and the pages for mobile users link to the desktop
+guide from the top bar, the feature list and the foot; the mobile app's sales
+page is another site (iru-yo.com/ssh-term).
 
-- The sources are `docs/desktop/<en|ja>/<page>.md`. `npm run build`
+- The sources are `docs/<desktop|mobile>/<en|ja>/<page>.md`. `npm run build`
   (`build/docs.js`) makes the pages; its output is not committed. To add a
-  page, write it in both languages and put its name in `SECTIONS` in
+  page, write it in both languages and put its name in `GUIDES` in
   `build/docs.js`, which holds the order. The top of that file describes the
   format; the build fails on a page missing in a language, a page without a
   digest, and a link to another page or an image that leads nowhere.
   `npm test` also follows the links to the rest of the site.
 - Every page ends with a digest after `<!-- digest -->`: its facts as compact
   Markdown, to hand to an AI. The page shows it folded, with a copy button
-  (`public/desktop/docs.js`; without JavaScript it can still be opened and
-  selected), and it is a file at `/desktop/docs/md/<page>.md`. The contents
-  page has all of them in one, `/desktop/docs/md/all.md`. When a page changes,
-  change its digest with it.
-- What a page says comes from the app: the labels in quotes are those of
-  `i18n/<en|ja>/sshterm_desktop.ftl`, and the behaviour that of the released
-  version (obutora/agent-orchestra, `_OUTPUT_APPS/ssh-term/desktop`).
-- The pages are for search engines (`/desktop/docs/sitemap.xml`); the digest
-  files are `noindex`, since they repeat the pages.
+  (`public/docs.js`; without JavaScript it can still be opened and selected),
+  and it is a file at `/<desktop|mobile>/docs/md/<page>.md`. The contents page
+  has all of them in one, `md/all.md`. When a page changes, change its digest
+  with it.
+- What a page says comes from the app (obutora/agent-orchestra,
+  `_OUTPUT_APPS/ssh-term`): the behaviour is that of the released version, and
+  the labels in quotes are those of
+  `desktop/crates/sshterm-desktop/i18n/<en|ja>/sshterm_desktop.ftl` and, for
+  the mobile app, `lib/l10n/app_<en|ja>.arb`.
+- The pages are for search engines (`/<desktop|mobile>/docs/sitemap.xml`); the
+  digest files are `noindex`, since they repeat the pages.
 
 ## The purchase-complete page
 
@@ -612,9 +616,9 @@ Done on November 15, 2026 (account `df496aa8…`); to set it up again:
   and `format.css`); `schema/v1.json` is the schema and `example.json` the
   example file shown on the page. `gallery.js` and `gallery.css` are the
   gallery's.
-- `docs/desktop/`: the sources of the SSH Term Desktop guide.
+- `docs/`: the sources of the user guides.
 - `build/`: the gallery's build (`gallery.js`), the polls' (`polls.js`), the
-  guide's (`docs.js`), the HTML template they use (`html.js`), the links'
+  guides' (`docs.js`), the HTML template they use (`html.js`), the links'
   versions (`stamp.js`);
   `main.js` is `npm run build`.
 - `test/theme-schema.test.js` replays the app's examples against the schema

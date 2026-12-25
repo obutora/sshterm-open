@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://sshterm.iru-yo.com/themes/sitemap.xml
 Sitemap: https://sshterm.iru-yo.com/sitemap.xml
 Sitemap: https://sshterm.iru-yo.com/desktop/docs/sitemap.xml
+Sitemap: https://sshterm.iru-yo.com/mobile/docs/sitemap.xml

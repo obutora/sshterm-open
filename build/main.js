@@ -1,4 +1,4 @@
-// npm run build: builds the desktop guide (build/docs.js), the polls
+// npm run build: builds the user guides (build/docs.js), the polls
 // (build/polls.js) and the theme gallery into public/, then, on Pages
 // (CF_PAGES is set), versions the links to the site's own files
 // (build/stamp.js). Locally the committed files stay as they are.
@@ -8,7 +8,7 @@
 //                     https://github.com/obutora/sshterm-themes.git
 //   THEMES_REF        its branch; default main
 //
-// Exits 1, writing nothing, when the guide's sources, the polls' definition or
+// Exits 1, writing nothing, when the guides' sources, the polls' definition or
 // a theme breaks a rule; for the last two, one JSON line per problem on stderr.
 
 import { readFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ import { stampSite } from './stamp.js';
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
 const definition = process.env.POLLS_DEFINITION || DEFINITION;
 try {
-  // The guide and the definition first: a broken one stops the build before anything is written.
+  // The guides and the definition first: a broken one stops the build before anything is written.
   const docs = docsFiles({ publicDir });
   const polls = readDefinition(readFileSync(definition));
   await buildGallery({

@@ -1,5 +1,5 @@
 // HTML for the build's pages (the theme gallery, build/gallery.js, the polls,
-// build/polls.js, and the desktop guide, build/docs.js): a template tag that
+// build/polls.js, and the user guides, build/docs.js): a template tag that
 // escapes every value unless it is markup already.
 
 /** Markup that goes in as it is. Everything else is escaped. */

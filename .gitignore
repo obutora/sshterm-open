@@ -9,8 +9,12 @@ node_modules/
 # Written by npm run build (the polls, build/polls.js): the list, a page per poll and current.json.
 /public/polls/*.html
 /public/polls/current.json
-# Written by npm run build (the desktop guide, build/docs.js) from docs/desktop/.
+# Written by npm run build (the user guides, build/docs.js) from docs/.
 /public/desktop/docs.html
 /public/desktop/docs/
 /public/ja/desktop/docs.html
 /public/ja/desktop/docs/
+/public/mobile/docs.html
+/public/mobile/docs/
+/public/ja/mobile/docs.html
+/public/ja/mobile/docs/

@@ -1,5 +1,5 @@
-/* The user guide of SSH Term Desktop (/desktop/docs, /ja/desktop/docs), on top
-   of /sales.css, whose colours, top bar, buttons and foot it uses. */
+/* The user guides (/desktop/docs, /mobile/docs and the same under /ja), on top
+   of /sales.css, whose colours, top bar, buttons and foot they use. */
 
 /* The top bar and the contents beside the page stay in view while it scrolls. */
 html { scroll-padding-top: 88px; }
@@ -59,8 +59,9 @@ html { scroll-padding-top: 88px; }
   .docs-menu { display: block; }
 }
 @media (max-width: 599px) {
-  /* The language is in the foot; the bar has room for the name and the guide. */
-  .top nav .btn { display: none; }
+  /* The language is in the foot; beside the desktop app's long name there is
+     room only for the guide. */
+  .docs-desktop .top nav .btn { display: none; }
 }
 
 /* ---------- Page ---------- */

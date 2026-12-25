@@ -1,5 +1,5 @@
-// The guide of SSH Term Desktop (/desktop/docs, /ja/desktop/docs): what the
-// build refuses, the pages it writes, the digests, and the copy button.
+// The user guides (/desktop/docs, /mobile/docs and the same under /ja): what
+// the build refuses, the pages it writes, the digests, and the copy button.
 
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,8 +7,8 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, SOURCE, docsFiles } from '../build/docs.js';
-import { run } from '../public/desktop/docs.js';
+import { GUIDES, SOURCE, docsFiles, pagesOf } from '../build/docs.js';
+import { run } from '../public/docs.js';
 import { headersFor } from './headers.js';
 
 const SITE = 'https://sshterm.iru-yo.com';
@@ -31,25 +31,31 @@ const pages = [...files].filter(([path]) => path.endsWith('.html'));
 
 test('the build refuses a page that is missing a digest, or whose link, anchor or image leads nowhere', () => {
   const add = (text) => (page) => page.replace('\n<!-- digest -->\n', `\n${text}\n\n<!-- digest -->\n`);
-  assert.throws(() => buildWith('en/chat.md', (p) => p.split('<!-- digest -->')[0]), /en\/chat\.md needs one digest/);
-  assert.throws(() => buildWith('ja/chat.md', add('[x](nowhere)')), /ja\/chat\.md links to nowhere/);
-  assert.throws(() => buildWith('ja/chat.md', add('[x](hosts#nowhere)')), /links to hosts#nowhere/);
-  assert.throws(() => buildWith('en/chat.md', add('![x](/desktop/img/none.webp "1x1")')), /none\.webp, which does not exist/);
-  assert.throws(() => buildWith('en/chat.md', add('## No anchor')), /"No anchor" names no anchor/);
-  assert.throws(() => buildWith('en/chat.md', add('Run ssh <host> now')), /<host> is HTML/);
-  assert.throws(() => buildWith('en/index.md', (p) => p.replace('title: ', 'name: ')), /does not start with its title/);
+  assert.throws(() => buildWith('mobile/en/chat.md', (p) => p.split('<!-- digest -->')[0]), /mobile\/en\/chat\.md needs one digest/);
+  assert.throws(() => buildWith('desktop/ja/chat.md', add('[x](nowhere)')), /desktop\/ja\/chat\.md links to nowhere/);
+  assert.throws(() => buildWith('desktop/ja/chat.md', add('[x](hosts#nowhere)')), /links to hosts#nowhere/);
+  // A page of the other guide is not one of this guide's.
+  assert.throws(() => buildWith('mobile/ja/chat.md', add('[x](hosts)')), /links to hosts, which does not exist/);
+  assert.throws(() => buildWith('desktop/en/chat.md', add('![x](/desktop/img/none.webp "1x1")')), /none\.webp, which does not exist/);
+  assert.throws(() => buildWith('desktop/en/chat.md', add('## No anchor')), /"No anchor" names no anchor/);
+  assert.throws(() => buildWith('desktop/en/chat.md', add('Run ssh <host> now')), /<host> is HTML/);
+  assert.throws(() => buildWith('desktop/en/index.md', (p) => p.replace('title: ', 'name: ')), /does not start with its title/);
 });
 
 test('both languages have the same headings, so a link works in either', () => {
   const ids = (path) => [...files.get(path).matchAll(/<h[23] id="([^"]+)"/g)].map((m) => m[1]);
-  for (const page of PAGES) assert.deepEqual(ids(`ja/desktop/docs/${page}.html`), ids(`desktop/docs/${page}.html`), page);
+  for (const app of Object.keys(GUIDES)) {
+    for (const page of pagesOf(app)) assert.deepEqual(ids(`ja/${app}/docs/${page}.html`), ids(`${app}/docs/${page}.html`), `${app}: ${page}`);
+  }
 });
 
 test('the pages run no inline code, and every link to the site leads to a page, a file or an anchor', () => {
   const ids = new Map(pages.map(([path, html]) => [path, [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])]));
   for (const [path, html] of pages) {
     assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
-    assert.doesNotMatch(html.replace('<script type="module" src="/desktop/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
+    const image = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
+    assert.ok(image.startsWith(`${SITE}/`) && existsSync(join(publicDir, image.slice(SITE.length))), `${path}: ${image}`);
+    assert.doesNotMatch(html.replace('<script type="module" src="/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;
       const [target, id] = url.replace(SITE, '').split('#');
@@ -64,11 +70,11 @@ test('the pages run no inline code, and every link to the site leads to a page, 
 
 test('the text to copy is the served Markdown file; the contents page has every page\'s digest', () => {
   const unescape = (s) => s.replace(/&(lt|gt|quot|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#x27': "'", amp: '&' })[e]);
-  for (const base of ['desktop/docs', 'ja/desktop/docs']) {
+  for (const [app, base] of Object.keys(GUIDES).flatMap((a) => [[a, `${a}/docs`], [a, `ja/${a}/docs`]])) {
     const shown = (path) => unescape(files.get(path).match(/<pre id="digest-text"[^>]*>([\s\S]*?)<\/pre>/)[1]);
     const all = files.get(`${base}/md/all.md`);
     assert.equal(shown(`${base}.html`), all);
-    for (const page of PAGES) {
+    for (const page of pagesOf(app)) {
       const digest = files.get(`${base}/md/${page}.md`);
       assert.equal(shown(`${base}/${page}.html`), digest, page);
       const facts = digest.split('\n').filter((l) => l.startsWith('- '));
@@ -80,7 +86,11 @@ test('the text to copy is the served Markdown file; the contents page has every 
 });
 
 test('search engines get the pages, listed in the sitemap; the digests are UTF-8 Markdown and stay out', () => {
-  const locs = [...files.get('desktop/docs/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const robots = readFileSync(join(publicDir, 'robots.txt'), 'utf8').split('\n');
+  const locs = Object.keys(GUIDES).flatMap((app) => {
+    assert.ok(robots.includes(`Sitemap: ${SITE}/${app}/docs/sitemap.xml`), app);
+    return [...files.get(`${app}/docs/sitemap.xml`).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  });
   assert.deepEqual(locs.sort(), pages.map(([path]) => `${SITE}/${path.replace(/\.html$/, '')}`).sort());
   for (const loc of locs) assert.equal(headersFor(loc.slice(SITE.length)).has('x-robots-tag'), false, loc);
   for (const path of [...files.keys()].filter((p) => p.endsWith('.md'))) {
@@ -88,7 +98,6 @@ test('search engines get the pages, listed in the sitemap; the digests are UTF-8
     assert.equal(headers.get('x-robots-tag'), 'noindex', path);
     assert.equal(headers.get('content-type'), 'text/markdown; charset=utf-8', path);
   }
-  assert.match(readFileSync(join(publicDir, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/sshterm\.iru-yo\.com\/desktop\/docs\/sitemap\.xml$/m);
 });
 
 /** The parts of a page the copy button touches; a click runs the handler. */
