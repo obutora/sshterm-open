@@ -309,7 +309,8 @@ feature list and the foot.
   page, write it in both languages and put its name in `SECTIONS` in
   `build/docs.js`, which holds the order. The top of that file describes the
   format; the build fails on a page missing in a language, a page without a
-  digest, and a link or an image that leads nowhere.
+  digest, and a link to another page or an image that leads nowhere.
+  `npm test` also follows the links to the rest of the site.
 - Every page ends with a digest after `<!-- digest -->`: its facts as compact
   Markdown, to hand to an AI. The page shows it folded, with a copy button
   (`public/desktop/docs.js`; without JavaScript it can still be opened and

@@ -8,9 +8,9 @@ const STRINGS = {
 
 export function run({ document, navigator, getSelection }) {
   const t = STRINGS[document.documentElement.lang];
-  const button = document.getElementById('copy');
+  const button = document.getElementById('digest-copy');
   const text = document.getElementById('digest-text');
-  const status = document.getElementById('copy-status');
+  const status = document.getElementById('digest-status');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text.textContent);

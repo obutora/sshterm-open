@@ -14,14 +14,14 @@ From `~/.ssh/config`, the app reads `Include`, `ProxyJump`, `IdentityFile` and `
 
 ## Add a connection {#add}
 
-To add a host that is not in `~/.ssh/config`, use the add button (+) beside the hosts in the list.
+To add a host that is not in `~/.ssh/config`, use the add button (+) to the right of “By status” and “By host”.
 
 - Enter a name, host, port and user. The key file and password are optional.
-- Passwords go into the OS keychain (Keychain on Mac, Credential Manager on Windows), never into the app's files. On Linux they cannot be saved.
+- Passwords go into the OS keychain (Keychain on Mac, Credential Manager on Windows), never into the app's files. On Linux they cannot be saved: leave the password empty, and you are asked for it when you connect.
 - “Commands on connect” are sent in order once the shell opens. If “Commands on reconnect” is empty, the same ones are sent again.
 - For servers that only know old ciphers, choose “Allow legacy algorithms for this connection only”.
 
-Hosts from the mobile app or from Orca can be [imported together](import).
+To change a connection later, choose “Edit” from the right-click menu of its row or under “Hosts” in the settings. Hosts from the mobile app or from Orca can be [imported together](import).
 
 ## Prepare a host {#prepare}
 
@@ -53,7 +53,7 @@ Open it from the host's heading. Its tabs are:
 | Tasks | Listing and cleaning up [tasks](tasks) |
 | Worktrees | Listing and removing [worktrees](tasks#worktrees) |
 | Scheduled runs | Creating [scheduled runs](schedules) and reading their history |
-| Stopped agents and shells | Bringing back what [stopped](terminal#restore) with a reboot |
+| Stopped agents and shells | Bringing back what [stopped](terminal#restore) with a reboot (not on Windows hosts) |
 | Not shown here | Agents the list cannot show, with the reason and what to do |
 | Past conversations | Reading and continuing [ended conversations](chat#past) |
 | Port forwards | [Forwarding ports](ports) (remote hosts only) |
@@ -78,7 +78,7 @@ Hide and delete are in the right-click menu of the host's row. Drag hosts to reo
 <!-- digest -->
 - Your own machine needs no SSH; remote hosts are reached directly over SSH. The first connection installs stagent (`~/.ssh-term/agent`).
 - Reads `~/.ssh/config` (Include, ProxyJump, IdentityFile, IdentityAgent). Match, ProxyCommand and % tokens are not supported.
-- Add a host: the add button (+) beside the hosts. Passwords go into the OS keychain (not available on Linux). Commands on connect and reconnect can be set.
+- Add a host: the add button (+) above the list. Change it later with “Edit” in its right-click menu. Passwords go into the OS keychain (not on Linux: leave the field empty there). Commands on connect and reconnect can be set.
 - Prepare a host: once, on the host page. It adds shell settings (bash, zsh, fish, PowerShell) and agent hooks so agents from your usual terminal appear in the list. Start agents again in a new terminal afterwards.
 - Kept shells keep running on the host after the app closes. On by default for your own machine, off for SSH hosts.
 - A Windows host can run everything in WSL (“Run on”), but then the filer is not available.

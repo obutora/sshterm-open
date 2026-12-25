@@ -53,13 +53,13 @@ Drop a file from Finder or File Explorer on a terminal to type its path. For a t
 
 Closing a tab leaves kept shells and agents running on the host. A terminal that is not a kept shell ends.
 
-`Cmd+Shift+T` / `Ctrl+Shift+T` brings back what you closed, in its old place. You have 30 seconds at first; “Bring back closed panes for” in the settings goes up to 10 minutes.
+`Cmd+Shift+T` / `Ctrl+Shift+T` brings back what you closed, in its old place. You have 30 seconds at first; “Bring back closed panes for” in the settings goes up to 10 minutes. If you closed several, pick one from “Recently closed…” in the command palette.
 
 To end a kept shell, right-click its row in the list and choose “End and close…”.
 
 ## Restore stopped shells and agents {#restore}
 
-When a host reboots, its kept shells and agents stop. Bring them back from “Stopped agents and shells” on the host page.
+When a host reboots, its kept shells and agents stop. Bring them back from “Stopped agents and shells” on the host page (not available on Windows hosts).
 
 - Shells: “Restore” opens a new one in the last folder, with the same nickname. A program that was running comes back once, and only if the host's rules allow it. You can also turn on “Restore stopped shells by themselves after a host reboot”.
 - Agents: “Resume” continues the conversation in a new session. It uses your API or plan, so it never happens by itself.
@@ -72,4 +72,4 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 - Cmd-click / Ctrl-click opens URLs, and `path:line:column` in the built-in filer.
 - Dropping a file types its path; on remote hosts it is uploaded to `~/.ssh-term/uploads` first.
 - Closing a tab never stops kept shells or agents; other terminals end. Cmd+Shift+T / Ctrl+Shift+T brings closed ones back (30 seconds by default, up to 10 minutes).
-- After a host reboot, use “Stopped agents and shells” on the host page. Agents are always resumed by hand.
+- After a host reboot, use “Stopped agents and shells” on the host page (not on Windows hosts). Agents are always resumed by hand.

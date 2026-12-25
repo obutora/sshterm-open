@@ -37,7 +37,7 @@ The progress shows above the pane. If a step fails, choose “Retry”.
 
 This removes the worktree and the task's record. The branch is deleted only when no commit would be lost. Issues, PRs and branches on GitHub are not touched.
 
-A task whose PR is merged or closed, with no changes and no running session, is marked “Can be cleaned up”. Use “Select the ones that can be cleaned up” to do them together.
+A task is marked “Can be cleaned up” when its PR is merged or closed, no change or commit would be lost, and its agents have finished their turn. Use “Select the ones that can be cleaned up” to do them together.
 
 ## The worktree list {#worktrees}
 

@@ -12,9 +12,9 @@ Split the right side into as many panes as you like. Each pane has its own tabs.
 | Split down | `Cmd+Shift+D` | `Ctrl+Shift+E` |
 | Close tab | `Cmd+W` | `Ctrl+Shift+W` |
 | Move to the pane left, right, above, below | `Cmd+Option+Arrow` | `Ctrl+Shift+Arrow` |
-| Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` |
+| Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` (Windows only) |
 
-A split opens a terminal on the same host, in the same folder. Closing the last tab closes the pane.
+A split opens a terminal on the same host, in the same folder. Closing the last tab closes the pane. A tab's right-click menu also has “Close other tabs”, “Close tabs to the right” and “Copy path”.
 
 ## Rearrange by dragging {#drag}
 

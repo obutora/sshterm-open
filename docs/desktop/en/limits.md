@@ -6,7 +6,7 @@ The bar at the bottom of the window shows the usage of each account you are logg
 
 ## Read the bar {#read}
 
-- “5h” is the 5-hour limit and “Week” the weekly one. They turn yellow at 60% and red at 80%.
+- “5h” is the 5-hour limit and “Wk” the weekly one. They turn yellow at 60% and red at 80%.
 - Click the bar for each limit's usage, the time until it resets, how it was measured and when.
 - If several hosts use the same account, the latest measurement counts.
 - A value measured more than an hour ago is marked “Old value”.

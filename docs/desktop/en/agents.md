@@ -2,7 +2,7 @@
 title: The agent list
 description: Read the list, use the blocks view, organize agents with groups, nicknames and colors, and see what a right-click offers.
 ---
-The left side lists the agents of every connected host. Agents waiting for your approval or input always come first.
+The left side lists the agents of every connected host. Agents waiting for your approval or input come above the others.
 
 ![The agent list, split into Needs you, Working and Done](/desktop/img/mac-list-en.webp "636x420")
 
@@ -14,9 +14,12 @@ The left side lists the agents of every connected host. Agents waiting for your 
 | Working | Running agents. The time is how long they have been working |
 | Done | Agents that finished their turn, and ended ones. Names you haven't looked at yet are bold |
 
-Switch the order with “By status” and “By host” at the top. By host shows only the agents and terminals of the host you pick.
+Switch the order with “By status” and “By host” at the top.
 
-Click a row to open it in the pane on the right. On Mac, `Ctrl+Cmd+↑` and `Ctrl+Cmd+↓` step through the rows.
+- By host (the default) shows the agents and terminals of each host together.
+- By status gathers the agents of all hosts by state, so the ones that need you are at the very top, whatever their host.
+
+Click a row to open it in the pane on the right. “Answer” on a row that needs you opens the chat view, where you answer. On Mac, `Ctrl+Cmd+↑` and `Ctrl+Cmd+↓` step through the rows.
 
 ## Supported agents {#supported}
 
@@ -28,9 +31,9 @@ If an agent is missing, “Not shown here” on the host page gives the reason a
 
 Switch with “Blocks” and “List” in the top bar. Each host is a board, and each agent a pillar on it.
 
-- The taller the pillar, the longer the agent has worked (1 block = 10 minutes). The color on top shows how long it has been waiting for you.
+- The taller the pillar, the longer ago the agent was started (1 block = 10 minutes). The color on top shows how long it has been waiting for you.
 - Drag the ground to rotate the view.
-- Drop a pillar on another to group them.
+- Drop a pillar on another of the same host to group them.
 
 ## Group agents {#groups}
 
@@ -52,12 +55,12 @@ Turn on “Name sessions from their first prompt” on the host page to use the 
 - [Mute](notifications#mute), or mark as unread
 - End and close…: end the agent and take it off the list
 
-An ended agent leaves the list after 10 minutes. After that, continue it from [Past conversations](chat#past) on the host page.
+To carry on with an ended agent, choose “Continue this conversation” from its right-click menu. It leaves the list after 10 minutes; after that, use [Past conversations](chat#past) on the host page.
 
 <!-- digest -->
-- The left side lists agents of all hosts under Needs you (approval or input, always first), Working and Done. Order by status or by host.
+- The left side lists agents of all hosts under Needs you (approval or input, on top), Working and Done. By host (default), or by status across all hosts. “Answer” opens a row that needs you.
 - Supported: Claude Code, Codex, Copilot CLI, Antigravity CLI, Pi, Oh My Pi. For a missing agent, “Not shown here” on the host page gives the reason.
-- Blocks view: host = board, agent = pillar, height = working time (1 block = 10 min), color on top = how long it has waited.
+- Blocks view: host = board, agent = pillar, height = time since it was started (1 block = 10 min), color on top = how long it has waited.
 - Groups: drop a row onto the middle of another. They span hosts, nest, and hold terminals. Shared with your other PCs on the same hosts.
 - Nicknames (up to 40 characters) are stored on the host and show on the phone; they can come from the first prompt. Colors stay on this PC.
 - Right-click: relay, create a task, remove the worktree, mute, mark as unread, end and close.

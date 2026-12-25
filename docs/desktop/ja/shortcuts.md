@@ -27,7 +27,7 @@ Mac は `Cmd`、Windows と Linux は `Ctrl+Shift` を使うのが基本です�
 | 1〜8 番目のタブ | `Cmd+1`〜`Cmd+8` | `Ctrl+Shift+1`〜`Ctrl+Shift+8` |
 | 最後のタブ | `Cmd+9` | `Ctrl+Shift+9` |
 | 上下左右のペインへ移る | `Cmd+Option+矢印` | `Ctrl+Shift+矢印` |
-| 1〜9 番目のペインへ移る | なし | `Ctrl+1`〜`Ctrl+9` |
+| 1〜9 番目のペインへ移る | なし | `Ctrl+1`〜`Ctrl+9`（Windows だけ） |
 
 ## 端末 {#terminal}
 

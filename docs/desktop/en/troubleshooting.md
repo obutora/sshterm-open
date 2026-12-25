@@ -19,7 +19,7 @@ Look at “Not shown here” on the host page first. It gives the reason and wha
 
 - **Login fails**: check that `ssh <host>` works in a terminal on the same machine. `Match`, `ProxyCommand` and `%` tokens in `~/.ssh/config` are not supported by this app.
 - **The host key has changed**: the server may have been replaced, or someone may be intercepting the connection. Ask the server's administrator before you fix `known_hosts`.
-- **stagent needs an update**: update it from the host page.
+- **stagent needs an update**: choose “Retry” in the list. stagent is updated when the app connects again.
 - **Git Bash is the default shell**: on the Windows host, set sshd's `DefaultShell` to PowerShell or cmd.
 
 ## Windows blocked stagent.exe {#windows-blocked}
@@ -39,7 +39,7 @@ Look at “Not shown here” on the host page first. It gives the reason and wha
 
 ## Agents on Mac cannot read files {#mac-files}
 
-If they cannot read Documents, Desktop or external disks, grant Full Disk Access to SSH Term Agent under “Permissions” in the settings. Then reopen the session.
+If they cannot read Documents, Desktop or external disks, grant Full Disk Access to SSH Term Agent under “Permissions” in the settings. If it still cannot, reopen the session.
 
 ## The filer does not work {#filer}
 
@@ -55,5 +55,5 @@ If they cannot read Documents, Desktop or external disks, grant Full Disk Access
 - No connection: test `ssh <host>`. Match, ProxyCommand and % tokens are not supported. If the host key changed, ask the administrator before fixing known_hosts.
 - Windows blocks the unsigned `stagent.exe`: turn off Smart App Control, have an administrator allow it, or exclude it in Defender.
 - No notifications: check the OS permission, “Notifications” in the settings, and muting. None on Linux.
-- Protected folders on Mac: grant Full Disk Access to SSH Term Agent and reopen the session.
+- Protected folders on Mac: grant Full Disk Access to SSH Term Agent; reopen the session if needed.
 - The filer needs SFTP and does not work through WSL.

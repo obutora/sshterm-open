@@ -13,17 +13,19 @@
 // `<!-- digest -->` and the digest. Headings from level 2 name their anchor,
 // `## Title {#id}`, so both languages share the links. A link to another page
 // is `[text](page)` or `[text](page#id)`; an image gives its size as its
-// title, `![alt](/desktop/img/x.webp "636x420")`. The build fails, before it
-// writes anything, when a page is missing in a language or has no digest, or
-// when a link or an image leads nowhere.
+// title, `![alt](/desktop/img/x.webp "636x420")`. HTML is refused: write
+// `<name>` as code. The build fails, before it writes anything, when a page is
+// missing in a language or has no digest, or when a link to another page or an
+// image leads nowhere (test/docs.test.js checks the links to the rest of the
+// site).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
+import { SITE } from './gallery.js';
 import { Html, escapeHtml, html } from './html.js';
 
-const SITE = 'https://sshterm.iru-yo.com';
 const DIGEST = '\n<!-- digest -->\n';
 export const SOURCE = fileURLToPath(new URL('../docs/desktop', import.meta.url));
 
@@ -133,9 +135,13 @@ function render(doc) {
         images.push(href);
         return `<img src="${escapeHtml(href)}" width="${size[1]}" height="${size[2]}" alt="${escapeHtml(text)}" loading="lazy">`;
       },
+      html({ text }) {
+        throw new Error(`docs: ${doc.name}: ${text.trim()} is HTML; write it as code`);
+      },
       table(token) {
+        const label = token.header.map((c) => c.text).join(' / ');
         const row = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>\n`;
-        return `<div class="table" tabindex="0"><table>\n<thead>${row(token.header, 'th')}</thead>\n<tbody>${token.rows.map((r) => row(r, 'td')).join('')}</tbody>\n</table></div>\n`;
+        return `<div class="table" role="group" aria-label="${escapeHtml(label)}" tabindex="0"><table>\n<thead>${row(token.header, 'th')}</thead>\n<tbody>${token.rows.map((r) => row(r, 'td')).join('')}</tbody>\n</table></div>\n`;
       },
     },
   });
@@ -164,12 +170,12 @@ function digestBlock(lang, page, text) {
       <h2 id="digest-title">${whole ? t.allTitle : t.digestTitle}</h2>
       <p>${whole ? t.allLead : t.digestLead}</p>
     </div>
-    <button class="btn btn-sm" id="copy" type="button" hidden>${t.copy}</button>
+    <button class="btn btn-sm" id="digest-copy" type="button" hidden>${t.copy}</button>
   </div>
-  <p class="digest-status" id="copy-status" role="status"></p>
+  <p class="digest-status" id="digest-status" role="status"></p>
   <details id="digest">
     <summary>${t.show}</summary>
-    <pre id="digest-text" tabindex="0">${text}</pre>
+    <pre id="digest-text" role="group" aria-labelledby="digest-title" tabindex="0">${text}</pre>
   </details>
   <p class="digest-links"><a href="${digestUrl(lang, page)}">${t.file}</a>${whole ? '' : html` <a href="${docsUrl(lang, 'index')}#digest-title">${t.allLink}</a>`}</p>
 </section>`;

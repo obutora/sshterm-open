@@ -36,6 +36,7 @@ test('the build refuses a page that is missing a digest, or whose link, anchor o
   assert.throws(() => buildWith('ja/chat.md', add('[x](hosts#nowhere)')), /links to hosts#nowhere/);
   assert.throws(() => buildWith('en/chat.md', add('![x](/desktop/img/none.webp "1x1")')), /none\.webp, which does not exist/);
   assert.throws(() => buildWith('en/chat.md', add('## No anchor')), /"No anchor" names no anchor/);
+  assert.throws(() => buildWith('en/chat.md', add('Run ssh <host> now')), /<host> is HTML/);
   assert.throws(() => buildWith('en/index.md', (p) => p.replace('title: ', 'name: ')), /does not start with its title/);
 });
 
@@ -45,8 +46,9 @@ test('both languages have the same headings, so a link works in either', () => {
 });
 
 test('the pages run no inline code, and every link to the site leads to a page, a file or an anchor', () => {
-  const ids = new Map(pages.map(([path, html]) => [path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  const ids = new Map(pages.map(([path, html]) => [path, [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])]));
   for (const [path, html] of pages) {
+    assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
     assert.doesNotMatch(html.replace('<script type="module" src="/desktop/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;
@@ -55,7 +57,7 @@ test('the pages run no inline code, and every link to the site leads to a page, 
       const built = [file, `${file}.html`].find((f) => files.has(f));
       // /themes/ is the gallery's build, not this one's.
       assert.ok(built || file === 'themes/' || existsSync(join(publicDir, file)) || existsSync(join(publicDir, `${file}.html`)), `${path}: ${url}`);
-      if (id && built) assert.ok(ids.get(built).has(id), `${path}: ${url}`);
+      if (id && built) assert.ok(ids.get(built).includes(id), `${path}: ${url}`);
     }
   }
 });
@@ -92,9 +94,9 @@ test('search engines get the pages, listed in the sitemap; the digests are UTF-8
 /** The parts of a page the copy button touches; a click runs the handler. */
 function fakePage(writeText) {
   const elements = {
-    copy: { hidden: true, addEventListener: (_, f) => { elements.copy.click = f; } },
+    'digest-copy': { hidden: true, addEventListener: (_, f) => { elements['digest-copy'].click = f; } },
     'digest-text': { textContent: '# 要約' },
-    'copy-status': { textContent: '' },
+    'digest-status': { textContent: '' },
     digest: { open: false },
   };
   let selected = null;
@@ -109,14 +111,14 @@ function fakePage(writeText) {
 test('the copy button copies the digest; when it cannot, it opens and selects the text', async () => {
   let copied;
   const ok = fakePage(async (text) => { copied = text; });
-  assert.equal(ok.elements.copy.hidden, false);
-  await ok.elements.copy.click();
+  assert.equal(ok.elements['digest-copy'].hidden, false);
+  await ok.elements['digest-copy'].click();
   assert.equal(copied, '# 要約');
-  assert.match(ok.elements['copy-status'].textContent, /^コピーしました/);
+  assert.match(ok.elements['digest-status'].textContent, /^コピーしました/);
 
   const refused = fakePage(async () => { throw new Error('NotAllowedError'); });
-  await refused.elements.copy.click();
+  await refused.elements['digest-copy'].click();
   assert.equal(refused.elements.digest.open, true);
   assert.equal(refused.selected(), refused.elements['digest-text']);
-  assert.match(refused.elements['copy-status'].textContent, /^コピーできませんでした/);
+  assert.match(refused.elements['digest-status'].textContent, /^コピーできませんでした/);
 });

@@ -61,7 +61,7 @@ To see your agents, prepare the host once:
 | Full Disk Access | SSH Term Agent | Letting local shells and agents read and write Documents, Desktop, external disks and so on |
 | Screen & System Audio Recording | SSH Term Agent | Letting local agents take screenshots and the like |
 
-You can skip the ones you don't need. Reopen sessions that were started before you granted a permission.
+You can skip the ones you don't need. Sessions started by an earlier version of the app get the permissions once you reopen them.
 
 ## Change the language {#language}
 

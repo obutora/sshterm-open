@@ -27,7 +27,7 @@ Shortcuts use `Cmd` on Mac and mostly `Ctrl+Shift` on Windows and Linux. Shell k
 | Tab 1–8 | `Cmd+1` to `Cmd+8` | `Ctrl+Shift+1` to `Ctrl+Shift+8` |
 | Last tab | `Cmd+9` | `Ctrl+Shift+9` |
 | Move to the pane left, right, above, below | `Cmd+Option+Arrow` | `Ctrl+Shift+Arrow` |
-| Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` |
+| Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` (Windows only) |
 
 ## Terminal {#terminal}
 

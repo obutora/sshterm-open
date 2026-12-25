@@ -22,7 +22,7 @@ While a menu is open, answer it first. The reply box cannot send until then.
 
 ## Tool calls and changed files {#tools}
 
-Each tool call is one line. Click it to see its input and output.
+Each tool call is one line. Click it to see its input and output. When an agent uses subagents, their progress shows in the conversation too.
 
 At the end of a turn you see the number of changed files with the lines added and removed. Open it for the list, and click a file for its diff. To edit the file itself, open the [filer](filer).
 

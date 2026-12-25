@@ -17,11 +17,11 @@ Under “Notifications” in the settings, choose how each state tells you.
 | Done | On | On | On | On |
 | Failed | On | On | On | On |
 
-These are the defaults. The badge counts agents that need you, failed ones, and finished ones you haven't looked at. It shows on the Dock and menu bar on Mac, and on the taskbar on Windows. Notifications for requests from agents are switched here too.
+These are the defaults. The badge counts agents that need you, failed ones, and finished ones you haven't looked at. On Mac it shows on the Dock and in the menu bar. On Windows, point at the icon in the notification area to see it. Notifications for requests from agents are switched here too.
 
 ## Mute {#mute}
 
-Right-click an agent or kept shell and choose “Mute” to stop its notifications. Muting is stored on the host, so push notifications from the mobile app stop as well. The marks in the list stay.
+Right-click an agent and choose “Mute” to stop its notifications. Muting is stored on the host, so push notifications from the mobile app stop as well. The marks in the list stay.
 
 ## Unread {#unread}
 

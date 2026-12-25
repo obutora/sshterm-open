@@ -12,7 +12,7 @@ After that, the app waits for a license key. Agents and kept shells on your host
 
 1. Buy it on the [sales page](https://sshterm.iru-yo.com/desktop#price): $9.99 once (¥1,500 in Japan).
 2. Open the link on the purchase page or in the email, and the key goes into the app. On Linux, copy the key and paste it under “License key” in the settings.
-3. Choose “Sign in with the browser to link”, and link the purchase to a Google or GitHub account.
+3. Choose “Sign in with the browser to link”, and link the purchase to a Google or GitHub account. On Linux, restart the app when you are done.
 
 One purchase covers up to 5 of your own Macs, Windows PCs and Linux machines together. The mobile app is a separate purchase.
 
@@ -22,7 +22,7 @@ Linking makes the PC a registered machine. Open “Registered machines” under 
 
 - The app checks the registration at launch, at most once a day. If no check has passed for 30 days, it pauses until you connect and check.
 - A PC without a check for 30 days no longer counts.
-- To move to another account, choose “Relink”. A code is sent to the address you bought with. This is possible once every 30 days and unregisters every machine.
+- To move to another account, choose “Relink” on the page in the browser or on the app's linking screen. A code is sent to the address you bought with. This is possible once every 30 days and unregisters every machine.
 
 Lost your key? The [resend page](https://sshterm.iru-yo.com/desktop/resend) emails the same one again. For a refund, [contact us](https://sshterm.iru-yo.com/contact) within 14 days of buying.
 
