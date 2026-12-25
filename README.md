@@ -319,6 +319,10 @@ page is another site (iru-yo.com/ssh-term).
   and it is a file at `/<desktop|mobile>/docs/md/<page>.md`. The contents page
   has all of them in one, `md/all.md`. When a page changes, change its digest
   with it.
+- Every page has a search box over its guide, in the page's language. The build
+  writes the text of each section to `/<desktop|mobile>/docs/search.js`, which
+  `public/docs-search.js` loads when the box is first used and searches in the
+  browser: nothing typed leaves the page.
 - The contents page (`index.md`) opens with the app at work, the pages to start
   with, and a card per page with a picture from that page; `GUIDES` names them
   (`hero`, `start`, `covers`). The mobile guide's video,

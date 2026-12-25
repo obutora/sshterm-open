@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, SOURCE, docsFiles, pagesOf } from '../build/docs.js';
 import { run } from '../public/docs.js';
+import { marked, piecesOf, run as runSearch, search, wordsOf } from '../public/docs-search.js';
 import { headersFor } from './headers.js';
 
 const SITE = 'https://sshterm.iru-yo.com';
@@ -55,7 +56,7 @@ test('the pages run no inline code, and every link to the site leads to a page, 
     assert.equal(new Set(ids.get(path)).size, ids.get(path).length, `${path} uses an id twice`);
     const image = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
     assert.ok(image.startsWith(`${SITE}/`) && existsSync(join(publicDir, image.slice(SITE.length))), `${path}: ${image}`);
-    assert.doesNotMatch(html.replace('<script type="module" src="/docs.js"></script>', ''), /<script|<style|\sstyle=|\son\w+=/i, path);
+    assert.doesNotMatch(html.replace(/<script type="module" src="\/docs(?:-search)?\.js"><\/script>/g, ''), /<script|<style|\sstyle=|\son\w+=/i, path);
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (url.startsWith('https://') && !url.startsWith(`${SITE}/`)) continue;
       const [target, id] = url.replace(SITE, '').split('#');
@@ -143,4 +144,114 @@ test('the copy button copies the digest; when it cannot, it opens and selects th
   assert.equal(refused.elements.digest.open, true);
   assert.equal(refused.selected(), refused.elements['digest-text']);
   assert.match(refused.elements['digest-status'].textContent, /^コピーできませんでした/);
+});
+
+const indexOf = (path) => JSON.parse(files.get(path).replace(/^export default ([\s\S]*);\n$/, '$1'));
+
+test('the search index covers every page, and each result leads to its section', () => {
+  for (const [app, base] of Object.keys(GUIDES).flatMap((a) => [[a, `${a}/docs`], [a, `ja/${a}/docs`]])) {
+    const entries = indexOf(`${base}/search.js`);
+    for (const page of pagesOf(app)) assert.ok(entries.some((e) => e.url === `/${base}/${page}`), page);
+    for (const { url, text } of entries) {
+      const [page, id] = url.slice(1).split('#');
+      const html = files.get(`${page}.html`);
+      assert.ok(html && (!id || html.includes(` id="${id}"`)), url);
+      assert.doesNotMatch(text, /<\/?(?:p|td|img|code|a)\b|&(?:lt|gt|amp|quot|#\w+);/, url);
+    }
+    assert.ok(files.get(`${base}.html`).includes(`data-src="/${base}/search.js"`), base);
+  }
+});
+
+test('the search needs every word, and does not mind case, width, kana or a missing space', () => {
+  const ja = indexOf('ja/mobile/docs/search.js');
+  const urls = (query) => search(ja, wordsOf(query)).map((e) => e.url);
+  assert.deepEqual(wordsOf('ＳＳＨ鍵　たぶ'), ['ssh', '鍵', 'タブ']);
+  assert.match(urls('SSH鍵')[0], /\/keys/);
+  assert.deepEqual(urls('ｓｓｈ　鍵'), urls('SSH鍵'));
+  assert.deepEqual(urls('たぶ'), urls('タブ'));
+  assert.deepEqual(urls('ﾀｰﾐﾅﾙ ﾀﾌﾞ'), urls('ターミナル タブ'));
+  assert.ok(urls('通知 届かない').length > 0 && urls('通知 届かない').length < urls('通知').length);
+  assert.deepEqual([urls('通知 zzzz'), urls(' ')], [[], []]);
+  // What a reader types is text, not a pattern.
+  assert.doesNotThrow(() => urls('(*[\\'));
+});
+
+test('Japanese words the guide puts another way still find what is close; Latin words must be there', () => {
+  const ja = indexOf('ja/mobile/docs/search.js');
+  const near = (query) => search(ja, piecesOf(wordsOf(query)), 0.5);
+  assert.equal(search(ja, wordsOf('日本語入力')).length, 0);
+  assert.match(near('日本語入力')[0].url, /\/typing/);
+  assert.deepEqual([near('zzzz'), near('zzzz 日本語入力')], [[], []]);
+});
+
+test('a result shows the words where they are in the text', () => {
+  assert.deepEqual(marked('SSH の鍵を作る', ['ssh', '鍵']), [['SSH', true], [' の', false], ['鍵', true], ['を作る', false]]);
+  assert.deepEqual(marked('日本語を打つ', ['日本', '本語']), [['日本語', true], ['を打つ', false]]);
+  const long = marked(`${'a'.repeat(100)}鍵${'b'.repeat(200)}`, ['鍵']);
+  assert.deepEqual([long[0], long.at(-1), long.filter((p) => p[1])], [['…', false], ['…', false], [['鍵', true]]]);
+});
+
+/** The search box in a page; [load] gives the index. A click on a result is recorded in `opened`. */
+function fakeSearch(load) {
+  const opened = [];
+  const element = () => ({
+    children: [], listeners: {}, dataset: {}, hidden: true, textContent: '', value: '',
+    append(...nodes) { this.children.push(...nodes); },
+    appendChild(node) { this.children.push(node); return node; },
+    replaceChildren(...nodes) { this.children = nodes; },
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    querySelector() { return this.children[0]?.children[0] ?? null; },
+    focus() {},
+    click() { opened.push(this.href); },
+  });
+  const byId = {};
+  runSearch({
+    document: {
+      documentElement: { lang: 'ja' },
+      getElementById: (id) => (byId[id] ??= element()),
+      createElement: element,
+      addEventListener() {},
+    },
+    load,
+  });
+  const $ = (name) => byId[`docs-search${name}`];
+  const event = { preventDefault() {} };
+  return {
+    opened,
+    form: $(''),
+    panel: $('-panel'),
+    status: $('-status'),
+    type: (value) => { $('-input').value = value; return $('-input').listeners.input(); },
+    enter: () => $('').listeners.submit(event),
+    escape: () => $('').listeners.keydown({ ...event, key: 'Escape' }),
+  };
+}
+
+test('Enter opens the first result for what is in the box now, and nothing for an empty box', async () => {
+  const box = fakeSearch(async () => [{ url: '/a', title: 'SSH', heading: '', text: '' }, { url: '/b', title: 'タブ', heading: '', text: '' }]);
+  assert.equal(box.form.hidden, false);
+  await box.type('ssh');
+  assert.deepEqual([box.panel.hidden, box.status.textContent], [false, '1 件']);
+  await box.type('');
+  assert.equal(box.panel.hidden, true);
+  await box.enter();
+  assert.deepEqual(box.opened, []);
+  await box.type('タブ');
+  await box.enter();
+  assert.deepEqual(box.opened, ['/b']);
+});
+
+test('results closed before the index has loaded stay closed; a failure to load it is said', async () => {
+  let loaded;
+  const box = fakeSearch(() => new Promise((resolve) => { loaded = resolve; }));
+  const typed = box.type('ssh');
+  box.escape();
+  loaded([{ url: '/a', title: 'SSH', heading: '', text: '' }]);
+  await typed;
+  assert.equal(box.panel.hidden, true);
+
+  const broken = fakeSearch(async () => { throw new Error('offline'); });
+  await broken.type('ssh');
+  assert.equal(broken.panel.hidden, false);
+  assert.match(broken.status.textContent, /^検索を読み込めませんでした/);
 });
