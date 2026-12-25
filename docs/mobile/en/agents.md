@@ -16,10 +16,14 @@ Each host groups its agents by state.
 | Working | Running agents. The time is how long it has worked |
 | Done | Agents that finished their turn, failed or are idle. The time is how long ago |
 
+![A host's card with its agents under Needs you, Working and Done](/mobile/img/agents-list-en.webp "300x632")
+
 - A row shows the name, the project and what the agent is doing now.
 - Tap a row to open it in the [chat view](chat). For an agent that needs you, “Answer” opens it too.
 - Long-press a row or tap “⋮” for the details. Read the last message or the operation waiting for approval, and choose “Chat”, “Terminal”, “End” and so on.
 - “End” stops the agent after you confirm. Closing only the tab leaves the agent running.
+
+![An agent's details: title, directory and more, then the buttons Chat, Terminal, Relay, Mute and End](/mobile/img/agents-detail-en.webp "300x431")
 
 To open agents in the terminal instead, change “When opening an agent” under “Chat view” in the settings.
 
@@ -40,6 +44,8 @@ Beta agents carry a badge. To report a problem, tap the “Beta” badge in the 
 2. Choose the “Agent”. Only those installed on the host appear.
 3. Enter a “Directory”, or pick one with “Browse…”, “Recently used” or “Filer bookmarks”. Empty starts in your home folder.
 4. Tap “Start”. The agent opens.
+
+![The “Start an agent” sheet: how to start, the agent, the directory and the Start button](/mobile/img/agents-start-en.webp "300x649")
 
 If the same agent already runs in that directory, choose “Open it” or “Start another”. For starting from an issue or with a name, see [tasks](tasks). For “At set times”, see [schedules](schedules).
 

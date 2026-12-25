@@ -12,6 +12,8 @@ Leave regular work to a host, such as checking dependencies every morning or run
 4. Choose when: daily, weekdays, weekly, every N hours, once, or a cron expression.
 5. Under “Before saving”, check what will run and the next times, then choose “Save”.
 
+![The “New scheduled run” form with the agent, prompt, directory and time filled in](/desktop/img/docs/schedules-create-en.webp "800x629")
+
 We suggest using “Try now” right after, to see one run work.
 
 Times follow the time zone you choose. If the host's clock is in another zone, the screen says so.
@@ -44,6 +46,8 @@ If the previous run is still going, the next time is skipped. Times missed becau
 ## Read the results {#history}
 
 Choose a run under “History” to see its result, output and conversation. “Continue this conversation” lets you take over from there.
+
+![The history of a scheduled run: each day's result and summary](/desktop/img/docs/schedules-history-en.webp "800x618")
 
 Run now, Pause, Edit, Duplicate and Delete are on the same screen. Times that pass while it is paused are not made up later.
 

@@ -11,7 +11,11 @@ description: Claude Code・Codex・Antigravity CLI の 5 時間と週の枠を�
 - 複数のホストで同じアカウントを使っているときは、最後に測ったホストの値を使います。
 - 1 時間より前に測った値には「古い値」と付きます。
 
+![下の帯を押して開いた「上限の枠」。Claude Code と Codex の使用率とリセットまでの時間](/desktop/img/docs/limits-bar-ja.webp "400x384")
+
 設定の「上限の枠」では、全部のアカウントを見て「すべて更新」できます。
+
+![設定の「上限の枠」。アカウントごとの使用率と「すべて更新」](/desktop/img/docs/limits-settings-ja.webp "672x586")
 
 ## どこから測るか {#source}
 

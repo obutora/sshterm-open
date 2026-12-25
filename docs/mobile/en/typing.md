@@ -11,6 +11,8 @@ There are two bars above the keyboard.
 | Mode bar | “IME”, “Suggest”, “Scroll”, “Chat”, “Output”, “Search”, “Upload” |
 | Key toolbar | Arrows, Esc, Tab, `C-C` (Ctrl+C) and more |
 
+![The mode bar above the key toolbar; Suggest is on in the mode bar](/mobile/img/typing-toolbar-en.webp "480x106")
+
 Both scroll sideways. “Chat” is there while “Agent features” is on.
 
 ## Type with an input method (IME mode) {#ime}
@@ -18,6 +20,8 @@ Both scroll sideways. “Chat” is there while “Agent features” is on.
 1. Tap “IME” on the mode bar. An input box appears under the terminal.
 2. Type into the box and confirm the conversion.
 3. Send it with the send key of the keyboard, or with the paper plane button (“Send + Enter”). Enter is sent after the text.
+
+![The IME mode's input box below the terminal, with unsent text and the buttons to clear, send and add a line break](/mobile/img/typing-ime-en.webp "300x342")
 
 In the input box you can also:
 
@@ -78,6 +82,8 @@ You can also line up key combinations. For example, send Ctrl+B and then `c` to 
 ## Suggestions {#suggestions}
 
 As you type a command, up to 8 “Suggestions” appear near the cursor. They come from commands you ran on that host before, and from the names, subcommands and flags of common commands.
+
+![A terminal with “git ch” typed and three suggestions above it, git checkout main first](/mobile/img/typing-suggestions-en.webp "300x254")
 
 | Action | What happens |
 |---|---|

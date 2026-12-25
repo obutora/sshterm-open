@@ -57,6 +57,8 @@ These work while you are in the filer.
 1. Open “Keyboard” in the settings.
 2. Choose “Change” beside an action and press the keys you want.
 
+![“Keyboard” in the settings: each action with its current keys and “Change”](/desktop/img/docs/shortcuts-settings-en.webp "672x485")
+
 `Esc` cancels, `Delete` clears. If another action used those keys, that action loses them. “Reset all to defaults” brings everything back.
 
 Actions without a shortcut can be run by name from the command palette.

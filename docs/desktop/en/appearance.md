@@ -12,6 +12,8 @@ Under “Theme”, choose the terminal colors for dark and light mode separately
 - Try the “Popular themes” and keep one with “Add to Custom”.
 - Turn off “Tint app with theme” to color only the terminal.
 
+![“Theme” in the settings: the themes on the left, the preview on the right](/desktop/img/docs/appearance-theme-en.webp "800x550")
+
 ## Make or import a theme {#custom}
 
 “New Theme” starts from a theme you pick and lets you change its colors. “Import” reads SSH Term themes, Windows Terminal JSON and iTerm2 `.itermcolors`, from a file or the clipboard.
@@ -22,6 +24,8 @@ Under “Theme”, choose the terminal colors for dark and light mode separately
 
 - Background image: choose a PNG, JPEG, WebP, GIF or BMP and how strongly it shows. It sits behind terminals and chats.
 - Window transparency and background blur: on Mac and Windows. Windows cannot change the strength of the blur.
+
+![“Background & transparency” in the settings, with a preview at 30% transparency and 60% blur](/desktop/img/docs/appearance-background-en.webp "800x560")
 
 ## Text {#text}
 

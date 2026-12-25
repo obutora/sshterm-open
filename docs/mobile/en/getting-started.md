@@ -45,11 +45,16 @@ Have these three ready:
 5. Tap the new connection on the home screen. A terminal opens.
 6. When “Verify the server's identity” appears, check the fingerprint and tap “Trust”. You are not asked again while the host keeps the same key.
 
+![The New Connection screen: name, host, port and username, then the ways to authenticate](/mobile/img/getting-started-form-en.webp "300x649")
+![The “Verify the server's identity” dialog with the fingerprint and the Trust button](/mobile/img/getting-started-host-key-en.webp "300x478")
+
 If the connection fails, the screen tells you why. See [Troubleshooting](troubleshooting) for what to do. The other fields of the form are explained in [Connections](connections).
 
 ## Try without a server {#demo}
 
 Under “Demo Mode” on the home screen (“Try without a server” while you have no connections), tap “Terminal” or “Filer”. A sample opens that runs entirely on your phone.
+
+![The home screen without connections: Add Connection, and below it two buttons under “Try without a server”](/mobile/img/getting-started-home-en.webp "300x431")
 
 The sample terminal knows commands such as `ls`, `cd`, `cat` and `grep`. Type `help` to list them. It is not a real server, so the chat view is not available.
 

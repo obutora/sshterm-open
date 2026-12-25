@@ -6,6 +6,8 @@ description: agent が一覧に出ない、ホストにつながらない、通�
 
 まず、ホストのページの「ここに出ない agent」を見ます。理由と対処が出ます。よくある原因は次のとおりです。
 
+![ここに出ない agent の一覧。2 つの agent の理由と対処が書いてある](/desktop/img/docs/troubleshooting-not-shown-ja.webp "800x497")
+
 | 原因 | 直し方 |
 |---|---|
 | ホストの準備をしていない | [準備](hosts#prepare)をする |

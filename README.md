@@ -319,6 +319,13 @@ page is another site (iru-yo.com/ssh-term).
   and it is a file at `/<desktop|mobile>/docs/md/<page>.md`. The contents page
   has all of them in one, `md/all.md`. When a page changes, change its digest
   with it.
+- The pictures are the apps' own screens with made-up data, in both languages:
+  `public/mobile/img/` and `public/desktop/img/docs/`, named
+  `<page>-<what>-<en|ja>.webp` at twice their shown size. Do not edit them: when
+  a screen changes, make them again with `_OUTPUT_APPS/ssh-term/tool/docs_shots`
+  (mobile) or `_OUTPUT_APPS/ssh-term/desktop/scripts/docs-shots.sh` (desktop) in
+  obutora/agent-orchestra, which print the size to write in the page. Several
+  pictures in one paragraph stand side by side.
 - What a page says comes from the app (obutora/agent-orchestra,
   `_OUTPUT_APPS/ssh-term`): the behaviour is that of the released version, and
   the labels in quotes are those of

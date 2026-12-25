@@ -11,7 +11,11 @@ The bar at the bottom of the window shows the usage of each account you are logg
 - If several hosts use the same account, the latest measurement counts.
 - A value measured more than an hour ago is marked “Old value”.
 
+![“Limits” opened from the bar at the bottom: usage and reset times of Claude Code and Codex](/desktop/img/docs/limits-bar-en.webp "400x384")
+
 “Limits” in the settings lists every account, with “Refresh all”.
+
+![“Limits” in the settings, with the usage of each account and “Refresh all”](/desktop/img/docs/limits-settings-en.webp "672x586")
 
 ## Where the numbers come from {#source}
 

@@ -14,6 +14,9 @@ You need [Agent features](agents) on and the [host prepared](host-setup).
 4. Under “What to open”, choose an agent or “Terminal”.
 5. Check the “Prompt” and tap “Create the task and start”. With “Terminal” there is no prompt, and the button reads “Create the task and open a terminal”.
 
+![The open pull requests and issues of a repository](/mobile/img/tasks-pick-en.webp "300x649")
+![After picking an issue: the place, what to open, the prompt, the branch and “Create the task and start”](/mobile/img/tasks-create-en.webp "300x649")
+
 Only GitHub repositories that are open in a terminal on the host are listed. If yours is missing, `cd` into it in a terminal and try again. Up to 30 PRs and 30 issues are shown.
 
 The prompt holds the number, the title and the URL, not the body. Add your own instructions there.
@@ -65,6 +68,8 @@ When a terminal on the current tab's host is inside a GitHub repository, a GitHu
 - the PR of this branch, or “Create a pull request”, which opens GitHub's page
 - open PRs and issues, with the checks and review state of each PR
 
+![The GitHub screen: the pull request of the current branch, then open pull requests and issues with a rocket to start a task](/mobile/img/tasks-github-en.webp "300x649")
+
 Tap a row to open it on GitHub, or long-press it to copy its number. With Agent features on, the rocket at the end of a row starts a task.
 
 ### Sign in to GitHub {#github-login}
@@ -80,6 +85,8 @@ On Windows hosts this screen needs Agent features too.
 ## List and clean up tasks {#clean-up}
 
 A host with tasks shows “View 2 tasks” or the like below its agents. Tap a task to open its agent, a terminal or the [filer](filer).
+
+![The list of tasks; one is working and one is marked “Can be cleaned up”](/mobile/img/tasks-list-en.webp "300x385")
 
 To finish a task, tap “Clean up” in its details.
 

@@ -11,6 +11,8 @@ It needs “Agent features” and, under “Chat view”, “Show the chat view�
 - Tap a row in the [list of agents](agents).
 - In a terminal tab, tap “Chat” on the mode bar at the bottom. Agents inside tmux, zellij, screen or herdr work too.
 
+![The chat view: your prompts and the agent's replies in bubbles, with rows for tools and changed files between them](/mobile/img/chat-conversation-en.webp "300x649")
+
 The first time, a note about the beta appears. If stagent (a small helper that reads the agent's conversation) is not on the host, add it with “Install”. If several agents are found, choose one with the button at the top.
 
 To go back to the terminal, tap “Show the terminal” at the top, or “Chat” on the mode bar again.
@@ -52,6 +54,9 @@ When the agent waits for an answer, a card appears under the conversation.
 - An option that takes text opens an input box.
 - “Cancel (Esc)” closes the question without an answer.
 
+![An approval card: the command to run, and choices such as Yes and No](/mobile/img/chat-approval-en.webp "300x350")
+![A question card asking for a currency, with a description under each choice](/mobile/img/chat-question-en.webp "300x388")
+
 The options are read from the terminal screen. If the screen changed just before your tap, nothing is sent. Check the card and tap again. If the question cannot be read, “Show the terminal” appears so you can answer there.
 
 ## Stop the agent {#stop}
@@ -67,6 +72,8 @@ Pi, Copilot CLI and Grok Build have no stop button. Switch to the terminal and u
 - Tap a subagent's card to read its conversation. Send instructions to the parent agent.
 - “Load earlier messages” at the top loads more of the conversation.
 - Code has a copy button. Tap a Mermaid diagram to see it large.
+
+![“2 files” opened: each changed file with the lines added and removed](/mobile/img/chat-files-en.webp "300x215")
 
 While disconnected, you cannot open tool details you have not opened before.
 
