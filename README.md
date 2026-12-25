@@ -319,6 +319,16 @@ page is another site (iru-yo.com/ssh-term).
   and it is a file at `/<desktop|mobile>/docs/md/<page>.md`. The contents page
   has all of them in one, `md/all.md`. When a page changes, change its digest
   with it.
+- Every page has a search box over its guide, in the page's language. The build
+  writes the text of each section to `/<desktop|mobile>/docs/search.js`, which
+  `public/docs-search.js` loads when the box is first used and searches in the
+  browser: nothing typed leaves the page.
+- The contents page (`index.md`) opens with the app at work, the pages to start
+  with, and a card per page with a picture from that page; `GUIDES` names them
+  (`hero`, `start`, `covers`). The mobile guide's video,
+  `public/mobile/video/promo-<en|ja>.mp4`, is the store's, as the mobile app's
+  sales page has it (1280×720, about 2.5 MB). `_headers` lets only that page
+  play media.
 - The pictures are the apps' own screens with made-up data, in both languages:
   `public/mobile/img/` and `public/desktop/img/docs/`, named
   `<page>-<what>-<en|ja>.webp` at twice their shown size. Do not edit them: when

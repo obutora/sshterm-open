@@ -2,8 +2,6 @@
 title: SSH Term の使い方
 description: スマホとタブレットの SSH Term の使い方です。最初の接続から、日本語入力・保持シェル・agent の見守り・タスク・定期実行まで、機能ごとに説明します。
 ---
-初めてなら、[入れて最初につなぐ](getting-started) → [文字を打つ](typing) → [保持シェル](kept-shells)の順に読むと、サーバーで作業できるようになります。Claude Code や Codex をスマホから見守るなら、続けて[ホストの準備](host-setup)を読んでください。探しているものが決まっていれば、下の一覧から開けます。
-
 iOS と Android で違うところは、そのつど書いています。ボタンやメニューの名前は、アプリを日本語で使っているときのものです。Mac・Windows・Linux 版の使い方は、[SSH Term Desktop の使い方](/ja/desktop/docs)にあります。
 
 <!-- digest -->
