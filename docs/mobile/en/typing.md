@@ -21,12 +21,12 @@ Both scroll sideways. “Chat” is there while “Agent features” is on.
 2. Type into the box and confirm the conversion.
 3. Send it with the send key of the keyboard, or with the paper plane button (“Send + Enter”). Enter is sent after the text.
 
-![The IME mode's input box below the terminal, with unsent text and the buttons to clear, send and add a line break](/mobile/img/typing-ime-en.webp "300x342")
+![The IME mode's input box below the terminal, with two lines of unsent text, the clear and line break buttons inside the box, and the send button to its right](/mobile/img/typing-ime-en.webp "300x342")
 
 In the input box you can also:
 
-- Add a line break with the line break button (“Insert line break”). Write several lines, then send them together.
-- Clear everything with “Clear all”.
+- Add a line break with the line break button (“Insert line break”) in the box. Write several lines, then send them together.
+- Clear everything with “Clear all”, which appears at the top right of the box once the text takes two lines or more.
 - Delete in the terminal: with the box empty, Backspace deletes one character in the terminal.
 
 Tap “IME” again to go back. Change the text size of the box under “IME Input Box” in the settings.
