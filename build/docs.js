@@ -35,10 +35,16 @@ export const SOURCE = fileURLToPath(new URL('../docs', import.meta.url));
  * reading order; per language, `home` is the app's sales page, `get` the button
  * in the top bar and `image` the picture for link previews (the app's icon when
  * there is none).
+ *
+ * The contents page opens with `hero` (a picture, or a video with the picture as
+ * its poster), then the pages of `start` as numbered steps. A page's card there
+ * shows the page's first picture, or the one of its pictures `covers` names.
  */
 export const GUIDES = {
   desktop: {
     product: 'SSH Term Desktop',
+    start: ['getting-started', 'hosts', 'agents'],
+    covers: {},
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'hosts', 'import'] },
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['agents', 'notifications', 'chat', 'limits'] },
@@ -50,17 +56,29 @@ export const GUIDES = {
       home: '/desktop',
       get: ['/desktop#price', 'Try free for 14 days'],
       image: ['/desktop/img/og-en.jpg', 'SSH Term Desktop: agents listed by status on the left, a Claude Code chat on the right'],
+      hero: { picture: '/desktop/img/docs/panes-split-en.webp', width: 1600, height: 994, label: 'SSH Term Desktop: hosts and agents on the left, a Claude Code conversation and two terminals on the right' },
       foot: [['/mobile/docs', 'Docs of the mobile app']],
     },
     ja: {
       home: '/ja/desktop',
       get: ['/ja/desktop#price', '14日間 無料'],
       image: ['/desktop/img/og-ja.jpg', 'SSH Term Desktop の画面。左にステータス別の agent の一覧、右に Claude Code のチャット表示'],
+      hero: { picture: '/desktop/img/docs/panes-split-ja.webp', width: 1600, height: 994, label: 'SSH Term Desktop の画面。左にホストと agent の一覧、右に Claude Code との会話と 2 つの端末' },
       foot: [['/ja/mobile/docs', 'スマホ版の使い方'], ['https://iru-yo.com/tokushoho/', '特定商取引法に基づく表記']],
     },
   },
   mobile: {
     product: 'SSH Term',
+    start: ['getting-started', 'typing', 'kept-shells', 'host-setup'],
+    covers: {
+      typing: 'typing-suggestions',
+      'kept-shells': 'kept-shells-list',
+      ports: 'ports-list',
+      chat: 'chat-question',
+      usage: 'usage-limits',
+      transfer: 'transfer-desktop',
+      troubleshooting: 'troubleshooting-missing',
+    },
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'connections', 'keys'] },
       { title: { en: 'Terminal', ja: '端末' }, pages: ['typing', 'tabs', 'terminal', 'kept-shells', 'ports'] },
@@ -72,11 +90,13 @@ export const GUIDES = {
     en: {
       home: 'https://iru-yo.com/en/ssh-term/',
       get: ['https://iru-yo.com/en/ssh-term/', 'Get the app'],
+      hero: { video: '/mobile/video/promo-en.mp4', picture: '/mobile/video/promo-en.webp', width: 1280, height: 720, label: 'SSH Term introduction video', caption: 'SSH Term in 32 seconds (with sound)' },
       foot: [['/desktop/docs', 'Docs of SSH Term Desktop']],
     },
     ja: {
       home: 'https://iru-yo.com/ssh-term/',
       get: ['https://iru-yo.com/ssh-term/', 'アプリを入手'],
+      hero: { video: '/mobile/video/promo-ja.mp4', picture: '/mobile/video/promo-ja.webp', width: 1280, height: 720, label: 'SSH Term の紹介動画', caption: '32 秒でわかる SSH Term（音が出ます）' },
       foot: [['/ja/desktop/docs', 'デスクトップ版の使い方']],
     },
   },
@@ -93,6 +113,9 @@ export const LANGS = {
     docs: 'Docs',
     contents: 'Contents',
     onPage: 'On this page',
+    start: 'New here? Start in this order',
+    begin: 'Get started',
+    features: 'Find a feature',
     other: 'English',
     previous: 'Previous',
     next: 'Next',
@@ -114,6 +137,9 @@ export const LANGS = {
     docs: '使い方',
     contents: '目次',
     onPage: 'このページの内容',
+    start: '初めてなら、この順に',
+    begin: '使い始める',
+    features: '機能から探す',
     other: '日本語',
     previous: '前',
     next: '次',
@@ -172,7 +198,7 @@ function render(doc) {
       image({ href, title, text }) {
         const size = title?.match(/^(\d+)x(\d+)$/);
         if (!size) throw new Error(`docs: ${doc.name}: ${href} gives no size`);
-        images.push(href);
+        images.push({ src: href, width: size[1], height: size[2] });
         return `<img src="${escapeHtml(href)}" width="${size[1]}" height="${size[2]}" alt="${escapeHtml(text)}" loading="lazy">`;
       },
       html({ text }) {
@@ -234,6 +260,34 @@ function previewImage([src, alt] = []) {
 <meta name="twitter:card" content="summary_large_image">`;
 }
 
+/** The top of the contents page: what the guide is, and the app at work. */
+function heroBlock({ app, lang, title, description }) {
+  const { start, [lang]: { hero } } = GUIDES[app];
+  const t = LANGS[lang];
+  const size = html`width="${hero.width}" height="${hero.height}"`;
+  return html`<section class="docs-hero">
+      <div>
+        <h1>${title}</h1>
+        <p class="docs-lead">${description}</p>
+        <p class="docs-go"><a class="btn" href="${docsUrl({ app, lang, page: start[0] })}">${t.begin}</a> <a class="btn btn-light" href="#features">${t.features}</a></p>
+      </div>
+      <figure>
+        ${hero.video
+    ? html`<video src="${hero.video}" poster="${hero.picture}" ${size} controls playsinline preload="none" aria-label="${hero.label}"></video>
+        <figcaption>${hero.caption}</figcaption>`
+    : html`<img src="${hero.picture}" ${size} alt="${hero.label}">`}
+      </figure>
+    </section>`;
+}
+
+/** The picture on the card of [doc]: its first, or the one GUIDES names. */
+function cover(doc) {
+  const name = GUIDES[doc.app].covers[doc.page];
+  const image = name ? doc.images.find(({ src }) => src.endsWith(`/${name}-${doc.lang}.webp`)) : doc.images[0];
+  if (!image) throw new Error(`docs: ${doc.name} has no picture${name ? ` ${name}` : ''} for its card`);
+  return html`<span class="docs-shot"><img src="${image.src}" width="${image.width}" height="${image.height}" alt="" loading="lazy"></span>`;
+}
+
 function pageHtml(doc, docs) {
   const { app, lang, page } = doc;
   const { product, sections, [lang]: guide } = GUIDES[app];
@@ -291,7 +345,25 @@ ${previewImage(guide.image)}
     </nav>
   </div>
 </header>
-<div class="wrap docs">
+${index ? html`<main class="wrap docs-home">
+    ${heroBlock(doc)}
+    <section class="docs-start" aria-labelledby="start">
+      <h2 id="start">${t.start}</h2>
+      <ol>
+${GUIDES[app].start.map((p) => html`        <li><a href="${to(p)}">${byPage.get(p).title}</a></li>
+`)}      </ol>
+    </section>
+    ${digestBlock(doc, allDigests(docs))}
+    <h2 id="features">${t.features}</h2>
+${sections.map((s) => html`    <section class="docs-cards">
+      <h3>${s.title[lang]}</h3>
+      <ul>
+${s.pages.map((p) => html`        <li><a href="${to(p)}">${cover(byPage.get(p))}<b>${byPage.get(p).title}</b>${byPage.get(p).description}</a></li>
+`)}      </ul>
+    </section>
+`)}    <article class="docs-body">
+${doc.content}    </article>
+</main>` : html`<div class="wrap docs">
   <nav class="docs-side" aria-label="${t.contents}">
 ${nav}  </nav>
   <main class="docs-main">
@@ -302,8 +374,8 @@ ${nav}      </nav>
     </details>
     <h1>${doc.title}</h1>
     <p class="docs-lead">${doc.description}</p>
-    ${digestBlock(doc, index ? allDigests(docs) : digestText(doc))}
-${!index && toc.length > 1 ? html`    <nav class="docs-toc" aria-label="${t.onPage}">
+    ${digestBlock(doc, digestText(doc))}
+${toc.length > 1 ? html`    <nav class="docs-toc" aria-label="${t.onPage}">
       <p>${t.onPage}</p>
       <ul>
 ${toc.map((h) => html`        <li><a href="#${h.id}">${new Html(h.inner)}</a></li>
@@ -311,18 +383,12 @@ ${toc.map((h) => html`        <li><a href="#${h.id}">${new Html(h.inner)}</a></l
     </nav>
 ` : ''}    <article class="docs-body">
 ${doc.content}    </article>
-${index ? sections.map((s) => html`    <section class="docs-cards">
-      <h2>${s.title[lang]}</h2>
-      <ul>
-${s.pages.map((p) => html`        <li><a href="${to(p)}"><b>${byPage.get(p).title}</b>${byPage.get(p).description}</a></li>
-`)}      </ul>
-    </section>
-`) : html`    <nav class="docs-step" aria-label="${t.previous} / ${t.next}">
+    <nav class="docs-step" aria-label="${t.previous} / ${t.next}">
       ${step(pages[at - 1], t.previous, 'prev')}
       ${step(pages[at + 1], t.next, 'next')}
     </nav>
-`}  </main>
-</div>
+  </main>
+</div>`}
 <footer class="foot">
   <div class="wrap">
     <a href="${guide.home}">${product}</a>
@@ -344,7 +410,7 @@ function check(docs, publicDir) {
         throw new Error(`docs: ${doc.name} links to ${page}${id ? `#${id}` : ''}, which does not exist`);
       }
     }
-    for (const src of doc.images) {
+    for (const { src } of doc.images) {
       if (!existsSync(join(publicDir, src))) throw new Error(`docs: ${doc.name} shows ${src}, which does not exist`);
     }
   }

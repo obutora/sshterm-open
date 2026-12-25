@@ -68,6 +68,19 @@ test('the pages run no inline code, and every link to the site leads to a page, 
   }
 });
 
+test('a contents page links every page with a picture; its video and poster exist and may play there', () => {
+  for (const [path, html] of pages.filter(([p]) => p.endsWith('/docs.html'))) {
+    const app = path.includes('mobile') ? 'mobile' : 'desktop';
+    const cards = [...html.matchAll(/<li><a href="([^"]+)"><span class="docs-shot"><img /g)].map((m) => m[1]);
+    assert.deepEqual(cards, pagesOf(app).map((p) => `/${path.replace(/\.html$/, '')}/${p}`), path);
+    const [, video, poster] = html.match(/<video src="([^"]+)" poster="([^"]+)"/) ?? [];
+    assert.equal(Boolean(video), app === 'mobile', path);
+    if (!video) continue;
+    for (const file of [video, poster]) assert.ok(existsSync(join(publicDir, file)), `${path}: ${file}`);
+    assert.match(headersFor(`/${path.replace(/\.html$/, '')}`).get('content-security-policy'), /^[^,]*media-src 'self'[^,]*$/, path);
+  }
+});
+
 test('the text to copy is the served Markdown file; the contents page has every page\'s digest', () => {
   const unescape = (s) => s.replace(/&(lt|gt|quot|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#x27': "'", amp: '&' })[e]);
   for (const [app, base] of Object.keys(GUIDES).flatMap((a) => [[a, `${a}/docs`], [a, `ja/${a}/docs`]])) {

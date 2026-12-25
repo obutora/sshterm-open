@@ -2,8 +2,6 @@
 title: SSH Term Docs
 description: How to use SSH Term on your phone or tablet, feature by feature, from the first connection to typing, kept shells, watching agents, tasks and scheduled runs.
 ---
-New here? Read [Install and connect](getting-started), [Typing](typing) and [Kept shells](kept-shells) in that order, and you can work on your server. To watch Claude Code or Codex from your phone, go on to [Prepare a host](host-setup). If you know what you are looking for, open it from the list below.
-
 Where iOS and Android differ, the page says so. The names of buttons and menus are those of the app in English. For Mac, Windows and Linux, see the [SSH Term Desktop Docs](/desktop/docs).
 
 <!-- digest -->
