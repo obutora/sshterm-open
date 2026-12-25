@@ -23,6 +23,8 @@ Both scroll sideways. “Chat” is there while “Agent features” is on.
 
 ![The IME mode's input box below the terminal, with two lines of unsent text, the clear and line break buttons inside the box, and the send button to its right](/mobile/img/typing-ime-en.webp "300x342")
 
+> The picture shows the version after 2.97.0. Up to 2.97.0, the clear, line break and send buttons are side by side to the right of the box, and “Clear all” is always there.
+
 In the input box you can also:
 
 - Add a line break with the line break button (“Insert line break”) in the box. Write several lines, then send them together.
