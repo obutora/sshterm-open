@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, SOURCE, docsFiles, pagesOf } from '../build/docs.js';
 import { run } from '../public/docs.js';
-import { marked, piecesOf, search, wordsOf } from '../public/docs-search.js';
+import { marked, piecesOf, run as runSearch, search, wordsOf } from '../public/docs-search.js';
 import { headersFor } from './headers.js';
 
 const SITE = 'https://sshterm.iru-yo.com';
@@ -169,6 +169,7 @@ test('the search needs every word, and does not mind case, width, kana or a miss
   assert.match(urls('SSH鍵')[0], /\/keys/);
   assert.deepEqual(urls('ｓｓｈ　鍵'), urls('SSH鍵'));
   assert.deepEqual(urls('たぶ'), urls('タブ'));
+  assert.deepEqual(urls('ﾀｰﾐﾅﾙ ﾀﾌﾞ'), urls('ターミナル タブ'));
   assert.ok(urls('通知 届かない').length > 0 && urls('通知 届かない').length < urls('通知').length);
   assert.deepEqual([urls('通知 zzzz'), urls(' ')], [[], []]);
   // What a reader types is text, not a pattern.
@@ -188,4 +189,69 @@ test('a result shows the words where they are in the text', () => {
   assert.deepEqual(marked('日本語を打つ', ['日本', '本語']), [['日本語', true], ['を打つ', false]]);
   const long = marked(`${'a'.repeat(100)}鍵${'b'.repeat(200)}`, ['鍵']);
   assert.deepEqual([long[0], long.at(-1), long.filter((p) => p[1])], [['…', false], ['…', false], [['鍵', true]]]);
+});
+
+/** The search box in a page; [load] gives the index. A click on a result is recorded in `opened`. */
+function fakeSearch(load) {
+  const opened = [];
+  const element = () => ({
+    children: [], listeners: {}, dataset: {}, hidden: true, textContent: '', value: '',
+    append(...nodes) { this.children.push(...nodes); },
+    appendChild(node) { this.children.push(node); return node; },
+    replaceChildren(...nodes) { this.children = nodes; },
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    querySelector() { return this.children[0]?.children[0] ?? null; },
+    focus() {},
+    click() { opened.push(this.href); },
+  });
+  const byId = {};
+  runSearch({
+    document: {
+      documentElement: { lang: 'ja' },
+      getElementById: (id) => (byId[id] ??= element()),
+      createElement: element,
+      addEventListener() {},
+    },
+    load,
+  });
+  const $ = (name) => byId[`docs-search${name}`];
+  const event = { preventDefault() {} };
+  return {
+    opened,
+    form: $(''),
+    panel: $('-panel'),
+    status: $('-status'),
+    type: (value) => { $('-input').value = value; return $('-input').listeners.input(); },
+    enter: () => $('').listeners.submit(event),
+    escape: () => $('').listeners.keydown({ ...event, key: 'Escape' }),
+  };
+}
+
+test('Enter opens the first result for what is in the box now, and nothing for an empty box', async () => {
+  const box = fakeSearch(async () => [{ url: '/a', title: 'SSH', heading: '', text: '' }, { url: '/b', title: 'タブ', heading: '', text: '' }]);
+  assert.equal(box.form.hidden, false);
+  await box.type('ssh');
+  assert.deepEqual([box.panel.hidden, box.status.textContent], [false, '1 件']);
+  await box.type('');
+  assert.equal(box.panel.hidden, true);
+  await box.enter();
+  assert.deepEqual(box.opened, []);
+  await box.type('タブ');
+  await box.enter();
+  assert.deepEqual(box.opened, ['/b']);
+});
+
+test('results closed before the index has loaded stay closed; a failure to load it is said', async () => {
+  let loaded;
+  const box = fakeSearch(() => new Promise((resolve) => { loaded = resolve; }));
+  const typed = box.type('ssh');
+  box.escape();
+  loaded([{ url: '/a', title: 'SSH', heading: '', text: '' }]);
+  await typed;
+  assert.equal(box.panel.hidden, true);
+
+  const broken = fakeSearch(async () => { throw new Error('offline'); });
+  await broken.type('ssh');
+  assert.equal(broken.panel.hidden, false);
+  assert.match(broken.status.textContent, /^検索を読み込めませんでした/);
 });

@@ -15,7 +15,7 @@ export const fold = (text) => text
   .toLowerCase();
 
 /** The words of [query]: the pages write "SSH 鍵", so "SSH鍵" is two words. */
-export const wordsOf = (query) => [...new Set(fold(query)
+export const wordsOf = (query) => [...new Set(fold(query.normalize('NFKC'))
   .replace(/[!-~](?=[^\0-\x7f])|[^\0-\x7f](?=[!-~])/g, '$& ')
   .split(/\s+/).filter(Boolean))];
 
@@ -81,7 +81,8 @@ export function marked(text, words, whole = false) {
   return parts;
 }
 
-function run(document) {
+/** Turns on the search box of [document]; [load] gives the index's entries. */
+export function run({ document, load: read }) {
   const t = STRINGS[document.documentElement.lang];
   const form = document.getElementById('docs-search');
   const input = document.getElementById('docs-search-input');
@@ -89,7 +90,7 @@ function run(document) {
   const status = document.getElementById('docs-search-status');
   const list = document.getElementById('docs-search-results');
   let index;
-  const load = () => (index ??= import(form.dataset.src).then((m) => m.default));
+  const load = () => (index ??= read(form.dataset.src));
 
   const put = (parent, tag, parts) => {
     const element = parent.appendChild(document.createElement(tag));
@@ -98,11 +99,14 @@ function run(document) {
       else element.append(text);
     }
   };
-  const close = () => { panel.hidden = true; };
+  // Closing, or typing on, also drops a search still waiting for the index.
+  let latest = 0;
+  const close = () => { latest += 1; panel.hidden = true; };
+  /** Shows what is found for the box; false when there is nothing to show, or no longer. */
   const show = async () => {
-    const query = input.value;
-    let words = wordsOf(query);
-    if (!words.length) { close(); return; }
+    let words = wordsOf(input.value);
+    if (!words.length) { close(); return false; }
+    const mine = latest += 1;
     let found;
     let exact = true;
     try {
@@ -114,12 +118,13 @@ function run(document) {
         found = search(entries, words, 0.5);
       }
     } catch {
+      if (mine !== latest) return false;
       list.replaceChildren();
       status.textContent = t.failed;
       panel.hidden = false;
-      return;
+      return false;
     }
-    if (input.value !== query) return;
+    if (mine !== latest) return false;
     list.replaceChildren(...found.slice(0, SHOWN).map((entry) => {
       const item = document.createElement('li');
       const link = item.appendChild(document.createElement('a'));
@@ -131,6 +136,7 @@ function run(document) {
     }));
     status.textContent = found.length ? (exact ? t.count : t.near)(found.length) : t.none;
     panel.hidden = false;
+    return true;
   };
 
   input.addEventListener('focus', () => { load().catch(() => {}); });
@@ -138,8 +144,7 @@ function run(document) {
   input.addEventListener('input', show);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    await show();
-    list.querySelector('a')?.click();
+    if (await show()) list.querySelector('a')?.click();
   });
   form.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
@@ -162,4 +167,4 @@ function run(document) {
   form.hidden = false;
 }
 
-if (typeof document !== 'undefined') run(document);
+if (typeof document !== 'undefined') run({ document, load: (src) => import(src).then((m) => m.default) });

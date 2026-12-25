@@ -117,7 +117,6 @@ html { scroll-padding-top: 88px; }
 
 /* ---------- Search ---------- */
 .docs-search { position: relative; z-index: 5; margin-bottom: 32px; }
-.docs-search[hidden], .docs-found[hidden] { display: none; }
 .docs-home .docs-search { margin: 48px 0 0; }
 .docs-search input {
   width: 100%;
