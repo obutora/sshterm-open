@@ -37,13 +37,14 @@ export const SOURCE = fileURLToPath(new URL('../docs', import.meta.url));
  * there is none).
  *
  * The contents page opens with `hero` (a picture, or a video with the picture as
- * its poster), then the pages of `start` as numbered steps. A page's card there
+ * its poster), then the pages of `start` as numbered steps (`when`: whom a step
+ * is for, if not everyone). A page's card there
  * shows the page's first picture, or the one of its pictures `covers` names.
  */
 export const GUIDES = {
   desktop: {
     product: 'SSH Term Desktop',
-    start: ['getting-started', 'hosts', 'agents'],
+    start: [{ page: 'getting-started' }, { page: 'hosts' }, { page: 'agents' }],
     covers: {},
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'hosts', 'import'] },
@@ -69,7 +70,7 @@ export const GUIDES = {
   },
   mobile: {
     product: 'SSH Term',
-    start: ['getting-started', 'typing', 'kept-shells', 'host-setup'],
+    start: [{ page: 'getting-started' }, { page: 'typing' }, { page: 'kept-shells' }, { page: 'host-setup', when: { en: 'To watch agents', ja: 'agent を見守るなら' } }],
     covers: {
       typing: 'typing-suggestions',
       'kept-shells': 'kept-shells-list',
@@ -269,7 +270,7 @@ function heroBlock({ app, lang, title, description }) {
       <div>
         <h1>${title}</h1>
         <p class="docs-lead">${description}</p>
-        <p class="docs-go"><a class="btn" href="${docsUrl({ app, lang, page: start[0] })}">${t.begin}</a> <a class="btn btn-light" href="#features">${t.features}</a></p>
+        <p class="docs-go"><a class="btn" href="${docsUrl({ app, lang, page: start[0].page })}">${t.begin}</a> <a class="btn btn-light" href="#features">${t.features}</a></p>
       </div>
       <figure>
         ${hero.video
@@ -349,8 +350,8 @@ ${index ? html`<main class="wrap docs-home">
     ${heroBlock(doc)}
     <section class="docs-start" aria-labelledby="start">
       <h2 id="start">${t.start}</h2>
-      <ol>
-${GUIDES[app].start.map((p) => html`        <li><a href="${to(p)}">${byPage.get(p).title}</a></li>
+      <ol role="list">
+${GUIDES[app].start.map(({ page: p, when }) => html`        <li><a href="${to(p)}"><span>${when ? html`<small>${when[lang]}</small>` : ''}${byPage.get(p).title}</span></a></li>
 `)}      </ol>
     </section>
     ${digestBlock(doc, allDigests(docs))}

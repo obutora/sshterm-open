@@ -38,8 +38,11 @@
 /ja/desktop/docs/*
   ! X-Robots-Tag
 
+# Also plays the introduction video.
 /mobile/docs
   ! X-Robots-Tag
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /mobile/docs/*
   ! X-Robots-Tag
@@ -50,8 +53,11 @@
 /mobile/video/*
   ! X-Robots-Tag
 
+# Also plays the introduction video.
 /ja/mobile/docs
   ! X-Robots-Tag
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /ja/mobile/docs/*
   ! X-Robots-Tag
@@ -72,15 +78,6 @@
 /ja/mobile/docs/md/*
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
-
-# The mobile guide's contents page plays the introduction video.
-/mobile/docs
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-
-/ja/mobile/docs
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # The purchase-complete pages call the license Worker on the same origin
 # (POST /api/license); no other page may connect anywhere.
