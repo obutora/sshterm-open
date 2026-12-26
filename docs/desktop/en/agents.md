@@ -43,7 +43,7 @@ Drag an agent's row onto the middle of another one. Groups can hold agents from 
 
 ![A group named “Release 2.4” with two agents of the local machine and one of build-linux](/desktop/img/docs/agents-groups-en.webp "440x219")
 
-Right-click the group's heading to rename it, choose “Open in pane”, or “Ungroup”. Group names and members are stored on the hosts, so your other PCs connected to the same hosts show them too. The order and what is folded stay on each PC.
+Right-click the group's heading to rename it, choose “Open in pane”, or “Ungroup”. Group names and members are stored on the hosts, so your other PCs connected to the same hosts show them too. They are also the [tab groups](/mobile/docs/tabs#groups) of the phone app; a color given there shows as a dot on the heading. The order and what is folded stay on each PC.
 
 ## Nicknames and colors {#nicknames}
 
@@ -67,7 +67,7 @@ To carry on with an ended agent, choose “Continue this conversation” from it
 - The left side lists agents of all hosts under Needs you (approval or input, on top), Working and Done. By host (default), or by status across all hosts. “Answer” opens a row that needs you.
 - Supported: Claude Code, Codex, Copilot CLI, Antigravity CLI, Pi, Oh My Pi. For a missing agent, “Not shown here” on the host page gives the reason.
 - Blocks view: host = board, agent = pillar, height = time since it was started (1 block = 10 min), color on top = how long it has waited.
-- Groups: drop a row onto the middle of another. They span hosts, nest, and hold terminals. Shared with your other PCs on the same hosts.
+- Groups: drop a row onto the middle of another. They span hosts, nest, and hold terminals. Shared with your other PCs and the phone app on the same hosts.
 - Nicknames (up to 40 characters) are stored on the host and show on the phone; they can come from the first prompt. Colors stay on this PC.
 - Right-click: relay, create a task, remove the worktree, mute, mark as unread, end and close.
 - Ended agents leave the list after 10 minutes; continue them from “Past conversations”.
