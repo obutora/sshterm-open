@@ -2,7 +2,7 @@
 title: Tabs
 description: Open and switch tabs, group and reorder them, give them nicknames, spot tabs that need you, and bring back closed ones.
 ---
-Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. Tabs and groups are gone once you quit the app.
+Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. Tabs are gone once you quit the app. The [groups](#groups) of agents and kept shells stay.
 
 ## Open a tab {#open}
 
@@ -75,8 +75,21 @@ Tap a group's heading to fold or unfold it. Touch and hold the heading for these
 |---|---|
 | Rename | Gives the group a name. It starts as “Group 1” and so on |
 | Change color | Red, orange, yellow, green, blue, purple or gray |
-| Ungroup | Keeps the tabs and removes the group |
+| Ungroup | Keeps the tabs and removes the group, on your other phones and the desktop app too |
 | Close the group's tabs | Closes them together. Kept shells and agents keep running on the host; other shells end. If a connected shell would end, the app asks first |
+
+### Reopen a group {#groups-kept}
+
+Which group an agent or kept shell is in is stored on its host. After you start the app again, “Groups” near the top of “Agent” on the home screen lists them. Tap one to open all of its agents and kept shells.
+
+![“Agent” on the home screen, with the groups Payments and Docs below the usage](/mobile/img/tabs-groups-kept-en.webp "300x400")
+
+Your other phones connected to the same hosts show the same groups. In the desktop app they are the [groups in the list](/desktop/docs/agents#groups). A group with only kept shells does not show in the desktop app's list.
+
+- Closing a tab leaves it in its group. To take it out, choose “Remove from group” from the tab's menu.
+- What you change while a host is not connected reaches it the next time it is.
+- Tabs of ordinary SSH terminals, filers and host screens leave their group once you quit the app.
+- The order and what is folded stay on each phone.
 
 ## Give a nickname {#nickname}
 
@@ -116,11 +129,11 @@ In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll t
 - “Command Palette”: find an action by name and run it, such as “Settings”, “Search” or “Reopen closed tab”. Terminal actions appear only while a terminal tab is open.
 
 <!-- digest -->
-- Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs and groups are gone once the app quits.
+- Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs are gone once the app quits.
 - Tab bar style: “Tab bar” in the “Appearance” settings. “Tab strip” (default) or “Current tab only” (swipe left or right for the next one).
 - Tabs that need you: needs approval, question, waiting for input, connection error, not found. A red dot on the tab count when one is off screen. “Activity” controls the marks beside names and “Done”; the red dot and the words always show.
 - Reorder: touch and hold, then drag; or “Move earlier” / “Move later”. In “Open tabs”, only among the same host's tabs.
-- Groups: touch and hold → “Add to new group”. They can span hosts. Tap the heading to fold; touch and hold it to rename, change color (7 colors), ungroup or close all (asks first if a connected ordinary shell would end).
+- Groups: touch and hold → “Add to new group”. They can span hosts. Tap the heading to fold; touch and hold it to rename, change color (7 colors), ungroup or close all (asks first if a connected ordinary shell would end). For agents and kept shells they are stored on the host: after a restart, open them from “Groups” in “Agent” on the home screen. Your other phones and the desktop app on the same hosts show them too.
 - Nicknames: agents and kept shells only, up to 40 characters. Kept on the host and shown in the desktop app too. Needs the agent features on.
 - Close: agents keep running; for a kept shell you choose to end or keep it; other terminals end without asking.
 - Bring back: only agent and kept shell tabs. 30 seconds by default, Off or 10 s to 10 min. “Undo”, or the tab count → “Recently closed”. Tabs closed as a group cannot be brought back.
