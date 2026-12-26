@@ -2,7 +2,7 @@
 title: SSH Term Docs
 description: How to use SSH Term on your phone or tablet, feature by feature, from the first connection to typing, kept shells, watching agents, tasks and scheduled runs.
 ---
-Where iOS and Android differ, the page says so. The names of buttons and menus are those of the app in English. For Mac, Windows and Linux, see the [SSH Term Desktop Docs](/desktop/docs).
+Where iOS and Android differ, the page says so. The names of buttons and menus are those of the app in English.
 
 <!-- digest -->
 - What it is: an SSH client for iOS (named SSH Term X) and Android (SSH Term). Besides a terminal and an SFTP file browser, it watches the coding agents on your hosts (Claude Code, Codex and others) and lets you reply and approve.

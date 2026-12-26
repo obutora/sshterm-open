@@ -303,8 +303,11 @@ page's language (`?locale=en` / `?locale=ja`); it comes back to
 `https://sshterm.iru-yo.com/mobile/docs` (the mobile app) explain how to use
 each feature, one page per feature, in English and, under `/ja`, in Japanese.
 The desktop sales pages and the pages for mobile users link to the desktop
-guide from the top bar, the feature list and the foot; the mobile app's sales
-page is another site (iru-yo.com/ssh-term).
+guide from the top bar, the feature list and the foot. The two apps link to one
+another: each contents page ends with the other app, every page of the guides
+and the desktop sales page have the other app's sales page and guide at the
+foot (`invite` in `GUIDES`). The mobile app's sales page is another site
+(iru-yo.com/ssh-term), so its link to the guide is changed there.
 
 - The sources are `docs/<desktop|mobile>/<en|ja>/<page>.md`. `npm run build`
   (`build/docs.js`) makes the pages; its output is not committed. To add a

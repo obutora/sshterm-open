@@ -69,6 +69,20 @@ test('the pages run no inline code, and every link to the site leads to a page, 
   }
 });
 
+test('the guides and the sales pages of the two apps link to one another in the reader\'s language', () => {
+  for (const [path, page] of pages) {
+    const lang = path.startsWith('ja/') ? 'ja' : 'en';
+    const prefix = lang === 'ja' ? '/ja' : '';
+    for (const app of ['desktop', 'mobile']) {
+      for (const url of [GUIDES[app][lang].home, `${prefix}/${app}/docs`]) assert.ok(page.includes(`<a href="${url}">`), `${path}: ${url}`);
+    }
+  }
+  for (const [file, lang, prefix] of [['desktop.html', 'en', ''], ['ja/desktop.html', 'ja', '/ja']]) {
+    const page = readFileSync(join(publicDir, file), 'utf8');
+    for (const url of [GUIDES.mobile[lang].home, `${prefix}/mobile/docs`, `${prefix}/desktop/docs`]) assert.ok(page.includes(`<a href="${url}">`), `${file}: ${url}`);
+  }
+});
+
 test('a contents page links every page with a picture; its video and poster exist and may play there', () => {
   for (const [path, html] of pages.filter(([p]) => p.endsWith('/docs.html'))) {
     const app = path.includes('mobile') ? 'mobile' : 'desktop';
