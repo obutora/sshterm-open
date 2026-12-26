@@ -34,11 +34,11 @@ The app looks for a new version at launch and every 6 hours, and downloads it by
 
 Choose “Restart to Update” to install it. Agents and kept shells on your hosts keep running meanwhile.
 
-To update itself, the app must be in Applications on Mac. On Linux it must run from the unpacked tar.gz, in a folder you can write to.
+To update itself, the app must be in Applications on Mac. On Windows it must be installed with Setup.exe. On Linux it must run from the unpacked tar.gz, in a folder you can write to. If it cannot update itself, “Updates” in the settings says why.
 
 <!-- digest -->
 - Trial: 14 days from the first launch, all features, no sign-up, card or automatic charge. Then a key is needed; agents on hosts keep running.
 - Buy: $9.99 once (¥1,500 in Japan). The link in the email enters the key (on Linux, paste it); then link it to Google or GitHub. Up to 5 of your own machines. Separate from the mobile app.
 - Registration is checked at most once a day; after 30 days without a check, the app pauses until you connect. Machines can be unregistered.
 - Refunds within 14 days of buying. A lost key can be sent again from the resend page.
-- Updates: checked at launch and every 6 hours and downloaded automatically, also for the Linux tar.gz. “Restart to Update” installs them; agents and kept shells keep running.
+- Updates: checked at launch and every 6 hours and downloaded automatically, also for the Linux tar.gz. “Restart to Update” installs them; agents and kept shells keep running. Needs Applications on Mac, a Setup.exe install on Windows, or the tar.gz in a writable folder on Linux; otherwise “Updates” in the settings says why.
