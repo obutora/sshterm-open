@@ -55,7 +55,7 @@ export const GUIDES = {
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'hosts', 'import'] },
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['agents', 'notifications', 'chat', 'limits'] },
-      { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', 'filer', 'ports'] },
+      { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', '3d-view', 'filer', 'ports'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
       { title: { en: 'Settings and help', ja: '設定・困ったとき' }, pages: ['appearance', 'shortcuts', 'license', 'troubleshooting'] },
     ],

@@ -2,7 +2,7 @@
 title: Panes and tabs
 description: Split the window to see agents, terminals and files side by side, group tabs, and jump to anything by name.
 ---
-Split the right side into as many panes as you like. Each pane has its own tabs. The layout and the tabs come back when you restart the app.
+Split the right side into as many panes as you like. Each pane has its own tabs. The layout and the tabs come back when you restart the app. When there are many, [the 3D view](3d-view) lays them out in a space with depth.
 
 ## Split and close {#split}
 

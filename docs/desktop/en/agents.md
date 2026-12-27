@@ -29,7 +29,7 @@ If an agent is missing, “Not shown here” on the host page gives the reason a
 
 ## The blocks view {#blocks}
 
-Switch with “Blocks” and “List” in the top bar. Each host is a board, and each agent a pillar on it.
+Switch with “Blocks” and “List” in the top bar (“3D” is [the 3D view](3d-view)). Each host is a board, and each agent a pillar on it.
 
 ![The blocks view: agents as pillars on the boards of their hosts, the waiting ones with a colored top](/desktop/img/docs/agents-blocks-en.webp "568x696")
 
