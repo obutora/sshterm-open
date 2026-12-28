@@ -48,11 +48,12 @@ Touch and hold a tab to open its menu. In “Open tabs”, the ⋮ on each row o
 
 - “Reconnect” connects a dropped terminal or host screen again.
 - “Relay” [hands an agent's work to another agent](relay).
+- “Open in Filer” opens the terminal's current folder in the [filer](filer), in a new tab.
 - “Set nickname”, “Mark as unread” and “Mute”.
 - “Open …” opens a [port](ports) the session uses in your browser.
 - Adding to and removing from a group, moving, and closing.
 
-![The menu of an agent's tab: Relay, Set nickname, Mute, Add to new group and Close tab](/mobile/img/tabs-menu-en.webp "300x338")
+![The menu of an agent's tab: Relay, Open in Filer, Set nickname, Mute, Add to new group and Close tab](/mobile/img/tabs-menu-en.webp "300x338")
 
 ## Reorder tabs {#reorder}
 
