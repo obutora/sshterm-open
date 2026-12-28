@@ -1,5 +1,6 @@
 ---
 title: Usage limits
+search: Watch the Claude Code and Codex 5-hour and weekly limits
 description: See how much of the 5-hour and weekly limits of Claude Code, Codex and Antigravity CLI you have used, at the bottom of the window.
 ---
 The bar at the bottom of the window shows the usage of each account you are logged in to.

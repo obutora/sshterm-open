@@ -1,5 +1,6 @@
 ---
 title: The list of agents
+search: See the Claude Code and Codex agents of every host on your phone
 description: Read the agents on each host, see which are supported, start and resume agents, and use mute, unread marks and nicknames.
 ---
 “Agent” on the home screen lists your saved hosts and the agents running on them. [Prepare the host](host-setup) first.

@@ -1,5 +1,6 @@
 ---
 title: Host screen
+search: Control a host's browser, Android emulator or iOS simulator from your phone
 description: View and operate browsers, Android emulators and iOS simulators running on a host from your phone, and what the host needs.
 ---
 See the browser an agent is driving, or an emulator on the host, in a tab on your phone. You can also tap and type in it.

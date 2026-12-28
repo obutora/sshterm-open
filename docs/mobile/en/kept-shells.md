@@ -1,5 +1,6 @@
 ---
 title: Kept shells
+search: Keep an SSH shell running when your phone disconnects
 description: Start a shell that keeps running on the host when the connection drops, return to it, end it, bring back stopped ones, and see how reconnecting works.
 ---
 A kept shell keeps running on the host when the connection drops or you close the app. Connect again and carry on where you were. Start something long and put your phone away.

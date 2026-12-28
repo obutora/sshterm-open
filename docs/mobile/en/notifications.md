@@ -1,5 +1,6 @@
 ---
 title: Notifications
+search: Phone notifications when Claude Code or Codex needs approval
 description: Get approvals and finished turns of agents through ntfy, Slack, Discord or Telegram, choose what is sent, mute, and fix missing notifications.
 ---
 Your phone can tell you when an agent needs approval, waits for input or finishes its turn, even while SSH Term is closed. Notifications travel from the host through the free ntfy app, or through Slack, Discord or Telegram.

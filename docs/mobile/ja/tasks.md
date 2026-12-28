@@ -1,5 +1,6 @@
 ---
 title: タスクと worktree
+search: GitHub の Issue から専用の worktree で agent を始める
 description: GitHub の Issue・PR や付けた名前から専用の作業場所を作って agent を始め、終わったら片付けるまでを説明します。
 ---
 タスクは、Issue・PR・自分で付けた名前のどれか 1 つに、作業するフォルダとブランチを紐づけたものです。ふつうはタスクごとに worktree（同じリポジトリの別の作業フォルダ）を分けるので、いくつも同時に進められます。

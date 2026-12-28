@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+search: SSH does not connect or keeps dropping: what to do
 description: What to do when a host does not connect, sessions drop, tmux does not scroll, typing fails, or agents and notifications do not appear.
 ---
 ## A host does not connect {#connection}

@@ -1,5 +1,6 @@
 ---
 title: Scheduled runs
+search: Run Claude Code and Codex prompts on a schedule
 description: Have a host run an agent prompt or a command at set times, choose what the agent may do, plan for failures and read the results.
 ---
 Leave regular work to a host, such as checking dependencies every morning or running tests at night. The host starts it by itself when the time comes, so the app does not need to be open.

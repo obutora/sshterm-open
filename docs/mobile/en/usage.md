@@ -1,5 +1,6 @@
 ---
 title: Usage and limits
+search: Check Claude Code and Codex usage and limits on your phone
 description: See tokens, estimated cost and the 5-hour and weekly limits of your agents, get limit notifications, and make a share image of your records.
 ---
 See how many tokens your agents used and how much of the services' limits is gone, host by host. This covers the [hosts you prepared](host-setup).

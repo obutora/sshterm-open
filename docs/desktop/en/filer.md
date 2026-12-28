@@ -1,5 +1,6 @@
 ---
 title: Filer
+search: Edit local and SFTP files beside the terminal
 description: Browse, search, edit and transfer files on your own machine and on SSH hosts, right beside the terminal.
 ---
 The filer opens files next to a terminal or an agent. Remote files are read and written over SFTP, so you need no separate editor or transfer app.

@@ -1,5 +1,6 @@
 ---
 title: Connect hosts
+search: Connect SSH hosts from ~/.ssh/config and WSL
 description: Connect your own machine and SSH hosts, prepare them for agents, and use kept shells, WSL, hiding and deleting.
 ---
 A host is a machine that runs your agents and terminals. Your own machine needs no SSH; every other host is reached directly over standard SSH. There is no relay server in between.

@@ -1,5 +1,6 @@
 ---
 title: Typing
+search: IME mode, key toolbar and external keyboards over SSH
 description: IME mode for Japanese, Chinese and other languages, the key toolbar and how to change it, custom commands, suggestions and history, and external keyboards.
 ---
 Tap the terminal to bring up the keyboard. What you type goes straight to the host. For languages that need conversion, such as Japanese or Chinese, use IME mode. Keys that phone keyboards lack, such as Esc and Ctrl, are at the bottom of the screen.

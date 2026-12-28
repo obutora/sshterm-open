@@ -1,5 +1,6 @@
 ---
 title: Port forwarding
+search: Open a remote host's dev server in your browser without ssh -L
 description: Open a dev server that runs on a host in your own browser, without typing ssh -L.
 ---
 When an agent or a kept shell on a remote host starts a dev server, you can open its port in your own browser.
