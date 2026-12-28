@@ -8,9 +8,14 @@ SSH connections go straight from your phone to the host, or through the jump hos
 
 Open “App Lock” under “Security” in the settings, turn on the switch and enter a PIN of 4 to 8 digits twice. It is off at first.
 
-The app locks when you start it.
+The app locks:
 
-> Up to version 2.97.0, leaving the app and coming back does not lock it. Close the app before you put the phone down. From the next version, it also locks when you come back after the number of seconds set in “Background threshold”.
+- when you start it
+- when you come back after being away for the number of seconds you set
+
+The lock screen appears over whatever page is open. Once you unlock, you are back on that page.
+
+> Up to version 2.97.0, leaving the app and coming back does not lock it. Update the app, or close it before you put the phone down.
 
 Unlock with the PIN. On devices that support it, you can also tap the button on the screen and use biometrics or the device's passcode.
 
@@ -86,7 +91,7 @@ With “Connect via Intent” on, under “External App Integration” in the se
 <!-- digest -->
 - SSH goes straight from the phone to the host, never through the developer's servers. No usage data or crash reports are sent.
 - App lock: “App Lock” under “Security” in the settings. Off at first. PIN of 4–8 digits; biometrics or the device's passcode also unlock.
-- Locks at start. Up to version 2.97.0, coming back to the app does not lock it; from the next version it also locks after 30 s away (10–300 s). 5 wrong PINs (3–10) mean a 5-minute wait.
+- Locks at start and after 30 s away (10–300 s). The lock screen covers any open page, and unlocking returns to it. Up to 2.97.0, coming back does not lock it. 5 wrong PINs (3–10) mean a 5-minute wait.
 - A forgotten PIN cannot be reset. If biometrics still opens the app, transfer or back up. If not, the only way is to erase the app's data, connections and keys included.
 - Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore. The OS's device backup may include them, still encrypted.
 - Server keys: you trust one the first time, and it is checked every time after. If it changes, the connection is blocked with “Server key changed”.
