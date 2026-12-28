@@ -23,9 +23,10 @@ Under “Theme”, choose the terminal colors for dark and light mode separately
 ## Background and transparency {#backdrop}
 
 - Background image: choose a PNG, JPEG, WebP, GIF or BMP and how strongly it shows. It sits behind terminals and chats.
-- Window transparency and background blur: on Mac and Windows. Windows cannot change the strength of the blur.
+- 3D view background image: sits behind the stacks in [the 3D view](3d-view). Its image and strength are set separately.
+- Window transparency and background blur: on Mac and Windows. Windows cannot change the strength of the blur. In the 3D view, the space and the terminal or chat open at the front are see-through.
 
-![“Background & transparency” in the settings, with a preview at 30% transparency and 60% blur](/desktop/img/docs/appearance-background-en.webp "800x560")
+![“Background & transparency” in the settings, with a preview at 30% transparency and 60% blur](/desktop/img/docs/appearance-background-en.webp "800x543")
 
 ## Text {#text}
 
@@ -39,6 +40,6 @@ Terminal, interface and chat have separate text sizes. You can also change the t
 <!-- digest -->
 - Settings: Cmd+, / Ctrl+,. Changes show in a live preview.
 - Themes: 16 built in, popular ones to add, and your own; dark and light are chosen separately. Imports SSH Term, Windows Terminal and iTerm2 formats. Exports a file, link or QR code, shared with the mobile app.
-- Background image with adjustable strength. Window transparency and blur on Mac and Windows only.
+- Background image with adjustable strength, and a separate one for the 3D view. Window transparency and blur on Mac and Windows only.
 - Separate text sizes for terminal, interface and chat; fonts for terminal and interface.
 - Pane padding, edge and dimming; motion Snappy, Natural or Off.

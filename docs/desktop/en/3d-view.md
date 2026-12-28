@@ -1,6 +1,6 @@
 ---
 title: The 3D view
-description: Lay out agents and terminals in a space with depth, look over them all, and open one or two at the front to work in.
+description: Lay out agents and terminals in a space with depth, look over them all, group them, and open one or two at the front to work in.
 ---
 Choose “3D” next to “Blocks” and “List” in the top bar, and the right side becomes a space with depth. The left side stays the list. The app remembers the view when you restart it.
 
@@ -26,7 +26,7 @@ Looking over the stacks does not count as reading them. The unread mark of a “
 | `Ctrl`+scroll (also `Cmd` on Mac), pinch | Zoom |
 | Drag empty space | Move left and right |
 
-“See all” zooms out until every stack fits.
+“See all” or `F3` zooms out until every stack fits. `F3` also works while you type in a terminal or have a stack open at the front.
 
 ![After “See all”: eight stacks in two rows](/desktop/img/docs/3d-view-all-en.webp "800x500")
 
@@ -59,15 +59,51 @@ This needs a window wide enough for both.
 
 The stacks are where you left them when you restart the app.
 
+## Select and line up stacks {#select}
+
+| Action | Mac | Windows and Linux |
+|---|---|---|
+| Select with a box | `Shift`+drag | `Shift`+drag |
+| Add a box to the selection | `Shift+Cmd`+drag | `Ctrl+Shift`+drag |
+| Add or remove one | `Cmd`+click | `Ctrl`+click |
+| Clear the selection | `Esc`, or click empty space | `Esc`, or click empty space |
+
+Drag any selected stack to move them all. With two or more selected, the bar at the top and the right-click menu offer:
+
+- “Align in a row”: one row, going right from the leftmost stack.
+- “Align in depth”: one line, going back from the nearest stack.
+- “Group”: put them in one group.
+
+![Selecting four stacks with a box; the bar at the top shows “Group”, “Align in a row” and “Align in depth”](/desktop/img/docs/3d-view-select-en.webp "800x500")
+
+## Group stacks {#groups}
+
+You can also drop a stack onto the base of another to group the two. Before you let go, the other stack is framed and a label says they will be grouped. A colored ring on the floor and a name mark the group.
+
+![Two groups, “Payments” and “Search”, each with a colored ring on the floor](/desktop/img/docs/3d-view-groups-en.webp "800x500")
+
+- Move it: drag any of its stacks, and the whole group moves.
+- Move just one: hold `Cmd` (`Ctrl` on Windows and Linux) and drag. Drop it outside the ring to take it out of the group.
+- Rename it, change its color, remove a stack or ungroup: right-click the ring or a stack.
+
+A stack is in one group at most, and a group with one stack left goes away. These groups are only in the 3D view and stay on this PC. They are separate from the [groups in the list](agents#groups) and [tab groups](panes#groups).
+
+## Change the background {#background}
+
+“3D view background image” under “Background & transparency” in the settings puts an image behind the stacks. Its image and strength are separate from those of the terminal background. With a transparent window, the space and the terminal or chat open at the front are see-through too. See [Change the look](appearance#backdrop).
+
 ## Back in the other views {#hidden}
 
 In “Blocks” and “List” your panes are split as they were before. Stacks you added in 3D are hidden, not closed, and their agents and terminals keep running. The top bar shows how many are hidden; click the number and choose a tab to bring one out.
 
 <!-- digest -->
 - Switch with “Blocks”, “List” and “3D” in the top bar. The left stays the list; the panes on the right become stacks in a space (one pane = one stack, tabs from front to back).
-- Looking over: scroll = tabs, Shift+scroll or ← → = next stack, Ctrl+scroll (also Cmd on Mac) = zoom, drag empty space = left and right. “See all” fits every stack.
+- Looking over: scroll = tabs, Shift+scroll or ← → = next stack, Ctrl+scroll (also Cmd on Mac) = zoom, drag empty space = left and right. “See all” or F3 fits every stack.
 - Open: click a panel or press Enter. Back: click outside or Cmd+Shift+Enter / Ctrl+Shift+Enter. In a terminal or the chat view, Esc goes to the content.
 - Two side by side, or back to one: with a stack open, Cmd+Shift+B / Ctrl+Shift+B. Needs a wide enough window.
 - Rearrange: drag a panel or base (Option / Alt = height), or “Arrange”. Drop a tab or list row on a stack = tab there, on the floor = new stack. Splitting makes a new stack beside.
+- Select: Shift+drag = box, Cmd / Ctrl+click = add or remove. Dragging one moves all selected. With two or more: “Align in a row”, “Align in depth” (front to back), “Group”. Esc clears.
+- Groups: drop a stack onto the base of another, or “Group”. They move together. Cmd / Ctrl+drag moves one; dropped outside the ring, it leaves the group. Right-click for name, color and ungroup. One group per stack. Only in the 3D view, kept on this PC.
+- Background: “3D view background image” under “Background & transparency”, separate from the terminal's. Transparency applies to the space and to the terminal or chat open at the front.
 - Unread marks go away when the agent is opened at the front, not from the overview.
 - Stacks added in 3D are only hidden in the other views and keep running; click the number in the top bar to bring one out.
