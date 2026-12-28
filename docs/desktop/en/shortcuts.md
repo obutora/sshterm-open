@@ -29,6 +29,15 @@ Shortcuts use `Cmd` on Mac and mostly `Ctrl+Shift` on Windows and Linux. Shell k
 | Move to the pane left, right, above, below | `Cmd+Option+Arrow` | `Ctrl+Shift+Arrow` |
 | Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` (Windows only) |
 
+## The 3D view {#3d-view}
+
+These work in [the 3D view](3d-view).
+
+| Action | Mac | Windows and Linux |
+|---|---|---|
+| Open the current stack, or go back to all | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` |
+| Show two stacks side by side, or one | `Cmd+Shift+B` | `Ctrl+Shift+B` |
+
 ## Terminal {#terminal}
 
 | Action | Mac | Windows and Linux |
@@ -68,5 +77,6 @@ Actions without a shortcut can be run by name from the command palette.
 - Around: go to anything Cmd+P / Ctrl+Shift+K, command palette Cmd+Shift+P / Ctrl+Shift+P, settings Cmd+, / Ctrl+,.
 - Panes: split right Cmd+D / Ctrl+Shift+D, split down Cmd+Shift+D / Ctrl+Shift+E, move Cmd+Option+Arrow / Ctrl+Shift+Arrow.
 - Tabs: new Cmd+T / Ctrl+Shift+N, close Cmd+W / Ctrl+Shift+W, reopen Cmd+Shift+T / Ctrl+Shift+T, next Cmd+Shift+] / Ctrl+Tab.
+- 3D view: open or go back Cmd+Shift+Enter / Ctrl+Shift+Enter, show two Cmd+Shift+B / Ctrl+Shift+B.
 - Terminal: search Cmd+F / Ctrl+Shift+F, copy mode Cmd+Shift+X / Ctrl+Shift+X, copy output Cmd+Shift+O / Ctrl+Shift+O.
 - Change them under “Keyboard” in the settings: “Change”, then press the keys. Esc cancels, Delete clears.
