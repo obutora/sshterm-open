@@ -37,6 +37,9 @@ Mac は `Cmd`、Windows と Linux は `Ctrl+Shift` を使うのが基本です�
 |---|---|---|
 | いまのスタックを開く・見渡す | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` |
 | 2 つのスタックを並べる・1 枚に戻す | `Cmd+Shift+B` | `Ctrl+Shift+B` |
+| 全体を見る | `F3` | `F3` |
+
+`F3` は 3D の画面でだけアプリが使い、ほかの表示では端末に届きます。3D の画面で `htop` などの `F3` を使いたいときは、[キーを変えます](#customize)。
 
 ## 端末 {#terminal}
 
@@ -77,6 +80,6 @@ Mac は `Cmd`、Windows と Linux は `Ctrl+Shift` を使うのが基本です�
 - 移動: すべてへ飛ぶ Cmd+P ／ Ctrl+Shift+K、コマンドパレット Cmd+Shift+P ／ Ctrl+Shift+P、設定 Cmd+, ／ Ctrl+,。
 - ペイン: 右に割る Cmd+D ／ Ctrl+Shift+D、下に割る Cmd+Shift+D ／ Ctrl+Shift+E、移る Cmd+Option+矢印 ／ Ctrl+Shift+矢印。
 - タブ: 新規 Cmd+T ／ Ctrl+Shift+N、閉じる Cmd+W ／ Ctrl+Shift+W、戻す Cmd+Shift+T ／ Ctrl+Shift+T、次 Cmd+Shift+] ／ Ctrl+Tab。
-- 3D の画面: 開く・見渡す Cmd+Shift+Enter ／ Ctrl+Shift+Enter、2 枚並べる Cmd+Shift+B ／ Ctrl+Shift+B。
+- 3D の画面: 開く・見渡す Cmd+Shift+Enter ／ Ctrl+Shift+Enter、2 枚並べる Cmd+Shift+B ／ Ctrl+Shift+B、全体を見る F3（3D の画面でだけ。ほかでは端末に届く）。
 - 端末: 検索 Cmd+F ／ Ctrl+Shift+F、コピーモード Cmd+Shift+X ／ Ctrl+Shift+X、出力をコピー Cmd+Shift+O ／ Ctrl+Shift+O。
 - 変更: 設定の「キーボード」→「変える」。Esc でやめ、Delete で空にする。
