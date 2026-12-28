@@ -39,6 +39,7 @@ Click a panel or press `Enter` to open it at the front, where you read and type 
 - To go back, click outside the panel or press `Cmd+Shift+Enter` (`Ctrl+Shift+Enter` on Windows and Linux). In a terminal or the chat view, `Esc` goes to what is open.
 - To bring a tab behind to the front, click its name above the panel, or use `Ctrl`+scroll.
 - To move to the next stack and keep it open, use `Shift`+scroll.
+- When you close the [filer](filer) you opened from a terminal link or a pane header, you go back to that terminal or chat.
 
 ## Show two side by side {#pair}
 
@@ -99,7 +100,7 @@ In “Blocks” and “List” your panes are split as they were before. Stacks 
 <!-- digest -->
 - Switch with “Blocks”, “List” and “3D” in the top bar. The left stays the list; the panes on the right become stacks in a space (one pane = one stack, tabs from front to back).
 - Looking over: scroll = tabs, Shift+scroll or ← → = next stack, Ctrl+scroll (also Cmd on Mac) = zoom, drag empty space = left and right. “See all” or F3 fits every stack.
-- Open: click a panel or press Enter. Back: click outside or Cmd+Shift+Enter / Ctrl+Shift+Enter. In a terminal or the chat view, Esc goes to the content.
+- Open: click a panel or press Enter. Back: click outside or Cmd+Shift+Enter / Ctrl+Shift+Enter. In a terminal or the chat view, Esc goes to the content. Closing the filer goes back to the terminal or chat it was opened from.
 - Two side by side, or back to one: with a stack open, Cmd+Shift+B / Ctrl+Shift+B. Needs a wide enough window.
 - Rearrange: drag a panel or base (Option / Alt = height), or “Arrange”. Drop a tab or list row on a stack = tab there, on the floor = new stack. Splitting makes a new stack beside.
 - Select: Shift+drag = box, Cmd / Ctrl+click = add or remove. Dragging one moves all selected. With two or more: “Align in a row”, “Align in depth” (front to back), “Group”. Esc clears.
