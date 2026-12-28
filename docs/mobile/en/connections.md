@@ -1,5 +1,6 @@
 ---
 title: Create and edit connections
+search: SSH connections: jump hosts, Tailscale and commands on connect
 description: Every field of a connection, ways to authenticate, jump hosts, commands after connecting, the host key check, Tailscale, editing and deleting.
 ---
 A connection saves how to reach a host. Once it is saved, one tap on the home screen opens a terminal.

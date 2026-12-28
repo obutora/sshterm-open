@@ -1,5 +1,6 @@
 ---
 title: The agent list
+search: See every Claude Code and Codex session by status
 description: Read the list, use the blocks view, organize agents with groups, nicknames and colors, and see what a right-click offers.
 ---
 The left side lists the agents of every connected host. Agents waiting for your approval or input come above the others.

@@ -1,5 +1,6 @@
 ---
 title: タスクと worktree
+search: Claude Code・Codex を worktree で並列に動かす
 description: Issue や PR から、専用のブランチと worktree を作って agent を始め、終わったら片付けるまでの流れを説明します。
 ---
 タスクは、Issue・PR・自分で付けた名前のどれか 1 つに、作業する場所とブランチを紐づけたものです。タスクごとに worktree が分かれるので、同じリポジトリで何本も同時に進められます。

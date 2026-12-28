@@ -1,5 +1,6 @@
 ---
 title: Port forwarding
+search: Open a host's localhost dev server on your phone (port forwarding)
 description: Open a dev server that runs on a host in a browser on your phone, and manage the list of port forwards.
 ---
 When an agent or a kept shell on a host starts a dev server, you can open its page on your phone. The app connects the host's port to `localhost` on this device, through SSH.

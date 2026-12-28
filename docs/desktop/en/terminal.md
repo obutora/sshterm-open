@@ -1,5 +1,6 @@
 ---
 title: Terminals and kept shells
+search: Terminals that keep running after you close the app
 description: Open terminals, search, copy from the keyboard, open links and paths, drop files, and bring back what you closed.
 ---
 Terminals work the same on your own machine and on SSH hosts. Where [kept shells](hosts#kept-shells) are on, the shell keeps running after you close the app.

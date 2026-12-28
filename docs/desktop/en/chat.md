@@ -1,5 +1,6 @@
 ---
 title: Reply in the chat view
+search: Approve and reply to Claude Code and Codex in a chat view
 description: Read an agent's conversation, answer approvals and questions, send replies, check changed files, and continue past conversations.
 ---
 The chat view shows an agent's conversation in a readable form. The agent itself stays on the host, so you can switch between chat, terminal and the mobile app and carry on.

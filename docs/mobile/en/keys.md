@@ -1,5 +1,6 @@
 ---
 title: SSH keys
+search: Generate, import and register SSH keys on your phone
 description: Generate keys, bring in keys you already have, register the public key on a host, back up, restore and delete.
 ---
 With an SSH key you can log in without a password. A key is a pair: you register the public key on the host, and the private key stays on your phone.

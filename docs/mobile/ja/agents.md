@@ -1,5 +1,6 @@
 ---
 title: agent の一覧
+search: ホストの Claude Code・Codex の状態をスマホで一覧する
 description: ホストごとの agent の見方、対応する agent、起動と再開、止まった agent、ミュート・未読・呼び名の使い方を説明します。
 ---
 ホームの「エージェント」に、保存済みのホストと、そこで動いている agent が並びます。先に[ホストの準備](host-setup)をしてください。
