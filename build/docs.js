@@ -3,7 +3,7 @@
 // public/ja/ (Japanese):
 //
 //   <app>/docs.html            the contents, from index.md
-//   <app>/docs/<page>.html     one page per feature
+//   <app>/docs/<page>.html     one page per feature or use case
 //   <app>/docs/md/<page>.md    the page's digest: compact Markdown to hand to
 //                              an AI, also on the page with a copy button
 //   <app>/docs/md/all.md       every digest in one file, on the contents page
@@ -12,8 +12,10 @@
 //
 // and, once for both languages, <app>/docs/sitemap.xml.
 //
-// A source file is front matter (title, description), the page, a line
-// `<!-- digest -->` and the digest. Headings from level 2 name their anchor,
+// A source file is front matter (title, search, description), the page, a line
+// `<!-- digest -->` and the digest. `search` is optional: the page's title in
+// search results (<title>), in the words people search with, when the short
+// `title` of the heading and the contents does not say what the page answers. Headings from level 2 name their anchor,
 // `## Title {#id}`, so both languages share the links. A link to another page
 // is `[text](page)` or `[text](page#id)`; an image gives its size as its
 // title, `![alt](/desktop/img/x.webp "636x420")`. HTML is refused: write
@@ -57,6 +59,7 @@ export const GUIDES = {
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['agents', 'notifications', 'chat', 'limits'] },
       { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', 'filer', 'ports'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
+      { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['claude-code-codex-over-ssh', 'japanese-ime', 'move-claude-code-session'] },
       { title: { en: 'Settings and help', ja: '設定・困ったとき' }, pages: ['appearance', 'shortcuts', 'license', 'troubleshooting'] },
     ],
     en: {
@@ -94,6 +97,7 @@ export const GUIDES = {
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['host-setup', 'agents', 'chat', 'notifications', 'usage'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
       { title: { en: 'Files, screen and look', ja: 'ファイル・画面・見た目' }, pages: ['filer', 'host-screen', 'appearance', 'wide'] },
+      { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['remote-control-or-ssh'] },
       { title: { en: 'Safety and help', ja: '安全・困ったとき' }, pages: ['security', 'transfer', 'troubleshooting'] },
     ],
     en: {
@@ -179,11 +183,12 @@ const searchUrl = ({ app, lang }) => `${docsBase(app, lang)}/search.js`;
 function readSource(source, app, lang, page) {
   const name = `${app}/${lang}/${page}.md`;
   const text = readFileSync(join(source, name), 'utf8');
-  const parts = text.match(/^---\ntitle: (.+)\ndescription: (.+)\n---\n([\s\S]*)$/);
+  const parts = text.match(/^---\ntitle: (.+)\n(?:search: (.+)\n)?description: (.+)\n---\n([\s\S]*)$/);
   if (!parts) throw new Error(`docs: ${name} does not start with its title and description`);
-  const [body, digest, ...more] = parts[3].split(DIGEST);
+  const [body, digest, ...more] = parts[4].split(DIGEST);
   if (!digest?.trim() || more.length) throw new Error(`docs: ${name} needs one digest`);
-  return { app, lang, page, name, title: parts[1], description: parts[2], body, digest: digest.trim() };
+  if (page === 'index' && parts[2]) throw new Error(`docs: ${name} is titled by its title; it takes no search title`);
+  return { app, lang, page, name, title: parts[1], search: parts[2] ?? parts[1], description: parts[3], body, digest: digest.trim() };
 }
 
 /** Renders [doc]'s body; gives its headings and the links to other pages to check. */
@@ -362,7 +367,7 @@ function pageHtml(doc, docs) {
   const peer = GUIDES[peerOf(app)][lang];
   const index = page === 'index';
   const byPage = new Map(docs.map((d) => [d.page, d]));
-  const title = index ? doc.title : doc.title + t.suffix(product);
+  const title = index ? doc.title : doc.search + t.suffix(product);
   const url = SITE + docsUrl(doc);
   const pages = pagesOf(app);
   const at = pages.indexOf(page);

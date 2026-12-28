@@ -1,5 +1,6 @@
 ---
 title: Filer
+search: Browse a host's files over SFTP on your phone
 description: Browse and preview files on a host from your phone, upload and download them, and use bookmarks and sorting.
 ---
 The filer is a tab that shows the files on a host over SFTP. You can look inside files and transfer them. It cannot edit them: use an editor in the terminal, or an agent.

@@ -301,7 +301,7 @@ page's language (`?locale=en` / `?locale=ja`); it comes back to
 
 `https://sshterm.iru-yo.com/desktop/docs` (SSH Term Desktop) and
 `https://sshterm.iru-yo.com/mobile/docs` (the mobile app) explain how to use
-each feature, one page per feature, in English and, under `/ja`, in Japanese.
+each feature, one page per feature, with a few pages for use cases, in English and, under `/ja`, in Japanese.
 The desktop sales pages and the pages for mobile users link to the desktop
 guide from the top bar, the feature list and the foot. The two apps link to one
 another: each contents page ends with the other app, every page of the guides
@@ -316,6 +316,16 @@ foot (`invite` in `GUIDES`). The mobile app's sales page is another site
   format; the build fails on a page missing in a language, a page without a
   digest, and a link to another page or an image that leads nowhere.
   `npm test` also follows the links to the rest of the site.
+- `title` is short, for the heading and the contents. When it does not say what
+  the page answers ("Typing"), `search` in the front matter gives the title for
+  search results, in the words people search with.
+- "Use cases" holds the pages that answer a question rather than explain a
+  feature: watching Claude Code and Codex over SSH, typing Japanese, moving a
+  session, Remote Control or SSH. Each says when another app or way is enough,
+  what is not supported or not checked, and on which date it was checked. Check the linked
+  sources again, and change the date, when you edit them. One page per question:
+  add to the page that already answers it, and look at the blog's keyword table
+  (`SEO_EXPERIMENTS.md` in iruyo-tailwind-flutterweb) before adding one.
 - Every page ends with a digest after `<!-- digest -->`: its facts as compact
   Markdown, to hand to an AI. The page shows it folded, with a copy button
   (`public/docs.js`; without JavaScript it can still be opened and selected),

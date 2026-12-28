@@ -1,5 +1,6 @@
 ---
 title: Tasks and worktrees
+search: Run Claude Code and Codex in parallel git worktrees
 description: Start an agent on an issue or PR in its own branch and worktree, and clean up when the work is done.
 ---
 A task ties a working folder and a branch to one issue, one PR or a name of your own. Each task gets its own worktree, so you can work on several in the same repository at once.

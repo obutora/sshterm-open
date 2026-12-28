@@ -1,5 +1,6 @@
 ---
 title: 通知
+search: Claude Code・Codex の承認待ちや完了をスマホに通知する
 description: agent の承認待ちや完了を ntfy・Slack・Discord・Telegram で受け取る設定と、知らせる種類、ミュート、届かないときの確かめ方です。
 ---
 SSH Term を閉じていても、agent の承認待ち・入力待ち・ターンの完了をスマホで受け取れます。通知はホストから、無料の ntfy アプリか、Slack・Discord・Telegram を通って届きます。

@@ -1,5 +1,6 @@
 ---
 title: Scheduled runs
+search: Schedule Claude Code and Codex prompts on a host
 description: Have a host run an agent prompt or a command at set times, choose what the agent may do, and plan for failures.
 ---
 Leave regular work to a host, such as checking dependencies every morning or running tests at night. The host does the work, so it runs even when your PC or the app is off.

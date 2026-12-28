@@ -1,5 +1,6 @@
 ---
 title: 上限の枠
+search: Claude Code・Codex の 5 時間と週の上限を画面の下で見る
 description: Claude Code・Codex・Antigravity CLI の 5 時間と週の枠をどれだけ使ったかを、画面の下でいつでも見られます。
 ---
 ウィンドウの下の帯に、ログイン済みのアカウントごとの使用率が出ます。

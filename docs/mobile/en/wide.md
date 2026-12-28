@@ -1,5 +1,6 @@
 ---
 title: Wide screens and keyboards
+search: SSH on iPad, tablets and foldables with a keyboard
 description: How the app lays itself out on iPad, tablets and foldables, how to show two tabs side by side, and the shortcuts of a hardware keyboard.
 ---
 On iPad, Android tablets and unfolded foldables, the app uses a layout for wide screens. What you can do is the same as on a phone screen.

@@ -43,6 +43,23 @@ test('the build refuses a page that is missing a digest, or whose link, anchor o
   assert.throws(() => buildWith('desktop/en/index.md', (p) => p.replace('title: ', 'name: ')), /does not start with its title/);
 });
 
+test('a page with a search title has it in <title> and the link preview, and keeps its short title on the page', () => {
+  const built = buildWith('desktop/en/chat.md', (p) => p.replace(/^title: .*\n(search: .*\n)?/m, 'title: Short\nsearch: What people look for\n')).get('desktop/docs/chat.html');
+  assert.match(built, /<title>What people look for \| SSH Term Desktop Docs<\/title>/);
+  assert.match(built, /<meta property="og:title" content="What people look for \| SSH Term Desktop Docs">/);
+  assert.match(built, /<h1>Short<\/h1>/);
+  assert.match(built, /aria-current="page">Short<\/a>/);
+  const plain = buildWith('desktop/en/chat.md', (p) => p.replace(/^title: .*\n(search: .*\n)?/m, 'title: Short\n')).get('desktop/docs/chat.html');
+  assert.match(plain, /<title>Short \| SSH Term Desktop Docs<\/title>/);
+});
+
+test('no two pages of a language share a <title>', () => {
+  for (const ja of [true, false]) {
+    const titles = pages.filter(([path]) => path.startsWith('ja/') === ja).map(([, html]) => html.match(/<title>(.*)<\/title>/)[1]);
+    assert.equal(new Set(titles).size, titles.length);
+  }
+});
+
 test('both languages have the same headings, so a link works in either', () => {
   const ids = (path) => [...files.get(path).matchAll(/<h[23] id="([^"]+)"/g)].map((m) => m[1]);
   for (const app of Object.keys(GUIDES)) {

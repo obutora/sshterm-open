@@ -1,5 +1,6 @@
 ---
 title: The chat view
+search: Answer Claude Code and Codex from your phone in a chat view
 description: Read an agent's conversation as a chat, send prompts, answer approvals and questions, stop the agent, and see changed files.
 ---
 The chat view shows the conversation of an agent running in a terminal in an easy-to-read form. The agent keeps running on the host, so you can switch between the chat and the terminal at any time. The chat view is a beta.

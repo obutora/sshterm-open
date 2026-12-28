@@ -1,5 +1,6 @@
 ---
 title: Tasks and worktrees
+search: Start an agent on a GitHub issue in its own git worktree
 description: Start an agent on a GitHub issue, a PR or a name of your own in its own folder and branch, and clean up when it is done.
 ---
 A task ties a working folder and a branch to one issue, one PR or a name of your own. Each task usually gets its own worktree (another working folder of the same repository), so you can work on several at once.
