@@ -21,6 +21,8 @@ This is available from version 2.97.0 of the app on both phones. Connect them to
 5. Enter the transfer password and tap “Move”.
 6. You are done when it says “The move is complete”.
 
+![The old phone's “Send from this phone” screen with the QR code for the new phone to scan](/mobile/img/transfer-qr-en.webp "300x461")
+
 Everything goes straight from one phone to the other, encrypted. It does not pass through a server.
 
 The QR code works for 5 minutes. It stops working if you close the screen or leave the app. It also stops after 5 wrong passwords; show a new one then.
@@ -61,6 +63,8 @@ The [desktop app](https://sshterm.iru-yo.com/desktop) shows a QR code, and you s
 4. To leave passwords and keys out, turn off “Also copy passwords and keys”.
 5. Tap “Create and send the file” and send it to your PC any way you like, such as AirDrop or mail.
 6. Open the file in the desktop app.
+
+![The “Copy to SSH Term Desktop” screen: hosts to tick and the switch “Also copy passwords and keys”](/mobile/img/transfer-desktop-en.webp "300x415")
 
 Only the desktop app that showed the QR code can open the file. “Copy to SSH Term Desktop” in the phone's settings only explains these steps: you always start from the QR code in the desktop app.
 

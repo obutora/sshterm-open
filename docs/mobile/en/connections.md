@@ -1,5 +1,6 @@
 ---
 title: Create and edit connections
+search: SSH connections: jump hosts, Tailscale and commands on connect
 description: Every field of a connection, ways to authenticate, jump hosts, commands after connecting, the host key check, Tailscale, editing and deleting.
 ---
 A connection saves how to reach a host. Once it is saved, one tap on the home screen opens a terminal.
@@ -33,6 +34,8 @@ The top of the form shows what you entered as an `ssh` command, so you can spot 
 | Public Key | Uses a [key](keys) you pick. You can also generate one, read it from a file or paste it here |
 | Keyboard Interactive | Answers the server's questions with the saved password |
 
+![The Authentication part with Public Key picked; Select Key, Paste private key and Generate Key are below](/mobile/img/connections-auth-en.webp "300x313")
+
 The password is saved with the connection. The app does not ask for it when you connect, so enter it beforehand if the server needs one. “Keyboard Interactive” gives the same password to every question, so it does not work with servers that ask for a one-time code.
 
 ## Go through a jump host {#jump-host}
@@ -41,6 +44,8 @@ Use a jump host (bastion) for a host that can only be reached from another serve
 
 1. First save the jump host as a connection of its own.
 2. In the connection of the host you want, tap “Connect through (ProxyJump)” and pick the jump host.
+
+![The “Connect through” sheet: None (connect directly) and the saved connections](/mobile/img/connections-jump-en.webp "300x262")
 
 The app logs in to the jump host with that connection's own settings. A jump host may go through another one, up to 8 deep. The jump host must allow forwarding (`AllowTcpForwarding`).
 

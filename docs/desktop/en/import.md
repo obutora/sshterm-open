@@ -6,7 +6,7 @@ Move the hosts you already use without entering them again. Importing only copie
 
 ## From the mobile app {#mobile}
 
-![The import screen: a QR code on the left, a place to drop the file on the right](/desktop/img/from-mobile/mac-import-en.webp "648x504")
+![The import screen: a QR code on the left, a place to drop the file below it](/desktop/img/docs/import-mobile-en.webp "628x428")
 
 1. Choose “Import from Mobile app”, under “Hosts” in the settings or on the “Add connection” screen. A QR code appears.
 2. Scan it with your phone's camera and pick the hosts to copy in SSH Term on the phone.

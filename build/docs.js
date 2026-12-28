@@ -3,15 +3,19 @@
 // public/ja/ (Japanese):
 //
 //   <app>/docs.html            the contents, from index.md
-//   <app>/docs/<page>.html     one page per feature
+//   <app>/docs/<page>.html     one page per feature or use case
 //   <app>/docs/md/<page>.md    the page's digest: compact Markdown to hand to
 //                              an AI, also on the page with a copy button
 //   <app>/docs/md/all.md       every digest in one file, on the contents page
+//   <app>/docs/search.js       the sections' text, for the search box
+//                              (public/docs-search.js)
 //
 // and, once for both languages, <app>/docs/sitemap.xml.
 //
-// A source file is front matter (title, description), the page, a line
-// `<!-- digest -->` and the digest. Headings from level 2 name their anchor,
+// A source file is front matter (title, search, description), the page, a line
+// `<!-- digest -->` and the digest. `search` is optional: the page's title in
+// search results (<title>), in the words people search with, when the short
+// `title` of the heading and the contents does not say what the page answers. Headings from level 2 name their anchor,
 // `## Title {#id}`, so both languages share the links. A link to another page
 // is `[text](page)` or `[text](page#id)`; an image gives its size as its
 // title, `![alt](/desktop/img/x.webp "636x420")`. HTML is refused: write
@@ -35,49 +39,80 @@ export const SOURCE = fileURLToPath(new URL('../docs', import.meta.url));
  * reading order; per language, `home` is the app's sales page, `get` the button
  * in the top bar and `image` the picture for link previews (the app's icon when
  * there is none).
+ *
+ * The contents page opens with `hero` (a picture, or a video with the picture as
+ * its poster), then the pages of `start` as numbered steps (`when`: whom a step
+ * is for, if not everyone). A page's card there
+ * shows the page's first picture, or the one of its pictures `covers` names.
+ *
+ * `invite` is how the other app's guide points here: a block at the end of its
+ * contents page and two links at the foot of every page, to `home` and to this
+ * guide.
  */
 export const GUIDES = {
   desktop: {
     product: 'SSH Term Desktop',
+    start: [{ page: 'getting-started' }, { page: 'hosts' }, { page: 'agents' }],
+    covers: {},
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'hosts', 'import'] },
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['agents', 'notifications', 'chat', 'limits'] },
-      { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', 'filer', 'ports'] },
+      { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', '3d-view', 'filer', 'ports'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
+      { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['claude-code-codex-over-ssh', 'japanese-ime', 'move-claude-code-session'] },
       { title: { en: 'Settings and help', ja: '設定・困ったとき' }, pages: ['appearance', 'shortcuts', 'license', 'troubleshooting'] },
     ],
     en: {
       home: '/desktop',
       get: ['/desktop#price', 'Try free for 14 days'],
       image: ['/desktop/img/og-en.jpg', 'SSH Term Desktop: agents listed by status on the left, a Claude Code chat on the right'],
-      foot: [['/mobile/docs', 'Docs of the mobile app']],
+      hero: { picture: '/desktop/img/docs/panes-split-en.webp', width: 1600, height: 994, label: 'SSH Term Desktop: hosts and agents on the left, a Claude Code conversation and two terminals on the right' },
+      invite: { name: 'SSH Term Desktop', title: 'Also on your Mac or PC', lead: 'SSH Term Desktop shows the same hosts and agents in one window on Mac, Windows and Linux. Try it free for 14 days.', see: 'See SSH Term Desktop', docs: 'Docs of SSH Term Desktop' },
+      foot: [],
     },
     ja: {
       home: '/ja/desktop',
       get: ['/ja/desktop#price', '14日間 無料'],
       image: ['/desktop/img/og-ja.jpg', 'SSH Term Desktop の画面。左にステータス別の agent の一覧、右に Claude Code のチャット表示'],
-      foot: [['/ja/mobile/docs', 'スマホ版の使い方'], ['https://iru-yo.com/tokushoho/', '特定商取引法に基づく表記']],
+      hero: { picture: '/desktop/img/docs/panes-split-ja.webp', width: 1600, height: 994, label: 'SSH Term Desktop の画面。左にホストと agent の一覧、右に Claude Code との会話と 2 つの端末' },
+      invite: { name: 'デスクトップ版', title: 'PC で使うなら、デスクトップ版', lead: '同じホストと agent を、Mac・Windows・Linux の 1 つのウィンドウで見守れます。14 日間は無料です。', see: 'デスクトップ版を見る', docs: 'デスクトップ版の使い方' },
+      foot: [['https://iru-yo.com/tokushoho/', '特定商取引法に基づく表記']],
     },
   },
   mobile: {
     product: 'SSH Term',
+    start: [{ page: 'getting-started' }, { page: 'typing' }, { page: 'kept-shells' }, { page: 'host-setup', when: { en: 'To watch agents', ja: 'agent を見守るなら' } }],
+    covers: {
+      typing: 'typing-suggestions',
+      'kept-shells': 'kept-shells-list',
+      ports: 'ports-list',
+      chat: 'chat-question',
+      usage: 'usage-limits',
+      transfer: 'transfer-desktop',
+      troubleshooting: 'troubleshooting-missing',
+    },
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'connections', 'keys'] },
       { title: { en: 'Terminal', ja: '端末' }, pages: ['typing', 'tabs', 'terminal', 'kept-shells', 'ports'] },
       { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['host-setup', 'agents', 'chat', 'notifications', 'usage'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
       { title: { en: 'Files, screen and look', ja: 'ファイル・画面・見た目' }, pages: ['filer', 'host-screen', 'appearance', 'wide'] },
+      { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['remote-control-or-ssh'] },
       { title: { en: 'Safety and help', ja: '安全・困ったとき' }, pages: ['security', 'transfer', 'troubleshooting'] },
     ],
     en: {
       home: 'https://iru-yo.com/en/ssh-term/',
       get: ['https://iru-yo.com/en/ssh-term/', 'Get the app'],
-      foot: [['/desktop/docs', 'Docs of SSH Term Desktop']],
+      hero: { video: '/mobile/video/promo-en.mp4', picture: '/mobile/video/promo-en.webp', width: 1280, height: 720, label: 'SSH Term introduction video', caption: 'SSH Term in 32 seconds (with sound)' },
+      invite: { name: 'Mobile app', title: 'Also on your phone', lead: 'SSH Term for iPhone, iPad and Android opens the same hosts and agents, so you can answer them away from your desk.', see: 'See the mobile app', docs: 'Docs of the mobile app' },
+      foot: [],
     },
     ja: {
       home: 'https://iru-yo.com/ssh-term/',
       get: ['https://iru-yo.com/ssh-term/', 'アプリを入手'],
-      foot: [['/ja/desktop/docs', 'デスクトップ版の使い方']],
+      hero: { video: '/mobile/video/promo-ja.mp4', picture: '/mobile/video/promo-ja.webp', width: 1280, height: 720, label: 'SSH Term の紹介動画', caption: '32 秒でわかる SSH Term（音が出ます）' },
+      invite: { name: 'スマホ版', title: '外で使うなら、スマホ版', lead: 'iPhone・iPad・Android から同じホストと agent を開けます。席を離れていても、承認や質問に答えられます。', see: 'スマホ版を見る', docs: 'スマホ版の使い方' },
+      foot: [],
     },
   },
 };
@@ -93,6 +128,10 @@ export const LANGS = {
     docs: 'Docs',
     contents: 'Contents',
     onPage: 'On this page',
+    start: 'New here? Start in this order',
+    begin: 'Get started',
+    features: 'Find a feature',
+    search: 'Search the docs',
     other: 'English',
     previous: 'Previous',
     next: 'Next',
@@ -114,6 +153,10 @@ export const LANGS = {
     docs: '使い方',
     contents: '目次',
     onPage: 'このページの内容',
+    start: '初めてなら、この順に',
+    begin: '使い始める',
+    features: '機能から探す',
+    search: '使い方を検索',
     other: '日本語',
     previous: '前',
     next: '次',
@@ -135,14 +178,17 @@ const docsBase = (app, lang) => `${LANGS[lang].prefix}/${app}/docs`;
 const docsUrl = ({ app, lang, page }) => `${docsBase(app, lang)}${page === 'index' ? '' : `/${page}`}`;
 const digestUrl = ({ app, lang, page }) => `${docsBase(app, lang)}/md/${page === 'index' ? 'all' : page}.md`;
 
+const searchUrl = ({ app, lang }) => `${docsBase(app, lang)}/search.js`;
+
 function readSource(source, app, lang, page) {
   const name = `${app}/${lang}/${page}.md`;
   const text = readFileSync(join(source, name), 'utf8');
-  const parts = text.match(/^---\ntitle: (.+)\ndescription: (.+)\n---\n([\s\S]*)$/);
+  const parts = text.match(/^---\ntitle: (.+)\n(?:search: (.+)\n)?description: (.+)\n---\n([\s\S]*)$/);
   if (!parts) throw new Error(`docs: ${name} does not start with its title and description`);
-  const [body, digest, ...more] = parts[3].split(DIGEST);
+  const [body, digest, ...more] = parts[4].split(DIGEST);
   if (!digest?.trim() || more.length) throw new Error(`docs: ${name} needs one digest`);
-  return { app, lang, page, name, title: parts[1], description: parts[2], body, digest: digest.trim() };
+  if (page === 'index' && parts[2]) throw new Error(`docs: ${name} is titled by its title; it takes no search title`);
+  return { app, lang, page, name, title: parts[1], search: parts[2] ?? parts[1], description: parts[3], body, digest: digest.trim() };
 }
 
 /** Renders [doc]'s body; gives its headings and the links to other pages to check. */
@@ -172,7 +218,7 @@ function render(doc) {
       image({ href, title, text }) {
         const size = title?.match(/^(\d+)x(\d+)$/);
         if (!size) throw new Error(`docs: ${doc.name}: ${href} gives no size`);
-        images.push(href);
+        images.push({ src: href, width: size[1], height: size[2] });
         return `<img src="${escapeHtml(href)}" width="${size[1]}" height="${size[2]}" alt="${escapeHtml(text)}" loading="lazy">`;
       },
       html({ text }) {
@@ -234,14 +280,94 @@ function previewImage([src, alt] = []) {
 <meta name="twitter:card" content="summary_large_image">`;
 }
 
+/** Rendered [content] as plain text on one line. */
+const plain = (content) => content
+  .replace(/<\/?(?:code|a|strong|em|del)\b[^>]*>/g, '')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[e])
+  .replace(/\s+/g, ' ').trim();
+
+/** What the search box finds: the opening of each page of [docs] and each of its sections. */
+function searchIndex(docs) {
+  const entries = docs.filter((d) => d.page !== 'index').flatMap((doc) => {
+    const [opening, ...sections] = String(doc.content).split(/(?=<h[2-6] id=)/);
+    return [
+      { url: docsUrl(doc), title: doc.title, heading: '', text: plain(`${escapeHtml(doc.description)} ${opening}`) },
+      ...sections.map((section) => {
+        const [, id, heading, text] = section.match(/^<h\d id="([^"]+)">([\s\S]*?)<\/h\d>([\s\S]*)$/);
+        return { url: `${docsUrl(doc)}#${id}`, title: doc.title, heading: plain(heading), text: plain(text) };
+      }),
+    ];
+  });
+  return `export default ${JSON.stringify(entries)};\n`;
+}
+
+/** The search box; public/docs-search.js shows it. `data-src` gets its version from build/stamp.js. */
+function searchBox(doc) {
+  const t = LANGS[doc.lang];
+  return html`<form class="docs-search" id="docs-search" role="search" data-src="${searchUrl(doc)}" hidden>
+      <input id="docs-search-input" type="search" placeholder="${t.search}" aria-label="${t.search}" autocomplete="off" enterkeyhint="search">
+      <div class="docs-found" id="docs-search-panel" hidden>
+        <p id="docs-search-status" role="status"></p>
+        <ul id="docs-search-results" role="list"></ul>
+      </div>
+    </form>`;
+}
+
+/** The top of the contents page: what the guide is, and the app at work. */
+function heroBlock({ app, lang, title, description }) {
+  const { start, [lang]: { hero } } = GUIDES[app];
+  const t = LANGS[lang];
+  const size = html`width="${hero.width}" height="${hero.height}"`;
+  return html`<section class="docs-hero">
+      <div>
+        <h1>${title}</h1>
+        <p class="docs-lead">${description}</p>
+        <p class="docs-go"><a class="btn" href="${docsUrl({ app, lang, page: start[0].page })}">${t.begin}</a> <a class="btn btn-light" href="#features">${t.features}</a></p>
+      </div>
+      <figure>
+        ${hero.video
+    ? html`<video src="${hero.video}" poster="${hero.picture}" ${size} controls playsinline preload="none" aria-label="${hero.label}"></video>
+        <figcaption>${hero.caption}</figcaption>`
+    : html`<img src="${hero.picture}" ${size} alt="${hero.label}">`}
+      </figure>
+    </section>`;
+}
+
+/** The app of the other guide. */
+const peerOf = (app) => Object.keys(GUIDES).find((a) => a !== app);
+
+/** The end of the contents page: the other app, its sales page and its guide. */
+function peerBlock({ app, lang }) {
+  const peer = peerOf(app);
+  const { home, hero, invite } = GUIDES[peer][lang];
+  return html`<section class="docs-peer" aria-labelledby="peer">
+      <div>
+        <h2 id="peer">${invite.title}</h2>
+        <p>${invite.lead}</p>
+        <p class="docs-go"><a class="btn" href="${home}">${invite.see}</a> <a class="btn btn-light" href="${docsUrl({ app: peer, lang, page: 'index' })}">${invite.docs}</a></p>
+      </div>
+      <img src="${hero.picture}" width="${hero.width}" height="${hero.height}" alt="" loading="lazy">
+    </section>`;
+}
+
+/** The picture on the card of [doc]: its first, or the one GUIDES names. */
+function cover(doc) {
+  const name = GUIDES[doc.app].covers[doc.page];
+  const image = name ? doc.images.find(({ src }) => src.endsWith(`/${name}-${doc.lang}.webp`)) : doc.images[0];
+  if (!image) throw new Error(`docs: ${doc.name} has no picture${name ? ` ${name}` : ''} for its card`);
+  return html`<span class="docs-shot"><img src="${image.src}" width="${image.width}" height="${image.height}" alt="" loading="lazy"></span>`;
+}
+
 function pageHtml(doc, docs) {
   const { app, lang, page } = doc;
   const { product, sections, [lang]: guide } = GUIDES[app];
   const t = LANGS[lang];
   const other = lang === 'en' ? 'ja' : 'en';
+  const peer = GUIDES[peerOf(app)][lang];
   const index = page === 'index';
   const byPage = new Map(docs.map((d) => [d.page, d]));
-  const title = index ? doc.title : doc.title + t.suffix(product);
+  const title = index ? doc.title : doc.search + t.suffix(product);
   const url = SITE + docsUrl(doc);
   const pages = pagesOf(app);
   const at = pages.indexOf(page);
@@ -279,6 +405,7 @@ ${previewImage(guide.image)}
 <link rel="stylesheet" href="/sales.css">
 <link rel="stylesheet" href="/docs.css">
 <script type="module" src="/docs.js"></script>
+<script type="module" src="/docs-search.js"></script>
 </head>
 <body class="docs-${app}">
 <header class="top">
@@ -291,10 +418,31 @@ ${previewImage(guide.image)}
     </nav>
   </div>
 </header>
-<div class="wrap docs">
+${index ? html`<main class="wrap docs-home">
+    ${heroBlock(doc)}
+    ${searchBox(doc)}
+    <section class="docs-start" aria-labelledby="start">
+      <h2 id="start">${t.start}</h2>
+      <ol role="list">
+${GUIDES[app].start.map(({ page: p, when }) => html`        <li><a href="${to(p)}"><span>${when ? html`<small>${when[lang]}</small>` : ''}${byPage.get(p).title}</span></a></li>
+`)}      </ol>
+    </section>
+    ${digestBlock(doc, allDigests(docs))}
+    <h2 id="features">${t.features}</h2>
+${sections.map((s) => html`    <section class="docs-cards">
+      <h3>${s.title[lang]}</h3>
+      <ul>
+${s.pages.map((p) => html`        <li><a href="${to(p)}">${cover(byPage.get(p))}<b>${byPage.get(p).title}</b>${byPage.get(p).description}</a></li>
+`)}      </ul>
+    </section>
+`)}    <article class="docs-body">
+${doc.content}    </article>
+    ${peerBlock(doc)}
+</main>` : html`<div class="wrap docs">
   <nav class="docs-side" aria-label="${t.contents}">
 ${nav}  </nav>
   <main class="docs-main">
+    ${searchBox(doc)}
     <details class="docs-menu">
       <summary>${t.contents}</summary>
       <nav aria-label="${t.contents}">
@@ -302,8 +450,8 @@ ${nav}      </nav>
     </details>
     <h1>${doc.title}</h1>
     <p class="docs-lead">${doc.description}</p>
-    ${digestBlock(doc, index ? allDigests(docs) : digestText(doc))}
-${!index && toc.length > 1 ? html`    <nav class="docs-toc" aria-label="${t.onPage}">
+    ${digestBlock(doc, digestText(doc))}
+${toc.length > 1 ? html`    <nav class="docs-toc" aria-label="${t.onPage}">
       <p>${t.onPage}</p>
       <ul>
 ${toc.map((h) => html`        <li><a href="#${h.id}">${new Html(h.inner)}</a></li>
@@ -311,22 +459,16 @@ ${toc.map((h) => html`        <li><a href="#${h.id}">${new Html(h.inner)}</a></l
     </nav>
 ` : ''}    <article class="docs-body">
 ${doc.content}    </article>
-${index ? sections.map((s) => html`    <section class="docs-cards">
-      <h2>${s.title[lang]}</h2>
-      <ul>
-${s.pages.map((p) => html`        <li><a href="${to(p)}"><b>${byPage.get(p).title}</b>${byPage.get(p).description}</a></li>
-`)}      </ul>
-    </section>
-`) : html`    <nav class="docs-step" aria-label="${t.previous} / ${t.next}">
+    <nav class="docs-step" aria-label="${t.previous} / ${t.next}">
       ${step(pages[at - 1], t.previous, 'prev')}
       ${step(pages[at + 1], t.next, 'next')}
     </nav>
-`}  </main>
-</div>
+  </main>
+</div>`}
 <footer class="foot">
   <div class="wrap">
     <a href="${guide.home}">${product}</a>
-${[...t.foot, ...guide.foot].map(([href, label]) => html`    <a href="${href}">${label}</a>
+${[[peer.home, peer.invite.name], [docsUrl({ app: peerOf(app), lang, page: 'index' }), peer.invite.docs], ...t.foot, ...guide.foot].map(([href, label]) => html`    <a href="${href}">${label}</a>
 `)}    <a href="${inLang(other)}" hreflang="${other}" lang="${other}">${LANGS[other].other}</a>
   </div>
 </footer>
@@ -344,7 +486,7 @@ function check(docs, publicDir) {
         throw new Error(`docs: ${doc.name} links to ${page}${id ? `#${id}` : ''}, which does not exist`);
       }
     }
-    for (const src of doc.images) {
+    for (const { src } of doc.images) {
       if (!existsSync(join(publicDir, src))) throw new Error(`docs: ${doc.name} shows ${src}, which does not exist`);
     }
   }
@@ -358,6 +500,7 @@ export function docsFiles({ source = SOURCE, publicDir }) {
     for (const lang of Object.keys(LANGS)) {
       const docs = ['index', ...pagesOf(app)].map((page) => render(readSource(source, app, lang, page)));
       check(docs, publicDir);
+      files.set(searchUrl({ app, lang }).slice(1), searchIndex(docs));
       for (const doc of docs) {
         files.set(`${docsUrl(doc).slice(1)}.html`, String(pageHtml(doc, docs)));
         files.set(digestUrl(doc).slice(1), doc.page === 'index' ? allDigests(docs) : digestText(doc));

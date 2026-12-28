@@ -300,8 +300,8 @@ h3 { font-size: 19px; line-height: 1.48; }
 :lang(ja) .hero h1 { font-size: min(7.2vw, 5vw + 8px, 70px); }
 .hero .lead { margin-inline: auto; }
 .hero .cta { justify-content: center; }
-.hero .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
-.hero .btn-light:hover { background: var(--surface-2); }
+:is(.hero, .docs-go) .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+:is(.hero, .docs-go) .btn-light:hover { background: var(--surface-2); }
 /* Local approval sandbox */
 .sandbox {
   max-width: 1000px;

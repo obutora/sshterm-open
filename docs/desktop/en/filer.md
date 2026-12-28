@@ -1,10 +1,11 @@
 ---
 title: Filer
+search: Edit local and SFTP files beside the terminal
 description: Browse, search, edit and transfer files on your own machine and on SSH hosts, right beside the terminal.
 ---
 The filer opens files next to a terminal or an agent. Remote files are read and written over SFTP, so you need no separate editor or transfer app.
 
-![The filer: the tree on the left, api.ts open in the editor on the right](/desktop/img/mac-filer-en.webp "1284x544")
+![The filer: the tree on the left, api.ts open in the editor on the right](/desktop/img/docs/filer-open-en.webp "800x458")
 
 ## Open it {#open}
 
@@ -19,6 +20,10 @@ The filer does not follow later `cd` commands. Click “Go to the terminal's fol
 | Find a file by name | `Cmd+P` | `Ctrl+P` |
 | Search in files | `Cmd+Shift+F` | `Ctrl+Shift+F` |
 | Search in the open file | `Cmd+F` | `Ctrl+F` |
+
+![Finding files by name: two files match “refund”](/desktop/img/docs/filer-find-en.webp "800x458")
+
+![Searching in files: the lines that contain “chargeId”, grouped by file](/desktop/img/docs/filer-search-en.webp "800x458")
 
 - It searches below the folder that is open now, and skips `.git` and `node_modules`. In a git repository it follows `.gitignore`.
 - Searching in files looks for exactly what you type, not a regular expression.

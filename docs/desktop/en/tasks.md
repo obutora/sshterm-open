@@ -1,5 +1,6 @@
 ---
 title: Tasks and worktrees
+search: Run Claude Code and Codex in parallel git worktrees
 description: Start an agent on an issue or PR in its own branch and worktree, and clean up when the work is done.
 ---
 A task ties a working folder and a branch to one issue, one PR or a name of your own. Each task gets its own worktree, so you can work on several in the same repository at once.
@@ -9,6 +10,8 @@ A task ties a working folder and a branch to one issue, one PR or a name of your
 1. Right-click a host in the list and choose “Create a task from an Issue / PR…”.
 2. Pick a repository to see its open PRs and issues. Type `#123` or a URL and press `Enter` for one that is not listed.
 3. Under “Start”, choose an agent or “Terminal only”, write instructions if you like, and choose “Create”.
+
+![The “Create a task” form with an issue of the repository and the agent to start chosen](/desktop/img/docs/tasks-create-en.webp "608x648")
 
 The list comes from `gh` on the host. If `gh` is missing or not logged in, the screen tells you what to do.
 
@@ -39,9 +42,13 @@ This removes the worktree and the task's record. The branch is deleted only when
 
 A task is marked “Can be cleaned up” when its PR is merged or closed, no change or commit would be lost, and its agents have finished their turn. Use “Select the ones that can be cleaned up” to do them together.
 
+![“Tasks” on the host page, with the two tasks that can be cleaned up selected](/desktop/img/docs/tasks-list-en.webp "800x375")
+
 ## The worktree list {#worktrees}
 
 “Worktrees” on the host page also lists worktrees you made by hand or with other tools. Check the PR's state, commits not pushed yet and running sessions, then remove them. “Select merged ones without changes” picks several at once.
+
+![“Worktrees” on the host page, with three merged worktrees selected](/desktop/img/docs/tasks-worktrees-en.webp "800x476")
 
 These cannot be removed until you deal with the reason:
 

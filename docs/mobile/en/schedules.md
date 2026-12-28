@@ -1,5 +1,6 @@
 ---
 title: Scheduled runs
+search: Run Claude Code and Codex prompts on a schedule
 description: Have a host run an agent prompt or a command at set times, choose what the agent may do, plan for failures and read the results.
 ---
 Leave regular work to a host, such as checking dependencies every morning or running tests at night. The host starts it by itself when the time comes, so the app does not need to be open.
@@ -14,6 +15,8 @@ This works on Linux and macOS hosts, including WSL. It does not work on Windows 
 4. Choose “When”.
 5. For an agent, choose “What it may do”.
 6. Under “Before saving”, check what will run and the next times, then tap “Save”.
+
+![The “New scheduled run” screen: a prompt for an agent, the directory, the name and when to run](/mobile/img/schedules-create-en.webp "300x769")
 
 If the name is blank, the first line of the prompt or command is used.
 
@@ -70,6 +73,8 @@ To get the results on your phone, turn on [push notifications](notifications). T
 
 Open a scheduled run to see its “History”. Tap a run for its result, start and end times and output. If it was retried, you can switch between the tries.
 
+![The History of a scheduled run: whether each day's run succeeded and how long it took](/mobile/img/schedules-history-en.webp "300x338")
+
 - For an agent, you can read the conversation as a chat. “Continue this conversation” lets you take over and approve things yourself.
 - While it is running, “Open the running terminal” lets you watch.
 - “Copy as text” and “Share” pass the result on.
@@ -78,6 +83,8 @@ Open a scheduled run to see its “History”. Tap a run for its result, start a
 “Operations refused” means the run went to the end, but something beyond its permission was refused.
 
 In the list, failed and automatically stopped ones are under “Needs attention”. The host on the home screen also shows what is running, a problem or the next time.
+
+![The list of scheduled runs; a failed backup is under “Needs attention”](/mobile/img/schedules-list-en.webp "300x308")
 
 ## Pause, edit, delete {#manage}
 

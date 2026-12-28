@@ -1,10 +1,11 @@
 ---
 title: ファイラ
+search: 端末の横で手元と SFTP のファイルを直す
 description: 手元と SSH のホストのファイルを、ツリーで開き、検索し、その場で書き換え、受け渡しする方法を説明します。
 ---
 ファイラは、端末や agent の隣でファイルを開く場所です。リモートのホストは SFTP で読み書きするので、別のエディタや転送アプリは要りません。
 
-![ファイラ。左にツリー、右に api.ts を開いたエディタ](/desktop/img/mac-filer-ja.webp "1284x544")
+![ファイラ。左にツリー、右に api.ts を開いたエディタ](/desktop/img/docs/filer-open-ja.webp "800x458")
 
 ## 開く {#open}
 
@@ -19,6 +20,10 @@ description: 手元と SSH のホストのファイルを、ツリーで開き�
 | ファイル名で探す | `Cmd+P` | `Ctrl+P` |
 | ファイルの中を検索 | `Cmd+Shift+F` | `Ctrl+Shift+F` |
 | 開いたファイルの中を検索 | `Cmd+F` | `Ctrl+F` |
+
+![ファイル名の検索。refund と打ち、一致するファイルが 2 つ出ている](/desktop/img/docs/filer-find-ja.webp "800x458")
+
+![ファイルの中の検索。chargeId のある行が、ファイルごとに並ぶ](/desktop/img/docs/filer-search-ja.webp "800x458")
 
 - いま開いているフォルダの下を探します。`.git` と `node_modules` は探しません。git のリポジトリでは `.gitignore` に従います。
 - ファイルの中の検索は、打った文字をそのまま探します。正規表現は使えません。

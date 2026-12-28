@@ -1,5 +1,6 @@
 ---
 title: Typing
+search: IME mode, key toolbar and external keyboards over SSH
 description: IME mode for Japanese, Chinese and other languages, the key toolbar and how to change it, custom commands, suggestions and history, and external keyboards.
 ---
 Tap the terminal to bring up the keyboard. What you type goes straight to the host. For languages that need conversion, such as Japanese or Chinese, use IME mode. Keys that phone keyboards lack, such as Esc and Ctrl, are at the bottom of the screen.
@@ -11,6 +12,8 @@ There are two bars above the keyboard.
 | Mode bar | “IME”, “Suggest”, “Scroll”, “Chat”, “Output”, “Search”, “Upload” |
 | Key toolbar | Arrows, Esc, Tab, `C-C` (Ctrl+C) and more |
 
+![The mode bar above the key toolbar; Suggest is on in the mode bar](/mobile/img/typing-toolbar-en.webp "480x106")
+
 Both scroll sideways. “Chat” is there while “Agent features” is on.
 
 ## Type with an input method (IME mode) {#ime}
@@ -19,10 +22,14 @@ Both scroll sideways. “Chat” is there while “Agent features” is on.
 2. Type into the box and confirm the conversion.
 3. Send it with the send key of the keyboard, or with the paper plane button (“Send + Enter”). Enter is sent after the text.
 
+![The IME mode's input box below the terminal, with two lines of unsent text, the clear and line break buttons inside the box, and the send button to its right](/mobile/img/typing-ime-en.webp "300x342")
+
+> The picture shows the version after 2.97.0. Up to 2.97.0, the clear, line break and send buttons are side by side to the right of the box, and “Clear all” is always there.
+
 In the input box you can also:
 
-- Add a line break with the line break button (“Insert line break”). Write several lines, then send them together.
-- Clear everything with “Clear all”.
+- Add a line break with the line break button (“Insert line break”) in the box. Write several lines, then send them together.
+- Clear everything with “Clear all”, which appears at the top right of the box once the text takes two lines or more.
 - Delete in the terminal: with the box empty, Backspace deletes one character in the terminal.
 
 Tap “IME” again to go back. Change the text size of the box under “IME Input Box” in the settings.
@@ -78,6 +85,8 @@ You can also line up key combinations. For example, send Ctrl+B and then `c` to 
 ## Suggestions {#suggestions}
 
 As you type a command, up to 8 “Suggestions” appear near the cursor. They come from commands you ran on that host before, and from the names, subcommands and flags of common commands.
+
+![A terminal with “git ch” typed and three suggestions above it, git checkout main first](/mobile/img/typing-suggestions-en.webp "300x254")
 
 | Action | What happens |
 |---|---|

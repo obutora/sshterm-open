@@ -14,6 +14,8 @@ With “Tint app with theme” on, the app's screens and buttons take the colors
 
 Choose one under “Terminal Theme” on the same page. There are 8 dark and 8 light ones, and the list shows those of the current “App Theme”. At first it is Dracula in Dark and GitHub Light in Light.
 
+![The Terminal Theme page: the app theme, then themes such as Dracula and Nord](/mobile/img/appearance-theme-en.webp "300x649")
+
 Switching between Dark and Light changes the terminal to that side's default theme. If you use a custom theme, it stays.
 
 ## Make a custom theme {#custom}
@@ -21,6 +23,8 @@ Switching between Dark and Light changes the terminal to that side's default the
 1. Under “Custom” on the “Theme” page, tap “New Theme”.
 2. Choose the “Theme to Start From”.
 3. Set the name, author, license and colors, then tap “Save”.
+
+![The theme editor: a preview on top, then the name, author, license and colors](/mobile/img/appearance-custom-en.webp "300x649")
 
 An author is required. The name and the author can have up to 40 characters each. Pick colors with the sliders, or type `#RRGGBB` or `#RRGGBBAA`. A new theme is used for the terminal as soon as you save it.
 
@@ -67,6 +71,8 @@ Change it under “Text” in the “Appearance” settings.
 | Line Height | 1.0–2.0 | 1.2 |
 | Letter Spacing | -2.0–8.0 | 0.0 |
 | Bottom Spacing | 0–48 px | 8 px |
+
+![The Terminal Text page: the fonts, sliders for size and spacing, and a preview at the bottom](/mobile/img/appearance-text-en.webp "300x477")
 
 D2Coding and the fonts with “Nerd Font” or “NF” in their name come with the app. The others, except “System Default”, are downloaded from Google Fonts, so you need a network connection. Even with the default settings, the fonts for the app's own screens, Japanese and similar text, and symbols (Noto Sans) are downloaded the first time they are used.
 

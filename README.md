@@ -301,10 +301,13 @@ page's language (`?locale=en` / `?locale=ja`); it comes back to
 
 `https://sshterm.iru-yo.com/desktop/docs` (SSH Term Desktop) and
 `https://sshterm.iru-yo.com/mobile/docs` (the mobile app) explain how to use
-each feature, one page per feature, in English and, under `/ja`, in Japanese.
+each feature, one page per feature, with a few pages for use cases, in English and, under `/ja`, in Japanese.
 The desktop sales pages and the pages for mobile users link to the desktop
-guide from the top bar, the feature list and the foot; the mobile app's sales
-page is another site (iru-yo.com/ssh-term).
+guide from the top bar, the feature list and the foot. The two apps link to one
+another: each contents page ends with the other app, every page of the guides
+and the desktop sales page have the other app's sales page and guide at the
+foot (`invite` in `GUIDES`). The mobile app's sales page is another site
+(iru-yo.com/ssh-term), so its link to the guide is changed there.
 
 - The sources are `docs/<desktop|mobile>/<en|ja>/<page>.md`. `npm run build`
   (`build/docs.js`) makes the pages; its output is not committed. To add a
@@ -313,12 +316,39 @@ page is another site (iru-yo.com/ssh-term).
   format; the build fails on a page missing in a language, a page without a
   digest, and a link to another page or an image that leads nowhere.
   `npm test` also follows the links to the rest of the site.
+- `title` is short, for the heading and the contents. When it does not say what
+  the page answers ("Typing"), `search` in the front matter gives the title for
+  search results, in the words people search with.
+- "Use cases" holds the pages that answer a question rather than explain a
+  feature: watching Claude Code and Codex over SSH, typing Japanese, moving a
+  session, Remote Control or SSH. Each says when another app or way is enough,
+  what is not supported or not checked, and on which date it was checked. Check the linked
+  sources again, and change the date, when you edit them. One page per question:
+  add to the page that already answers it, and look at the blog's keyword table
+  (`SEO_EXPERIMENTS.md` in iruyo-tailwind-flutterweb) before adding one.
 - Every page ends with a digest after `<!-- digest -->`: its facts as compact
   Markdown, to hand to an AI. The page shows it folded, with a copy button
   (`public/docs.js`; without JavaScript it can still be opened and selected),
   and it is a file at `/<desktop|mobile>/docs/md/<page>.md`. The contents page
   has all of them in one, `md/all.md`. When a page changes, change its digest
   with it.
+- Every page has a search box over its guide, in the page's language. The build
+  writes the text of each section to `/<desktop|mobile>/docs/search.js`, which
+  `public/docs-search.js` loads when the box is first used and searches in the
+  browser: nothing typed leaves the page.
+- The contents page (`index.md`) opens with the app at work, the pages to start
+  with, and a card per page with a picture from that page; `GUIDES` names them
+  (`hero`, `start`, `covers`). The mobile guide's video,
+  `public/mobile/video/promo-<en|ja>.mp4`, is the store's, as the mobile app's
+  sales page has it (1280×720, about 2.5 MB). `_headers` lets only that page
+  play media.
+- The pictures are the apps' own screens with made-up data, in both languages:
+  `public/mobile/img/` and `public/desktop/img/docs/`, named
+  `<page>-<what>-<en|ja>.webp` at twice their shown size. Do not edit them: when
+  a screen changes, make them again with `_OUTPUT_APPS/ssh-term/tool/docs_shots`
+  (mobile) or `_OUTPUT_APPS/ssh-term/desktop/scripts/docs-shots.sh` (desktop) in
+  obutora/agent-orchestra, which print the size to write in the page. Several
+  pictures in one paragraph stand side by side.
 - What a page says comes from the app (obutora/agent-orchestra,
   `_OUTPUT_APPS/ssh-term`): the behaviour is that of the released version, and
   the labels in quotes are those of

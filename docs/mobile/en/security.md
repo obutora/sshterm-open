@@ -15,7 +15,12 @@ The app locks:
 
 The lock screen appears over whatever page is open. Once you unlock, you are back on that page.
 
+> Up to version 2.97.0, leaving the app and coming back does not lock it. Update the app, or close it before you put the phone down.
+
 Unlock with the PIN. On devices that support it, you can also tap the button on the screen and use biometrics or the device's passcode.
+
+![The lock screen: the PIN field, the Verify button and the biometrics button below](/mobile/img/security-lock-en.webp "300x338")
+![The App Lock page: the switch, Change PIN, the background threshold and the maximum attempts](/mobile/img/security-app-lock-en.webp "300x338")
 
 | Item | Range | Default |
 |---|---|---|
@@ -86,7 +91,7 @@ With “Connect via Intent” on, under “External App Integration” in the se
 <!-- digest -->
 - SSH goes straight from the phone to the host, never through the developer's servers. No usage data or crash reports are sent.
 - App lock: “App Lock” under “Security” in the settings. Off at first. PIN of 4–8 digits; biometrics or the device's passcode also unlock.
-- Locks at start and after 30 s away (10–300 s). The lock screen covers any open page, and unlocking returns to it. 5 wrong PINs (3–10) mean a 5-minute wait.
+- Locks at start and after 30 s away (10–300 s). The lock screen covers any open page, and unlocking returns to it. Up to 2.97.0, coming back does not lock it. 5 wrong PINs (3–10) mean a 5-minute wait.
 - A forgotten PIN cannot be reset. If biometrics still opens the app, transfer or back up. If not, the only way is to erase the app's data, connections and keys included.
 - Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore. The OS's device backup may include them, still encrypted.
 - Server keys: you trust one the first time, and it is checked every time after. If it changes, the connection is blocked with “Server key changed”.

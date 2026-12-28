@@ -6,6 +6,8 @@ description: What to do when an agent is missing from the list, a host does not 
 
 Look at “Not shown here” on the host page first. It gives the reason and what to do. Common causes:
 
+![The agents that are not shown, each with why and what to do](/desktop/img/docs/troubleshooting-not-shown-en.webp "800x498")
+
 | Cause | Fix |
 |---|---|
 | The host is not prepared | [Prepare it](hosts#prepare) |

@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+search: SSH does not connect or keeps dropping: what to do
 description: What to do when a host does not connect, sessions drop, tmux does not scroll, typing fails, or agents and notifications do not appear.
 ---
 ## A host does not connect {#connection}
@@ -22,6 +23,8 @@ Find the reason shown in the terminal:
 If the message starts with “Jump host …”, the failure is at the jump host, not at the host you are connecting to.
 
 Once fixed, tap “Retry”.
+
+![“Could not connect” in the terminal, with the reason, a failed authentication, and the Retry button](/mobile/img/troubleshooting-failed-en.webp "300x462")
 
 ## It says the server key changed {#host-key}
 
@@ -66,6 +69,8 @@ How to type is on [Typing](typing), and the shortcuts are on [Wide screens and k
 ## An agent is not in the list {#agent-missing}
 
 Check that “Agent features” is on in the settings. Then, under “Agent” on the home screen, tap the line on the host's card that says how many agents are not shown here. It gives the reason and what to do.
+
+![The “Agents not shown here” sheet: why each agent is missing and what to do](/mobile/img/troubleshooting-missing-en.webp "300x478")
 
 | Cause | Fix |
 |---|---|

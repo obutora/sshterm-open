@@ -1,5 +1,6 @@
 ---
 title: Notifications
+search: Desktop notifications when Claude Code or Codex needs approval
 description: Get OS notifications, badges and sounds when an agent needs you or finishes, mute sessions, and keep watching with the window closed.
 ---
 You get an OS notification when an agent starts waiting for you, finishes its turn or fails. Click it to open that agent. Agents you are already looking at do not notify you.
@@ -9,6 +10,8 @@ The Linux version shows no OS notifications. Use the marks in the list.
 ## Choose per state {#activity}
 
 Under “Notifications” in the settings, choose how each state tells you.
+
+![“Notifications” in the settings: a table of states with checkboxes for row mark, notification, badge and sound](/desktop/img/docs/notifications-activity-en.webp "672x407")
 
 | State | Row mark | Notification | Badge | Sound |
 |---|---|---|---|---|

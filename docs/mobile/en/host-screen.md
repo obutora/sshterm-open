@@ -1,5 +1,6 @@
 ---
 title: Host screen
+search: Control a host's browser, Android emulator or iOS simulator from your phone
 description: View and operate browsers, Android emulators and iOS simulators running on a host from your phone, and what the host needs.
 ---
 See the browser an agent is driving, or an emulator on the host, in a tab on your phone. You can also tap and type in it.
@@ -14,6 +15,8 @@ You can view these three kinds. The host's whole desktop and the windows of othe
 
 1. Under “Agent” on the home screen, tap “Host screen” on a host. It is also on the sheet you get by tapping the host's name, or a connection under “New Tab”.
 2. Pick what you want to see from the list of what is running.
+
+![The host screens of mac-studio: a browser page, an Android emulator and an iOS simulator](/mobile/img/host-screen-list-en.webp "300x465")
 
 It opens in a new tab. If a tab already shows it, it is marked “Open”, and picking it takes you there. For something started later, look again with the refresh button at the top right.
 
@@ -41,6 +44,8 @@ At the bottom of the list, under “Specify what was not found”, enter the por
 ## Operate it {#gestures}
 
 Your fingers work like on a laptop's trackpad. Move the cursor to the place first, then tap.
+
+![A login page in the host's browser, seen in a tab, with the control buttons below](/mobile/img/host-screen-view-en.webp "300x649")
 
 | Fingers | What happens |
 |---|---|

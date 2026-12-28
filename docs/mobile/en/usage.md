@@ -1,5 +1,6 @@
 ---
 title: Usage and limits
+search: Check Claude Code and Codex usage and limits on your phone
 description: See tokens, estimated cost and the 5-hour and weekly limits of your agents, get limit notifications, and make a share image of your records.
 ---
 See how many tokens your agents used and how much of the services' limits is gone, host by host. This covers the [hosts you prepared](host-setup).
@@ -9,6 +10,8 @@ See how many tokens your agents used and how much of the services' limits is gon
 1. Open “Open tabs” from the tab bar.
 2. Tap the usage summary at the top.
 3. In “Hosts”, tap the host you want.
+
+![The usage summary above Open tabs: Claude at 62% of the 5-hour limit and 41% of the week](/mobile/img/usage-summary-en.webp "300x154")
 
 “Hosts” lists today's tokens and the limits of every host. If you have several hosts, you can also switch at the top right of the screen.
 
@@ -22,6 +25,8 @@ Choose what the summary shows with “Usage summary” in the settings: “5h an
 ## Limits {#limits}
 
 “Limits” shows the share used and the time of the reset. The color changes to a warning at 60% and to a stronger one at 80%.
+
+![The Usage screen: the limits of Claude and Codex, then today's estimated cost and tokens](/mobile/img/usage-limits-en.webp "300x649")
 
 | Agent | Measured from | Updated when |
 |---|---|---|
@@ -63,6 +68,8 @@ Copilot CLI's usage is not counted. Usage is counted from the records on the hos
 - “Numbers”: all tokens so far, your streak, conversations and instructions given, with the last 14 days and this week.
 - “Achievements”: the days your tokens, streak, conversations or instructions reached a milestone, and the progress to the next one.
 - “Supporter badges”: the times you supported development from this phone.
+
+![The Numbers tab of Records: tokens, streak, conversations and instructions given, and a chart of the last 14 days](/mobile/img/usage-records-en.webp "300x492")
 
 The streak is the number of days in a row your agents used tokens. If you have not used them today yet, it counts up to yesterday. “Instructions given” counts the approvals, answers and replies sent from the chat view on this phone. What you type in the terminal is not counted.
 

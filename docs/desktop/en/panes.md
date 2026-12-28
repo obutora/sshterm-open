@@ -1,8 +1,9 @@
 ---
 title: Panes and tabs
+search: Split agents, terminals and files into panes
 description: Split the window to see agents, terminals and files side by side, group tabs, and jump to anything by name.
 ---
-Split the right side into as many panes as you like. Each pane has its own tabs. The layout and the tabs come back when you restart the app.
+Split the right side into as many panes as you like. Each pane has its own tabs. The layout and the tabs come back when you restart the app. When there are many, [the 3D view](3d-view) lays them out in a space with depth.
 
 ## Split and close {#split}
 
@@ -15,6 +16,8 @@ Split the right side into as many panes as you like. Each pane has its own tabs.
 | Move to pane 1–9 | None | `Ctrl+1` to `Ctrl+9` (Windows only) |
 
 A split opens a terminal on the same host, in the same folder. Closing the last tab closes the pane. A tab's right-click menu also has “Close other tabs”, “Close tabs to the right” and “Copy path”.
+
+![The window split into three panes: an agent's conversation on the left, two terminals on the right](/desktop/img/docs/panes-split-en.webp "800x497")
 
 ## Rearrange by dragging {#drag}
 
@@ -34,9 +37,13 @@ An agent or terminal is only ever in one place. Choosing one that is already ope
 
 Drop a tab on another tab, or choose “Add to new group” from its right-click menu. A group can have a name and a color; click its mark to fold it. These groups are separate from the [groups in the list](agents#groups) and stay on this PC.
 
+![The tabs in a pane's header, two of them in a blue group named “Payments”](/desktop/img/docs/panes-tab-groups-en.webp "800x173")
+
 ## Jump to anything {#go-to}
 
-![The command palette: action names with their current shortcuts](/desktop/img/from-mobile/mac-palette-en.webp "920x492")
+![“Go to anything”, with agents and terminals listed under their hosts](/desktop/img/docs/panes-go-to-en.webp "648x456")
+
+![The command palette: action names with their current shortcuts](/desktop/img/docs/panes-commands-en.webp "648x516")
 
 | Feature | Mac | Windows and Linux | What it is for |
 |---|---|---|---|

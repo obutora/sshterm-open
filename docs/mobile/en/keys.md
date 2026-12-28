@@ -1,5 +1,6 @@
 ---
 title: SSH keys
+search: Generate, import and register SSH keys on your phone
 description: Generate keys, bring in keys you already have, register the public key on a host, back up, restore and delete.
 ---
 With an SSH key you can log in without a password. A key is a pair: you register the public key on the host, and the private key stays on your phone.
@@ -11,6 +12,8 @@ Your keys are under “Security” in the settings, in “Key Management”.
 1. In “Key Management”, tap the + (“Generate New Key”).
 2. Choose a type. If unsure, take “Ed25519 (Recommended)”.
 3. Give it a name and tap “Generate”.
+
+![The Select Key Type dialog: Ed25519 (Recommended), RSA 2048 and RSA 4096](/mobile/img/keys-type-en.webp "300x337")
 
 | Type | When to use it |
 |---|---|
@@ -26,6 +29,8 @@ Generated keys are stored only in this app and are never sent anywhere.
 
 1. In “Key Management”, tap the copy button (“Copy public key”) beside the key. Tapping the key itself shows the whole public key.
 2. Log in to the host and add it as one line to `~/.ssh/authorized_keys`.
+
+![The Key Management list; each key has buttons to back up, copy and delete on its right](/mobile/img/keys-list-en.webp "300x162")
 
 If you can log in to the host with a password, do it from a terminal in the app. Paste the line you copied in place of `PUBLIC_KEY`.
 

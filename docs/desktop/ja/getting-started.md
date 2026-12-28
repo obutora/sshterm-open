@@ -42,6 +42,8 @@ tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
 
 起動すると、左の一覧に「手元のマシン」と `~/.ssh/config` のホストが並びます。手元のマシンには自動でつながり、補助プログラムの stagent が `~/.ssh-term/agent` に入ります。
 
+![アプリのウィンドウ。左にホストごとの agent、右に開いた agent の会話と、承認の選択肢](/desktop/img/docs/getting-started-window-ja.webp "800x497")
+
 agent を一覧に出すには、ホストを 1 回だけ準備します。
 
 1. 左の一覧で「手元のマシン」のホストのページを開きます。
@@ -49,11 +51,15 @@ agent を一覧に出すには、ホストを 1 回だけ準備します。
 3. 書き換えるファイル（シェルの設定と、agent の hook）を確かめて「設定する」を押します。
 4. 新しい端末で `claude` や `codex` を起動すると、一覧に出ます。
 
+![ホストのページの「このホストの準備」。書き換えるファイルの一覧と「設定する」](/desktop/img/docs/getting-started-prepare-ja.webp "800x449")
+
 準備の中身は[ホストの準備](hosts#prepare)で説明しています。
 
 ## Mac の権限を許可する {#mac-permissions}
 
 最初の起動で「システムの権限」が出ます。あとからは、アプリのメニューの「システムの権限を許可…」か、設定の「権限」で開けます。
+
+![設定の「権限」。通知とフルディスクアクセスは許可済み、画面と音声の収録は未許可](/desktop/img/docs/getting-started-permissions-ja.webp "672x278")
 
 | 権限 | 許可する相手 | 使いみち |
 |---|---|---|
