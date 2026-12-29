@@ -41,6 +41,7 @@ There are two ways to look at them. Switch with the button at the bottom right, 
 | Swipe left or right | Goes to the next stack | — |
 | Swipe up or down | Goes through the stack: down for the tabs behind, up for those in front | — |
 | Tap | Opens the tab | Zooms in on that tab |
+| Tap an empty spot | Opens the tab in front | Opens the tab with the thick outline |
 | Touch and hold, then let go | Opens the [tab menu](#menu) | The same |
 | Touch and hold, then drag | Drops the tab onto another stack to [group it](#space-group) | The same |
 | Pinch | Pinch in for the overview | Spread to zoom in |
