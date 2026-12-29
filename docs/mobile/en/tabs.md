@@ -1,8 +1,8 @@
 ---
 title: Tabs
-description: Open and switch tabs, look over them in 3D, group and reorder them, give them nicknames, spot tabs that need you, and bring back closed ones.
+description: Open and switch tabs, look over them in 3D, group and reorder them, give them nicknames, spot tabs that need you, bring back closed ones, and reopen your tabs at launch.
 ---
-Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. Tabs are gone once you quit the app. The [groups](#groups) of agents and kept shells stay.
+Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. If you quit the app, it [reopens your last tabs](#relaunch) the next time it starts.
 
 ## Open a tab {#open}
 
@@ -145,7 +145,7 @@ Your other phones connected to the same hosts show the same groups. In the deskt
 
 - Closing a tab leaves it in its group. To take it out, choose “Remove from group” from the tab's menu.
 - What you change while a host is not connected reaches it the next time it is.
-- Tabs of ordinary SSH terminals, filers and host screens leave their group once you quit the app.
+- The groups of ordinary SSH terminals and filers stay on that phone only. They come back when the app [reopens your last tabs](#relaunch).
 - The order and what is folded stay on each phone.
 
 ## Give a nickname {#nickname}
@@ -178,6 +178,23 @@ You have 30 seconds. “Bring back closed tabs for” in the settings offers Off
 
 The tabs of ordinary SSH terminals, filers and host screens cannot be brought back. Tabs you closed together with “Close the group's tabs” get no “Undo” and are not in “Recently closed” either. Their agents and kept shells still run on the host, so you can open them again from the home screen.
 
+## Reopen your last tabs {#relaunch}
+
+When the app starts, it opens the tabs you had open last time, in the same order and groups, and connects them again. If a host cannot be reached right away, the app tries a few more times.
+
+| Tab | When it reopens |
+|---|---|
+| Agent or kept shell | Continues the same session. If that session has ended, you get a new kept shell |
+| Any other terminal | Opens a new shell and runs the connection's “Reconnect Commands”, or its “Initial Commands” if there are none |
+| Filer | Opens the folder you were last in |
+| Host screen or demo | Does not reopen |
+
+A terminal that is not a kept shell ends its shell when you quit the app. If you use tmux, put `tmux attach` in “Reconnect Commands” to pick up where you left off.
+
+Tabs of a connection you deleted do not reopen. Neither do the tabs of agents and kept shells while the agent features are off.
+
+To turn this off, switch off “Reopen last tabs at launch” in the “Terminal & Input” settings. It is on by default.
+
 ## Go to anything and the command palette {#palette}
 
 In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll the toolbar sideways if you do not see them. The [shortcuts](wide#keyboard) of a hardware keyboard open them too.
@@ -186,7 +203,7 @@ In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll t
 - “Command Palette”: find an action by name and run it, such as “Settings”, “Search” or “Reopen closed tab”. Terminal actions appear only while a terminal tab is open.
 
 <!-- digest -->
-- Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs are gone once the app quits.
+- Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session.
 - Floating button: a round button over the tabs. It opens the 3D view at first. Drag to move it; touch and hold to change its action or hide it. Settings › Appearance › “Floating button” changes it too and brings back a hidden one. Its action is any from the command palette.
 - 3D view: the floating button, the tab count → “3D” in “List | 3D” (your last choice comes up next time), or “3D view” in the command palette. Each group is one stack. Zoomed in: swipe left or right for the next stack, up or down through its tabs, tap to open. “Overview” shows all tabs from above; tap one to zoom in on it. Switch with the button at the bottom right or by pinching. Touch and hold for the tab menu; hold and drop a tab onto another stack to group it, or on an empty space to take it out. A tab shows its screen as last seen; its status mark is up to date.
 - Tab bar style: “Tab bar” in the “Appearance” settings. “Tab strip” (default) or “Current tab only” (swipe left or right for the next one).
@@ -196,4 +213,5 @@ In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll t
 - Nicknames: agents and kept shells only, up to 40 characters. Kept on the host and shown in the desktop app too. Needs the agent features on.
 - Close: agents keep running; for a kept shell you choose to end or keep it; other terminals end without asking.
 - Bring back: only agent and kept shell tabs. 30 seconds by default, Off or 10 s to 10 min. “Undo”, or the tab count → “Recently closed”. Tabs closed as a group cannot be brought back.
+- At launch: the last tabs reopen in the same order and groups and connect again (on by default; “Reopen last tabs at launch” in the “Terminal & Input” settings). Agents and kept shells continue the same session; other terminals get a new shell and run “Reconnect Commands” (for tmux, `tmux attach`); a filer opens its last folder. Host screens and the demo do not reopen, nor do agents and kept shells while the agent features are off.
 - “Go to Anything” and “Command Palette”: buttons at the right end of the key toolbar, or Ctrl+Shift+K and Ctrl+Shift+P.
