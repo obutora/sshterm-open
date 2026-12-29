@@ -11,7 +11,7 @@ See how many tokens your agents used and how much of the services' limits is gon
 2. Tap the usage summary at the top.
 3. In “Hosts”, tap the host you want.
 
-![The usage summary above Open tabs: Claude at 62% of the 5-hour limit and 41% of the week](/mobile/img/usage-summary-en.webp "300x154")
+![The usage summary above Open tabs: Claude at 62% of the 5-hour limit and 41% of the week](/mobile/img/usage-summary-en.webp "300x123")
 
 “Hosts” lists today's tokens and the limits of every host. If you have several hosts, you can also switch at the top right of the screen.
 

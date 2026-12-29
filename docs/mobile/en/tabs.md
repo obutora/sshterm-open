@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Open and switch tabs, group and reorder them, give them nicknames, spot tabs that need you, and bring back closed ones.
+description: Open and switch tabs, look over them in 3D, group and reorder them, give them nicknames, spot tabs that need you, and bring back closed ones.
 ---
 Each terminal, filer and host screen opens in a tab of its own. You can open several tabs on the same host. Tabs are gone once you quit the app. The [groups](#groups) of agents and kept shells stay.
 
@@ -20,6 +20,60 @@ An agent or a [kept shell](kept-shells) has one tab per session. Opening it agai
 - With a hardware keyboard, use the [shortcuts](wide#keyboard) for the next and previous tab.
 
 ![Open tabs, grouped by host; one is marked Needs approval](/mobile/img/tabs-open-en.webp "300x649")
+
+## Look over your tabs in 3D {#space}
+
+The 3D view lays your open tabs out in space, so you can look over them and pick one. Tap the [floating button](#floating-button) over your tabs to open it. You can also tap the tab count, then choose “3D” in the “List | 3D” switch of “Open tabs”. The next time you tap the tab count, the one you chose last comes up.
+
+![The 3D view zoomed in: the tabs of the Payments group one behind the other, with the tabs beside them at the edges](/mobile/img/tabs-space-near-en.webp "300x649")
+
+Each group is one stack. A tab in no group is a stack of its own. The stacks are in the same order as your tabs.
+
+There are two ways to look at them. Switch with the button at the bottom right, or by pinching.
+
+- Zoomed in: one stack is large in front of you. The names and status marks of the tabs behind show above it. The bottom left says which stack and which of its tabs you are at.
+- Overview: all tabs stand on a floor, seen from above. The bottom left says how many stacks there are and how many tabs need you.
+
+![The overview in the 3D view, with all tabs standing on a floor](/mobile/img/tabs-space-overview-en.webp "300x649")
+
+| Gesture | Zoomed in | Overview |
+|---|---|---|
+| Swipe left or right | Goes to the next stack | — |
+| Swipe up or down | Goes through the stack: down for the tabs behind, up for those in front | — |
+| Tap | Opens the tab | Zooms in on that tab |
+| Tap an empty spot | Opens the tab in front | Opens the tab with the thick outline |
+| Touch and hold, then let go | Opens the [tab menu](#menu) | The same |
+| Touch and hold, then drag | Drops the tab onto another stack to [group it](#space-group) | The same |
+| Pinch | Pinch in for the overview | Spread to zoom in |
+| Back on Android | Goes back to the tab you came from | Zooms in |
+
+A quick swipe goes past several at once. “List” at the bottom right takes you back to the list in “Open tabs”, which then also comes up the next time.
+
+A tab shows its screen as you last saw it. Open the tab to see what came after that. The status marks, such as “Needs approval” and “Done”, are up to date. A tab that has not been on screen yet shows its name, host and status instead.
+
+“3D view” in the [command palette](#palette) opens it too. With a hardware keyboard, the left and right arrows go between stacks and the up and down arrows between tabs. Enter opens a tab, and Esc goes one step back.
+
+### The floating button {#floating-button}
+
+While a tab is open, a round button floats at the edge of the screen. At first, it opens the 3D view.
+
+- Move it: drag it. It goes to the nearer edge when you let go, and stays there the next time you open the app.
+- Change what it does: touch and hold it, then choose “Change action”. You can pick any action in the [command palette](#palette), such as going to the next tab, opening a new tab or pasting.
+- Hide it: touch and hold it, then choose “Hide button”.
+
+You can also change the action, or bring back a hidden button, in Settings › Appearance › “Floating button”.
+
+### Drop a tab onto another to group them {#space-group}
+
+Touch and hold a tab, then drag it over another stack. The screen says what happens when you let go.
+
+- On a group's stack, the tab joins that group.
+- On a single tab, the two become a new group.
+- Over an empty space, the tab leaves its group.
+
+To take it further while zoomed in, hold your finger at the left or right edge. The next stacks come to the front one by one.
+
+![A held tab being dropped onto another stack](/mobile/img/tabs-space-carry-en.webp "300x649")
 
 ## Choose the tab bar style {#tab-bar}
 
@@ -65,6 +119,8 @@ Touch and hold a tab, then drag it. “Move earlier” and “Move later” in t
 
 1. Touch and hold a tab and choose “Add to new group”.
 2. For other tabs, choose “Add to group “…””, or drag them into the group.
+
+In the [3D view](#space-group), you can also drop a tab onto another.
 
 ![A group named Payments in Open tabs, with two tabs under its heading](/mobile/img/tabs-group-en.webp "300x649")
 
@@ -131,6 +187,8 @@ In a terminal tab, two buttons sit at the right end of the key toolbar. Scroll t
 
 <!-- digest -->
 - Open: a host's buttons on the home screen, or the tab count → “New Tab”. Agents and kept shells have one tab per session. Tabs are gone once the app quits.
+- Floating button: a round button over the tabs. It opens the 3D view at first. Drag to move it; touch and hold to change its action or hide it. Settings › Appearance › “Floating button” changes it too and brings back a hidden one. Its action is any from the command palette.
+- 3D view: the floating button, the tab count → “3D” in “List | 3D” (your last choice comes up next time), or “3D view” in the command palette. Each group is one stack. Zoomed in: swipe left or right for the next stack, up or down through its tabs, tap to open. “Overview” shows all tabs from above; tap one to zoom in on it. Switch with the button at the bottom right or by pinching. Touch and hold for the tab menu; hold and drop a tab onto another stack to group it, or on an empty space to take it out. A tab shows its screen as last seen; its status mark is up to date.
 - Tab bar style: “Tab bar” in the “Appearance” settings. “Tab strip” (default) or “Current tab only” (swipe left or right for the next one).
 - Tabs that need you: needs approval, question, waiting for input, connection error, not found. A red dot on the tab count when one is off screen. “Activity” controls the marks beside names and “Done”; the red dot and the words always show.
 - Reorder: touch and hold, then drag; or “Move earlier” / “Move later”. In “Open tabs”, only among the same host's tabs.
