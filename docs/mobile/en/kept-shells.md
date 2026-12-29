@@ -31,7 +31,7 @@ In kept shells on Windows, tools reached through a junction (a link to a folder)
 
 In the “Open tabs” list, the tab of a kept shell has a pin beside its name. The tabs along the top of the screen do not show it.
 
-![Open tabs, with a pin beside the name of the kept shell's tab](/mobile/img/kept-shells-mark-en.webp "300x257")
+![Open tabs, with a pin beside the name of the kept shell's tab](/mobile/img/kept-shells-mark-en.webp "300x267")
 
 If the shell could not be kept, a warning mark (“Not kept on the host”) is in the same place. Tap it to see why. That tab is plain SSH, and its shell ends when the connection drops.
 
