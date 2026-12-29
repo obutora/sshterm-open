@@ -12,6 +12,9 @@ It opens in a new tab from any of these:
 - the folder button (“Open in Filer”) on a connection's row, on the home screen or under “New Tab”
 - “Filer” on a host under “Agent” on the home screen
 - “Filer” in the details of a [task](tasks), which opens the task's folder
+- “Open in Filer” in the [menu](tabs#menu) you get by touching and holding a terminal's tab, which opens the terminal's current folder
+
+From the tab menu, an ordinary SSH terminal does not tell its folder, so the filer opens where it usually starts. On a Windows host, it opens the folder the session started in.
 
 It starts in your home folder. To change that, open “File Preview” in the settings and enter an absolute path under “Default Opening Path”. The path is used for every host. On a host that does not have it, the home folder opens and a message says so.
 
@@ -80,7 +83,7 @@ The filer needs SFTP on the host.
 
 <!-- digest -->
 - A tab showing a host's files over SFTP: preview, upload, download, rename, delete. No editing and no creating files or folders.
-- Open: the folder button on a connection's row, “Filer” on a host under “Agent” on the home screen, or a task's details. Starts in the home folder; change it in the settings under “File Preview” → “Default Opening Path”.
+- Open: the folder button on a connection's row, “Filer” on a host under “Agent” on the home screen, a task's details, or touch and hold a terminal's tab → “Open in Filer” (the terminal's current folder; the starting folder for an ordinary SSH terminal, the session's first folder on a Windows host). Starts in the home folder; change it in the settings under “File Preview” → “Default Opening Path”.
 - Does not follow `cd` in the terminal. File paths in the terminal do not open in it.
 - Preview limits: text 512 KB, images 10 MB. Files with an unknown extension, and files such as `.bashrc` and `.gitignore`, are not shown.
 - Tapping a symbolic link to a folder does not open it; enter its path.
