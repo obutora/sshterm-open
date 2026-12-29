@@ -1,0 +1,40 @@
+name: Merge after release
+
+# Merges the PRs with a "Merge-After: …" line once that version of the app is
+# out (.github/merge-after-release.mjs). Cloudflare Pages then deploys main.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      check:
+        description: Only say what it would do
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: merge-after-release
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Out of the checkout, which it changes.
+      - run: cp .github/merge-after-release.mjs "$RUNNER_TEMP/"
+      - run: node "$RUNNER_TEMP/merge-after-release.mjs" ${{ inputs.check && '--check' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
