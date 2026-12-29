@@ -608,23 +608,6 @@ Done on November 15, 2026 (account `df496aa8…`); to set it up again:
    (response 429, which the page reads as too many tries). Both count
    against the same per-IP counter.
 
-## PRs that wait for a release
-
-A change to the guides goes live as soon as it is merged, so it waits until
-the app it describes is out. Say so in the PR's body, a line each:
-
-```
-Merge-After: mobile 2.101.1
-Merge-After: desktop 1.21.2
-```
-
-`.github/workflows/merge-after-release.yml` looks every hour and merges the
-PR once that version or a later one is out (`mobile`: on both the App Store
-and Google Play; `desktop`: the latest release has the files for Mac, Windows
-and Linux) and `npm test` and `npm run build` pass on it merged into `main`.
-If it can't, it says why in a comment. Only the owner's PRs from this
-repository count, not drafts or forks.
-
 ## Layout
 
 - `public/`: the site, deployed to Cloudflare Pages (build command

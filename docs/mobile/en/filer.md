@@ -12,6 +12,9 @@ It opens in a new tab from any of these:
 - the folder button (“Open in Filer”) on a connection's row, on the home screen or under “New Tab”
 - “Filer” on a host under “Agent” on the home screen
 - “Filer” in the details of a [task](tasks), which opens the task's folder
+- “Open in Filer” in the [menu](tabs#menu) you get by touching and holding a terminal's tab, which opens the terminal's current folder
+
+From the tab menu, an ordinary SSH terminal does not tell its folder, so the filer opens where it usually starts. On a Windows host, it opens the folder the session started in.
 
 It starts in your home folder. To change that, open “File Preview” in the settings and enter an absolute path under “Default Opening Path”. The path is used for every host. On a host that does not have it, the home folder opens and a message says so.
 
@@ -50,7 +53,7 @@ Copy a selection of the text, or everything with “Copy all”. Long lines wrap
 ## Transfer {#transfer}
 
 - Upload: open the target folder, tap “Upload” and pick files. You can pick several.
-- Download: choose “Download” from a file's ︙ menu, or tap the button at the top right of the preview. Your phone then asks where to save it.
+- Download: choose “Download” from a file's ︙ menu, or tap the button at the top right of the preview. The progress is shown, then your phone asks where to save it. Once it is saved, the app says that it was downloaded.
 
 > If the host has a file with the same name, it is replaced without asking.
 
@@ -80,11 +83,11 @@ The filer needs SFTP on the host.
 
 <!-- digest -->
 - A tab showing a host's files over SFTP: preview, upload, download, rename, delete. No editing and no creating files or folders.
-- Open: the folder button on a connection's row, “Filer” on a host under “Agent” on the home screen, or a task's details. Starts in the home folder; change it in the settings under “File Preview” → “Default Opening Path”.
+- Open: the folder button on a connection's row, “Filer” on a host under “Agent” on the home screen, a task's details, or touch and hold a terminal's tab → “Open in Filer” (the terminal's current folder; the starting folder for an ordinary SSH terminal, the session's first folder on a Windows host). Starts in the home folder; change it in the settings under “File Preview” → “Default Opening Path”.
 - Does not follow `cd` in the terminal. File paths in the terminal do not open in it.
 - Preview limits: text 512 KB, images 10 MB. Files with an unknown extension, and files such as `.bashrc` and `.gitignore`, are not shown.
 - Tapping a symbolic link to a folder does not open it; enter its path.
-- Upload takes several files and replaces files of the same name without asking. Folders cannot be downloaded.
+- Upload takes several files and replaces files of the same name without asking. Folders cannot be downloaded. Downloads run one at a time; the progress, and whether it finished or failed, show in both the filer and the preview.
 - Deleting is final. Folders can be deleted only when empty.
 - Sort by name (default), size or date. Hidden files are not shown at first. Bookmarks are per host and are also offered when starting an agent.
 - Not available without SFTP, or with WSL through Windows' SSH server.
