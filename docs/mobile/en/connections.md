@@ -80,7 +80,9 @@ If the host uses Tailscale SSH and asks you to confirm each connection, a messag
 
 If a server has no modern algorithm, connecting fails and the app shows how to fix the server. If you cannot fix it, tap “Allow legacy algorithms for this connection and reconnect”, or turn on “Allow legacy algorithms for this connection” in the connection.
 
-This allows SHA-1 key exchange and host key signatures, CBC ciphers and hmac-md5. They are weak, so allow them only where you must. A server that also has modern algorithms still gets the modern ones.
+A server older than OpenSSH 7.2 may connect but refuse to log you in with an RSA key. Turn on the same switch for it.
+
+This allows SHA-1 key exchange, SHA-1 signatures for host keys and your RSA login key, CBC ciphers and hmac-md5. They are weak, so allow them only where you must. A server that also has modern algorithms still gets the modern ones.
 
 ## Edit, delete, reorder {#edit}
 
@@ -107,6 +109,6 @@ The connection is chosen by name. If two have the same name, the first match ope
 - Commands: “Initial Commands” are sent in order once connected. Reconnecting sends “Reconnect Commands”, or the initial ones if empty. With a kept shell, only the initial ones are sent, and only to a new shell.
 - Host key: check and “Trust” the first time. If it changes, the app stops and asks.
 - Tailscale: enter the host's Tailscale name or IP in “Host”. Confirm Tailscale SSH checks with “Open verification URL”.
-- Servers with only old ciphers: “Allow legacy algorithms for this connection” (off by default, weak).
+- Servers with only old ciphers, and servers older than OpenSSH 7.2 that refuse an RSA login key: “Allow legacy algorithms for this connection” (off by default, weak).
 - Edit by long-pressing the connection or from ⋮. Deleting cannot be undone, but kept shells and agents keep running. Reorder by long-pressing in “Connections”.
 - `~/.ssh/config` is not read. On Android, “External App Integration” in the settings lets Tasker and others open a connection (off by default).
