@@ -5,7 +5,7 @@ description: Go back in time through the output of an agent or a kept shell, and
 ---
 See what an agent did while you were away, from the output its host still has. If you don't like the result, put the files back to how they were before that turn.
 
-## Play back {#replay}
+## Play back {#playback}
 
 Touch and hold the tab of an agent or a [kept shell](kept-shells) and choose “Play back”. [An agent's details](agents#states) open it too.
 
@@ -27,12 +27,15 @@ You can put the files of an agent's work tree back to what they were when a turn
 1. Tap “Turns”, then “Restore to before this turn” on the turn you want.
 2. Check the list of files that change and tap “Restore”.
 
-![The “Restore to before turn 1” sheet with the 2 files that change and the Restore button](/mobile/img/playback-restore-en.webp "300x265")
+![The “Restore to before turn 1” sheet with the 2 files that change and the Restore button](/mobile/img/playback-restore-en.webp "300x295")
 
-“Undo” afterwards brings back what was there before. Later, undo it from the top of the “Turns” list.
+“Undo” afterwards brings back what was there before. Later, undo it from the top of the “Turns” list. The app can undo it until 10 minutes after the session has ended.
+
+After that, while the record is kept, run the `git restore` command shown in the “Turns” list on the host. It overwrites the files there now.
 
 - Only files change. Commits and branches stay as they are.
 - Files your `.gitignore` leaves out are not recorded, so they are not restored.
+- In a repository where git converts line endings or runs filters, some files may not come back exactly as they were. They are named before you restore.
 - Nothing can be restored while an agent works in that work tree.
 
 A turn that says “The files from before this turn are not recorded” cannot be restored. Nothing is recorded when changed and untracked files pass 100 MiB, or when it would take more than 2.5 seconds.
@@ -46,6 +49,6 @@ The records are kept in the repository itself, under `refs/stagent/`, and are no
 <!-- digest -->
 - Play back: touch and hold the tab of an agent or a kept shell, or use the agent's details. A bar shows the kept output at any past time; play at 1×, 4× or 10×, skipping silences; jump to turn starts and ends. “Back to now” returns. Nothing is typed into the session.
 - Kept by default: 8 MiB per session, 3 days. Not for sessions started before stagent was updated.
-- Restore to before a turn: “Turns” → “Restore to before this turn” → check the files → “Restore”. “Undo” takes it back. Only the work tree's files change; commits and branches stay.
+- Restore to before a turn: “Turns” → “Restore to before this turn” → check the files → “Restore”. “Undo” takes it back (in the app until 10 minutes after the session has ended; then with the `git restore` command shown under “Turns”, run on the host). Only the work tree's files change; commits and branches stay. Files that git changes with line endings or filters may not come back exactly; they are named first.
 - Not possible: ignored files, while an agent works there, outside a git work tree, over 100 MiB of changes, or when recording takes more than 2.5 seconds.
 - Records are in the repository under `refs/stagent/`, for 3 days or until you clean up in “Leave SSH Term”. `git push --mirror` sends them. Files with secrets are included unless ignored.
