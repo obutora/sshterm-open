@@ -19,6 +19,8 @@ When an agent waits for an answer, its choices appear as buttons under the conve
 
 While a menu is open, answer it first. The reply box cannot send until then.
 
+To answer waiting agents one after another while you work in another app, use the [quick answer window](notifications#quick-answer).
+
 ## Send a reply {#reply}
 
 - `Enter` sends, `Shift+Enter` starts a new line.

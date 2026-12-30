@@ -60,7 +60,7 @@ export const GUIDES = {
       { title: { en: 'Terminals and files', ja: '端末とファイル' }, pages: ['terminal', 'panes', '3d-view', 'filer', 'ports'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
       { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['claude-code-codex-over-ssh', 'japanese-ime', 'move-claude-code-session'] },
-      { title: { en: 'Settings and help', ja: '設定・困ったとき' }, pages: ['appearance', 'shortcuts', 'license', 'troubleshooting'] },
+      { title: { en: 'Settings and help', ja: '設定・困ったとき' }, pages: ['appearance', 'shortcuts', 'license', 'network', 'leave', 'troubleshooting'] },
     ],
     en: {
       home: '/desktop',
