@@ -123,7 +123,7 @@ Where SSH Term, SSH Term Desktop and stagent connect, what they send, and how to
 
 - **To**: ntfy.sh, or the ntfy server you set (`ntfy.sh`)
 - **When**: While push notifications are on, when an agent needs you, finishes or fails, and for the other kinds you chose
-- **What is sent**: The connection, task, agent and folder names and a short text, such as the tool waiting for approval or the start of the agent's question. Also IDs of the host and session. “What notifications carry” in the push notification settings can leave out the names and the text.
+- **What is sent**: The names of the connection, task, scheduled run, agent and folder, the nickname (often the first line of the first prompt) and a short text, such as the tool waiting for approval or the start of the agent's question. Also IDs of the host and session. “What notifications carry” in the push notification settings can leave out the names and the text.
 - **How to stop it**: Turn off push notifications in the mobile app, or remove ntfy there
 
 ### Notifications to Discord, Slack or Telegram {#chat}

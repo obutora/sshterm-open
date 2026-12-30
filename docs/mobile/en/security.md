@@ -68,7 +68,7 @@ The app does not collect or send usage data or crash reports. Besides SSH, the a
 
 | To | When | What |
 |---|---|---|
-| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications. They carry what you chose under “[What notifications carry](notifications#content)”: at most the host name, the project, nickname or task, tool names and an agent's question. The IDs of the host and the session are always there |
+| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications. They carry what you chose under “[What notifications carry](notifications#content)”: at most the names of the host, project, task and schedule, the nickname (which may be the first line of your first prompt), tool names and an agent's question. The IDs of the host and the session are always there |
 | sshterm.iru-yo.com | At most once a day | Reads a file of polls and announcements. Nothing is sent |
 | GitHub | When stagent, a small helper program, is installed on a host | Downloads stagent, on the host or, if that fails, on the phone |
 | GitHub | When you use the [GitHub screen or tasks](tasks) | `gh` on the host talks to GitHub |

@@ -68,7 +68,7 @@ ssh-keygen -lf /etc/ssh/ssh_host_*_key.pub
 
 | 相手 | いつ | 中身 |
 |---|---|---|
-| ntfy・Slack・Discord・Telegram | [プッシュ通知](notifications)をオンにしたとき | ホストから通知を送る。入るのは「[通知に載せる中身](notifications#content)」で選んだところまで（いちばん多くて、ホスト名、プロジェクト名、呼び名・タスクの名前、ツール名、agent の質問の文）。ホストとセッションの ID はいつも入る |
+| ntfy・Slack・Discord・Telegram | [プッシュ通知](notifications)をオンにしたとき | ホストから通知を送る。入るのは「[通知に載せる中身](notifications#content)」で選んだところまで（いちばん多くて、ホスト名、プロジェクト・タスク・定期実行の名前、呼び名〈最初の指示の 1 行目のことがある〉、ツール名、agent の質問の文）。ホストとセッションの ID はいつも入る |
 | sshterm.iru-yo.com | 1 日に 1 回まで | アンケートとお知らせのファイルを読むだけ。送るものはない |
 | GitHub | ホストに補助プログラム stagent を入れるとき | stagent を取る。取るのはホストで、できなければスマホ |
 | GitHub | [GitHub の画面やタスク](tasks)を使うとき | ホストの `gh` が GitHub とやり取りする |

@@ -65,16 +65,16 @@ No push is sent:
 | Choice | Title | Text |
 |---|---|---|
 | Just the alert | SSH Term | A fixed phrase such as “Needs approval” |
-| Up to project names | host · agent · project | A fixed phrase, without tool names or questions |
-| Up to questions | host · agent · project | Also the name of the tool, and the question an agent asks |
+| Up to project names | host · agent · project folder | A fixed phrase |
+| Up to questions | host · [nickname](agents#marks) if there is one, else host · task · agent · folder. For a schedule, its name | Also the name of the tool, and the question an agent asks |
 
-![The “What notifications carry” sheet: Just the alert, Up to project names or Up to questions, then Next](/mobile/img/notifications-content-en.webp "300x385")
+![The “What notifications carry” sheet: Just the alert, Up to project names or Up to questions, then Next](/mobile/img/notifications-content-en.webp "300x446")
 
-Except with “Just the alert”, an agent that has a [nickname](agents#marks) shows as “host · nickname”. A nickname may be the first line of the first prompt, given by itself. To keep your prompts out of notifications, choose “Just the alert” or turn off “Name sessions from their first prompt”.
+A nickname may be given automatically from the first line of your first prompt, and a schedule is at first named after the start of its prompt. “Up to project names” leaves out nicknames, the names of tasks and schedules, tool names and questions. In a worktree, the original repository's name is shown instead of the worktree's.
 
 Phones that already used notifications stay on “Up to questions”. Whatever you choose, the link carries the IDs of the host and the session, and the kind of notification can be told. Notices inside the app do not change.
 
-stagent on the host leaves the rest out. A host with an older stagent sends everything, questions included, until it is updated. If its row says “Sending everything (stagent needs an update)”, tap it to update.
+stagent on the host leaves the rest out. A host with an older stagent sends everything, including nicknames, tool names and questions, until it is updated. If its row says “Sending everything (stagent needs an update)”, tap it to update.
 
 Tap an ntfy notification to open SSH Term at that agent. In Slack, Discord or Telegram, tap “Open in SSH Term” in the message. It opens through a page in the browser.
 
@@ -125,7 +125,7 @@ The host's row shows its state and last failure. Use “Send a test” and answe
 - ntfy: “Open in ntfy” on Android; on iPhone and iPad copy the topic URL and paste it with + in ntfy. Then send a test.
 - Sent by default: approvals, input, finished turns, failures, abnormal exits, schedules, usage limits, agent requests. Terminal notifications are off.
 - Nothing is pushed while you use that terminal at the PC, or while SSH Term is in front watching the host.
-- “What notifications carry”: just the alert (title “SSH Term”), up to project names (preselected when first turned on), or up to questions (tool names and questions too; phones that already used notifications). Title: host, agent, project, or host and nickname, which may be the first line of the first prompt. The IDs of the host and session stay in the link. An older stagent sends everything until updated.
+- “What notifications carry”: just the alert (title “SSH Term”), up to project names (preselected when first turned on), or up to questions (phones that already used notifications; also nicknames, names of tasks and schedules, tool names and questions; a nickname may be the first line of the first prompt). The title at “up to project names” is host, agent and project folder. The IDs of the host and session stay in the link. An older stagent sends everything until updated.
 - Tapping an ntfy notification opens the agent; in chat services, tap “Open in SSH Term” in the message.
 - On Android ntfy replaces notifications and clears them when resolved; on iPhone and iPad they stay. Discord and Telegram change to “Resolved”; Slack messages stay.
 - “Mute” is per agent, “Don't send from this host” per host. Hosts stop the next time they are connected.
