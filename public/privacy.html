@@ -20,9 +20,9 @@
   <h1>Privacy Policy</h1>
   <div class="lede">
     <p>SSH Term sends none of your data to the operator’s servers. Only for SSH Term Desktop does what is listed below pass through the operator’s Worker, to make and deliver your license key and to check your machines and trial. The Worker stores only what “SSH Term Desktop accounts and machines” lists.</p>
-    <p>It has no analytics, advertising, tracking or crash-reporting SDK. Your connection details, passwords and SSH keys stay on your device, encrypted.</p>
+    <p>It has no analytics, advertising, tracking or crash-reporting SDK. On Android, however, Google libraries in the app may send their own diagnostics to Google (see “Where the mobile app connects”). Your connection details, passwords and SSH keys stay on your device, encrypted.</p>
     <p>Polls are answered on this site, not in the app. Only if you choose to answer one does the operator receive and keep your answer, as described in “Answering polls on the web”.</p>
-    <p class="dates">Effective: November 5, 2026 · Revised: December 25, 2026</p>
+    <p class="dates">Effective: November 5, 2026 · Revised: December 30, 2026</p>
   </div>
 </div>
 <main>
@@ -64,8 +64,9 @@
     <ul>
       <li><strong>The SSH servers you specify</strong>: what you type, files and commands go straight from your device to that server.</li>
       <li><strong>Your other phone</strong>: only when you use “Move to a New Phone”, your hosts (with their passwords), SSH keys, settings, command history and so on go directly to it over the same network (such as Wi-Fi), end-to-end encrypted. They do not pass through the operator or any other server. Sending requires the transfer password you registered. The app-lock PIN is not sent.</li>
-      <li><strong>Google Fonts</strong> (<code>fonts.gstatic.com</code>): the first time a Google Fonts typeface is used, its file is downloaded. Google receives your IP address and other connection details, handled under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</li>
-      <li><strong>The App Store and Google Play</strong>: to show and buy tips (in-app purchases) and to open the review prompt.</li>
+      <li><strong>Google Fonts</strong> (<code>fonts.gstatic.com</code>): the first time a Google Fonts typeface is used, its file is downloaded. This includes the typeface of the app’s own screens, so it happens at the first launch even if you choose nothing. Google receives your IP address and other connection details, handled under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</li>
+      <li><strong>The App Store and Google Play</strong>: to show and buy tips (in-app purchases) and to open the review prompt. On Android, the app also asks Google Play at launch, to finish tips left unfinished.</li>
+      <li><strong>Diagnostics of Google’s libraries</strong> (Android only; <code>firebaselogging.googleapis.com</code>): Google Play Billing, used for purchases and also at launch, and ML Kit, which reads QR codes, may send Google how the library is used and performs, and information about the device and the app. Google’s libraries decide what is sent and when, and SSH Term has no setting to stop it. SSH Term passes them no hosts, keys or terminal contents. Handled under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</li>
       <li><strong>GitHub</strong> (releases of <code>github.com/obutora/stagent</code>): when stagent is installed, your host downloads it. Only if the host cannot, your device downloads it and sends it to the host over SFTP.</li>
       <li><strong>This site</strong> (<code>sshterm.iru-yo.com</code>): at most once a day, the app reads <code>/polls/current.json</code>, a static file with the title of an open poll, published results and announcements. It sends nothing; as with any web request, Cloudflare sees your IP address. Turning off “Show polls” in Settings › About stops the app from fetching it.</li>
     </ul>
@@ -76,7 +77,8 @@
     <h2>Notifications (stagent)</h2>
     <p>Push and chat notifications are sent by stagent on your host, not by your device, and only to the destinations you set up: ntfy (default server <code>ntfy.sh</code>), Slack, Discord, Telegram or a generic webhook.</p>
     <ul>
-      <li>A notification holds the host’s name (your connection profile’s name), the task name, the agent name, the working directory’s name, a schedule’s name, fixed text (such as “waiting for approval”) and, while waiting for approval, the tool name (for example <code>Bash</code>). It never holds terminal output.</li>
+      <li>A notification holds the host’s name (your connection profile’s name), the task name, the agent name, the working directory’s name, a nickname, a schedule’s name, fixed text (such as “waiting for approval”), while waiting for approval the tool name (for example <code>Bash</code>) and, when an agent asks a question, the start of the question (up to 200 bytes). It never holds terminal output.</li>
+      <li>A nickname is a name you gave, or the start of the first line of your first prompt to the agent (up to 40 characters). Naming from the first prompt is on by default; turn it off with “Name sessions from their first prompt” in the app.</li>
       <li>The host and session IDs in a notification’s link go after the <code>#</code> of <code>https://sshterm.iru-yo.com/open#…</code>, so they never reach this site’s server.</li>
       <li>Notifications pass through those services and stay in their history, under each service’s own terms and privacy policy.</li>
       <li>stagent sends nothing to the operator. It has no update check or telemetry.</li>
@@ -84,11 +86,22 @@
   </section>
 
   <section>
+    <h2>Other connections of stagent</h2>
+    <p>Besides notifications, stagent on your host makes these connections, or runs other programs that do. None of it reaches the operator.</p>
+    <ul>
+      <li><strong>Measuring limits with a private API</strong> (<code>api.anthropic.com</code>, <code>chatgpt.com</code>): off by default. Only if you turn it on for Claude or Codex on the mobile app’s usage screen does stagent send that agent’s login token to its provider (Anthropic or OpenAI) to ask for its usage limits. It asks while the app is in front, at most every 15 minutes, and when you open the usage screen.</li>
+      <li><strong>Asking Antigravity CLI and Oh My Pi for limits</strong>: if they are installed on the host, stagent runs <code>agy -p /usage</code> and <code>omp usage</code> while the app is in front, at most every 15 minutes, and when you open the usage screen. Those programs make the connections: Antigravity CLI to Google, Oh My Pi to the providers it is logged in to. There is no setting to stop this.</li>
+      <li><strong><code>gh</code> and <code>git</code></strong>: when you use issues, pull requests, tasks or relays, stagent runs the <code>gh</code> and <code>git</code> on your host. Those programs connect to GitHub, or to the server your repository uses, with the login on your host.</li>
+    </ul>
+    <p>What is sent is handled under each company’s terms and privacy policy. What agents such as Claude Code and Codex send themselves is under their providers’ policies.</p>
+  </section>
+
+  <section>
     <h2>SSH Term Desktop</h2>
     <p>The data SSH Term Desktop handles stays on your own machine. Apart from what “SSH Term Desktop accounts and machines” lists for the license and the trial, none of it reaches the operator.</p>
     <ul>
       <li>It only reads your hosts from <code>~/.ssh/config</code> and never changes it. It also only reads the known_hosts in <code>~/.ssh</code>, and keeps the keys of hosts you newly trust in the app. Passwords are kept in the OS’s credential store on Mac and Windows; the Linux version does not keep them there. It holds no SSH keys of its own; it uses those in <code>~/.ssh</code> and your ssh-agent.</li>
-      <li>It connects only to the SSH servers you specify, to GitHub when stagent is installed (releases of <code>github.com/obutora/stagent</code>), to GitHub to check for and download updates (releases of <code>github.com/obutora/sshterm-desktop</code>; on Mac, and on Windows when installed with the installer from this site), while a license key is entered to this site for the list of refunded purchases (below), to Google or GitHub to sign in when linking a purchase (in your browser), and to the operator’s Worker to check your machines and trial (below). When installed from the Microsoft Store on Windows, the Store updates it. stagent on your own machine is started without going through the network.</li>
+      <li>It connects only to the SSH servers you specify, to GitHub when stagent is installed (releases of <code>github.com/obutora/stagent</code>), to GitHub to check for and download updates (releases of <code>github.com/obutora/sshterm-desktop</code>; on Mac, on Windows when installed with the installer from this site, and on Linux when installed from the tar.gz; checked at launch and every 6 hours), while a license key is entered to this site for the list of refunded purchases (below), to Google or GitHub to sign in when linking a purchase (in your browser), and to the operator’s Worker to check your machines and trial (below). When installed from the Microsoft Store on Windows, the Store updates it. stagent on your own machine is started without going through the network.</li>
       <li>System notifications are shown by the app on your own machine. It writes nothing to stagent’s notification destinations (such as ntfy).</li>
       <li>The trial and the machines you may use are checked with the operator’s Worker (“SSH Term Desktop accounts and machines” below). License keys are checked with a public key built into the app. A key holds no email address.</li>
       <li>While a license key is entered, when the app starts and at least a day has passed since it last checked, it fetches the list of refunded purchases from <code>https://sshterm.iru-yo.com/api/license/revoked</code>, at most once a day and not while it keeps running. It sends neither the key nor an email address: it only downloads the list, checks its signature, and decides inside the app whether your key is on it. As with any web request, Cloudflare sees your IP address.</li>
@@ -212,6 +225,7 @@
     <h2>Changes</h2>
     <p>When this policy changes, the date at the top is updated and the change is listed here.</p>
     <ul>
+      <li>December 30, 2026: added what the policy left out, to match what the apps do: the start of a question and nicknames in notifications; the other connections of stagent (measuring limits with a private API, Antigravity CLI, Oh My Pi, <code>gh</code> and <code>git</code>); diagnostics of Google’s libraries on Android; asking Google Play and downloading Google Fonts at launch; and SSH Term Desktop for Linux checking GitHub for updates (correcting the entry of December 13, 2026)</li>
       <li>December 25, 2026: added the mobile app’s “Move to a New Phone” (sending directly between your two phones, encrypted, and scanning a QR code with the camera)</li>
       <li>December 14, 2026: for a day after buying SSH Term Desktop, the page you land on shows the email address the license key is sent to</li>
       <li>December 13, 2026: added SSH Term Desktop for Linux (it does not check GitHub for updates, and does not keep passwords in an OS credential store)</li>

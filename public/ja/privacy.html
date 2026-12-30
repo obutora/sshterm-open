@@ -20,9 +20,9 @@
   <h1>プライバシー<wbr>ポリシー</h1>
   <div class="lede">
     <p>SSH Term は、あなたのデータを運営者のサーバーに送りません。デスクトップ版だけは、ライセンスキーを作って届けるためと、使える機械と試用を確かめるために、下に書くものが運営者の Worker を通ります。Worker が保存するのは「デスクトップ版のアカウントと機械」に書くものだけです。</p>
-    <p>アクセス解析・広告・追跡・クラッシュレポートの SDK は入れていません。接続先の情報、パスワード、SSH 鍵は端末の中に暗号化して置きます。</p>
+    <p>アクセス解析・広告・追跡・クラッシュレポートの SDK は入れていません。ただし、Android 版に入っている Google の部品は、自分の診断を Google に送ることがあります（「スマホ版の通信先」に書きます）。接続先の情報、パスワード、SSH 鍵は端末の中に暗号化して置きます。</p>
     <p>アンケートには、アプリではなくこのサイトで答えます。あなたが答えたときだけ、「Web でアンケートに答えたとき」に書くものを運営者が受け取って残します。</p>
-    <p class="dates">制定日：2026年11月5日 · 改定日：2026年12月25日</p>
+    <p class="dates">制定日：2026年11月5日 · 改定日：2026年12月30日</p>
   </div>
 </div>
 <main>
@@ -63,8 +63,9 @@
     <ul>
       <li><strong>あなたが指定した SSH サーバー</strong>：入力した文字、ファイル、コマンドは、端末からそのサーバーに直接送ります。</li>
       <li><strong>あなたのもう 1 台のスマホ</strong>：「新しいスマホへ移行」をあなたが操作したときだけ、ホスト（パスワードを含む）、SSH 鍵、設定、コマンドの履歴などを、同じネットワーク（Wi-Fi など）の中で直接、エンドツーエンドで暗号化して送ります。運営者やほかのサーバーは通りません。送るには、あなたが登録した移行パスワードが要ります。アプリロックの PIN は送りません。</li>
-      <li><strong>Google Fonts</strong>（<code>fonts.gstatic.com</code>）：Google Fonts の書体を初めて使うときに、書体のファイルを取得します。このとき Google には IP アドレスなどの通信の情報が届き、<a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a>に従って扱われます。</li>
-      <li><strong>App Store・Google Play</strong>：応援（アプリ内課金）の商品の表示と購入、レビューの画面を開くときに使います。</li>
+      <li><strong>Google Fonts</strong>（<code>fonts.gstatic.com</code>）：Google Fonts の書体を初めて使うときに、書体のファイルを取得します。アプリの画面の書体も含むので、何も選ばなくても、最初に起動したときに取得します。このとき Google には IP アドレスなどの通信の情報が届き、<a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a>に従って扱われます。</li>
+      <li><strong>App Store・Google Play</strong>：応援（アプリ内課金）の商品の表示と購入、レビューの画面を開くときに使います。Android では、起動のときにも、終わっていない応援を片付けるために Google Play に問い合わせます。</li>
+      <li><strong>Google の部品の診断</strong>（Android だけ。<code>firebaselogging.googleapis.com</code>）：購入に使う Google Play Billing（起動のときにも動きます）と、QR コードを読む ML Kit は、部品の使われ方と性能、端末とアプリの情報を Google に送ることがあります。何をいつ送るかは Google の部品が決め、SSH Term に止める設定はありません。SSH Term がホスト・鍵・端末の中身を渡すことはありません。<a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a>に従って扱われます。</li>
       <li><strong>GitHub</strong>（<code>github.com/obutora/stagent</code> のリリース）：stagent を入れるときに、まずホストが取得します。ホストから取得できないときだけ、端末が取得して SFTP でホストに送ります。</li>
       <li><strong>このサイト</strong>（<code>sshterm.iru-yo.com</code>）：1 日に 1 回まで、<code>/polls/current.json</code> を読みます。受付中のアンケートの題、公開した結果、お知らせを書いた静的なファイルです。送るものはありません。ほかの Web の通信と同じく、Cloudflare には IP アドレスが届きます。設定 › アプリについて の「アンケートを表示」をオフにすると、取りに行きません。</li>
     </ul>
@@ -75,7 +76,8 @@
     <h2>通知<wbr>（stagent）</h2>
     <p>プッシュ通知やチャットへの通知は、端末ではなく、あなたのホストで動く stagent が送ります。送り先は、あなたが設定したものだけです：ntfy（既定のサーバーは <code>ntfy.sh</code>）、Slack、Discord、Telegram、汎用の webhook。</p>
     <ul>
-      <li>通知に入るのは、ホストの名前（接続プロファイルの名前）、タスク名、エージェント名、作業ディレクトリの名前、定期実行の名前、決まった文言（「承認待ち」など）と、承認待ちのときのツール名（例：<code>Bash</code>）です。端末の出力は入れません。</li>
+      <li>通知に入るのは、ホストの名前（接続プロファイルの名前）、タスク名、エージェント名、作業ディレクトリの名前、呼び名、定期実行の名前、決まった文言（「承認待ち」など）と、承認待ちのときのツール名（例：<code>Bash</code>）、エージェントが質問したときの質問の文の始め（200 バイトまで）です。端末の出力は入れません。</li>
+      <li>呼び名は、あなたが付けた名前か、エージェントへの最初の指示の 1 行目の始め（40 文字まで）です。最初の指示から付けるのは初めからオンで、アプリの「最初の指示から呼び名を付ける」でオフにできます。</li>
       <li>通知のリンクに入るホストとセッションの ID は、<code>https://sshterm.iru-yo.com/open#…</code> の <code>#</code> の後ろに入るので、このサイトのサーバーには届きません。</li>
       <li>通知の中身は、各サービスを通り、その履歴に残ります。扱いは各サービスの規約とプライバシーポリシーに従います。</li>
       <li>stagent は運営者のサーバーに何も送りません。更新の確認やテレメトリもありません。</li>
@@ -83,11 +85,22 @@
   </section>
 
   <section>
+    <h2>stagent の<wbr>ほかの<wbr>通信</h2>
+    <p>通知のほかに、あなたのホストで動く stagent がする通信と、stagent が走らせるほかのプログラムがする通信は、次のとおりです。運営者には届きません。</p>
+    <ul>
+      <li><strong>非公開 API での上限の枠の測定</strong>（<code>api.anthropic.com</code>・<code>chatgpt.com</code>）：初めはオフです。スマホ版の使用量の画面で Claude か Codex についてオンにしたときだけ、stagent が、そのエージェントのログインのトークンを、その提供元（Anthropic か OpenAI）に送って上限の枠を聞きます。聞くのは、アプリを前に出している間（15 分に 1 回まで）と、使用量の画面を開いたときです。</li>
+      <li><strong>Antigravity CLI と Oh My Pi に聞く上限の枠</strong>：ホストに入っていれば、アプリを前に出している間（15 分に 1 回まで）と、使用量の画面を開いたときに、stagent が <code>agy -p /usage</code> と <code>omp usage</code> を走らせます。通信するのはそのプログラムで、Antigravity CLI は Google に、Oh My Pi はログインしている提供元に問い合わせます。止める設定はありません。</li>
+      <li><strong><code>gh</code> と <code>git</code></strong>：Issue・PR・タスク・リレーの機能を使うとき、ホストにある <code>gh</code> と <code>git</code> を走らせます。通信するのはそのプログラムで、ホストにあるログインを使って、GitHub か、リポジトリが使っているサーバーとやり取りします。</li>
+    </ul>
+    <p>送ったものの扱いは、各社の規約とプライバシーポリシーに従います。Claude Code や Codex などのエージェント自身がする通信は、それぞれの提供元のポリシーに従います。</p>
+  </section>
+
+  <section>
     <h2>デスクトップ版</h2>
     <p>デスクトップ版が扱うデータは、手元のマシンの中に置きます。ライセンスと試用のために「デスクトップ版のアカウントと機械」に書くものを除き、運営者には届きません。</p>
     <ul>
       <li>接続先は <code>~/.ssh/config</code> から読むだけで、書き換えません。<code>~/.ssh</code> の known_hosts も読むだけで、新しく信じたホストの鍵はアプリの中に置きます。パスワードは、Mac と Windows では OS の保管庫に置きます。Linux 版は OS の保管庫に置きません。SSH 鍵はアプリの中に持たず、<code>~/.ssh</code> と ssh-agent のものを使います。</li>
-      <li>通信するのは、あなたが指定した SSH サーバー、stagent を入れるときの GitHub（<code>github.com/obutora/stagent</code> のリリース）、更新を確かめて取得するときの GitHub（<code>github.com/obutora/sshterm-desktop</code> のリリース。Mac と、Windows でこのサイトのインストーラーから入れたとき）、ライセンスキーを入れているときに返金した購入の一覧を取るこのサイト（下に書きます）、購入を結ぶときの Google か GitHub へのログイン（ブラウザで開きます）、機械と試用を確かめる運営者の Worker（下に書きます）だけです。Microsoft Store から入れた Windows 版の更新は Microsoft Store が行います。手元のマシンの stagent は、ネットワークを通さずに起こします。</li>
+      <li>通信するのは、あなたが指定した SSH サーバー、stagent を入れるときの GitHub（<code>github.com/obutora/stagent</code> のリリース）、更新を確かめて取得するときの GitHub（<code>github.com/obutora/sshterm-desktop</code> のリリース。Mac と、Windows でこのサイトのインストーラーから入れたときと、Linux で tar.gz から入れたとき。起動のときと 6 時間ごとに確かめます）、ライセンスキーを入れているときに返金した購入の一覧を取るこのサイト（下に書きます）、購入を結ぶときの Google か GitHub へのログイン（ブラウザで開きます）、機械と試用を確かめる運営者の Worker（下に書きます）だけです。Microsoft Store から入れた Windows 版の更新は Microsoft Store が行います。手元のマシンの stagent は、ネットワークを通さずに起こします。</li>
       <li>OS の通知は、アプリが手元のマシンで出します。stagent の通知の送り先（ntfy など）には何も書きません。</li>
       <li>試用の期間と使える機械は、運営者の Worker で確かめます（下の「デスクトップ版のアカウントと機械」）。ライセンスキーはアプリに埋め込んだ公開鍵で確かめます。キーにメールアドレスは入りません。</li>
       <li>ライセンスキーを入れているときは、起動したときに、前に確かめてから 1 日以上たっていれば、<code>https://sshterm.iru-yo.com/api/license/revoked</code> から返金した購入の一覧を取ります。取るのは最大で 1 日 1 回で、動いている間に繰り返し取ることはありません。キーもメールアドレスも送りません。一覧を取ってきて署名を確かめ、あなたのキーがそこにあるかはアプリの中で判定します。ほかの Web の通信と同じく、Cloudflare にはあなたの IP アドレスが届きます。</li>
@@ -211,6 +224,7 @@
     <h2>変更の<wbr>履歴</h2>
     <p>このポリシーを変えたときは、ページの上の日付を更新し、ここに書きます。</p>
     <ul>
+      <li>2026年12月30日：実際の動きに合わせて、書いていなかったことを足した。通知に入る質問の文の始めと呼び名、stagent のほかの通信（非公開 API での上限の枠の測定、Antigravity CLI・Oh My Pi・<code>gh</code>・<code>git</code>）、Android の Google の部品の診断、起動のときの Google Play への問い合わせと Google Fonts の取得、Linux のデスクトップ版が更新を GitHub に確かめること（2026年12月13日の記載を改める）</li>
       <li>2026年12月25日：スマホ版の「新しいスマホへ移行」（2 台のスマホの間で直接、暗号化して送ること、カメラで QR コードを読むこと）を足した</li>
       <li>2026年12月14日：デスクトップ版を買ってから 1 日のあいだ、購入が終わったページにライセンスキーを送るメールアドレスを出すようにした</li>
       <li>2026年12月13日：Linux のデスクトップ版を足した（更新を GitHub に確かめに行かず、パスワードを OS の保管庫に置かない）</li>
