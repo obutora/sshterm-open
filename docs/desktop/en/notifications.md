@@ -34,13 +34,15 @@ An agent that finished and that you haven't opened yet has a bold name and a dot
 
 A small window that shows only the agents that need you, one at a time, so you can answer right there. It works with the main window closed.
 
-![The quick answer window with an approval, its options and the reply field](/desktop/img/docs/quick-answer-window-en.webp "520x480")
+![The quick answer window with the box “Facts from stagent”, the options and the reply field](/desktop/img/docs/quick-answer-window-en.webp "520x560")
 
 1. Press `Ctrl+Cmd+Option+A` (`Ctrl+Alt+Shift+A` on Windows and Linux). It opens from any app. Press it again to close the window.
 2. Choose an option, or type a reply and send it. `Cmd` + number (`Ctrl` + number on Windows and Linux) picks an option too.
 3. After you answer, the next agent appears. When none are left, the window closes and you are back in the app you were using.
 
 “Open the quick answer window” is in the command palette too. While an agent needs you, it is also in the menu of the icon in the menu bar (Mac) or notification area (Windows).
+
+For an approval, the box at the top shows the command or the files to change, and where. [Check before you approve](chat#approval-facts) explains it.
 
 Approvals come first, then whoever has waited longest. If others are waiting, “›” puts one off. “Open in full” goes to that session in the main window. `Esc` or a click outside closes the window, and whatever you haven't answered stays. Showing an agent here does not mark it as read.
 

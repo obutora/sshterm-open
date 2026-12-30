@@ -28,6 +28,8 @@ An agent that does anything without asking has an orange “⚠ Anything” on i
 
 Click the mark to see how SSH Term knows and how to go back in that agent. Point at a tab to see “What it may do” for any agent.
 
+Right-click a row, a tab or the heading of an agent without the mark and choose “What it may do: …” to see how SSH Term knows, or why it cannot tell.
+
 - The option it was started with is read by stagent. A switch made after the start is not seen.
 - The mode the agent reported is not verified by stagent. Commands the agent runs can send the same report.
 - When you switch modes with `Shift+Tab` in Claude Code, the mark changes the next time you send a prompt or a turn ends.
@@ -78,9 +80,10 @@ Turn on “Name sessions from their first prompt” on the host page to use the 
 - Remove [worktree](tasks#worktrees)…
 - [Mute](notifications#mute), or mark as unread
 - [Command for your terminal…](#open-elsewhere): copy a command that opens it in your own terminal
+- [What it may do: …](#anything): see what it does without asking, and how SSH Term knows
 - End and close…: end the agent and take it off the list
 
-![The right-click menu of an agent's row: nickname, color, mute, relay, command for your terminal, worktree and end](/desktop/img/docs/agents-menu-en.webp "300x395")
+![The right-click menu of an agent's row: nickname, color, mute, relay, command for your terminal, what it may do, worktree and end](/desktop/img/docs/agents-menu-en.webp "300x422")
 
 To carry on with an ended agent, choose “Continue this conversation” from its right-click menu. It leaves the list after 10 minutes; after that, use [Past conversations](chat#past) on the host page.
 
@@ -105,7 +108,7 @@ For a remote host you get one form to type on the host, and an `ssh -t …` form
 <!-- digest -->
 - The left side lists agents of all hosts under Needs you (approval or input, on top), Working and Done. By host (default), or by status across all hosts. “Answer” opens a row that needs you.
 - Supported: Claude Code, Codex, Copilot CLI, Antigravity CLI, Pi, Oh My Pi. For a missing agent, “Not shown here” on the host page gives the reason.
-- An agent that does anything without asking has “⚠ Anything” on its row and in the pane's header (only ⚠ on its tab). Click it for how it is known and how to go back. No mark does not mean safe: for some agents SSH Term cannot tell. The app cannot change it.
+- An agent that does anything without asking has “⚠ Anything” on its row and in the pane's header (only ⚠ on its tab). Click it for how it is known and how to go back. For agents without the mark, right-click and choose “What it may do: …”. No mark does not mean safe: for some agents SSH Term cannot tell. The app cannot change it.
 - Blocks view: host = board, agent = pillar, height = time since it was started (1 block = 10 min), color on top = how long it has waited.
 - Groups: drop a row onto the middle of another. They span hosts, nest, and hold terminals. Shared with your other PCs and the phone app on the same hosts.
 - Nicknames (up to 40 characters) are stored on the host and show on the phone; they can come from the first prompt. Colors stay on this PC.
