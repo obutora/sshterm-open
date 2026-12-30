@@ -234,8 +234,10 @@ majority of developers running Claude Code, Codex, and other coding agents
 (whether standalone on Mac or alongside the mobile app): monitor local and
 remote agents in one window with OS approval notifications, chat view, split
 terminal panes, built-in local/SFTP filer, and seamless phone-to-Mac session
-continuity via stagent on the host. The page walks through a hero with a
-Mac+phone visual, 4-pillar overview, 5 problem->benefit reasons with CSS
+continuity via stagent on the host. The page walks through a hero (the
+headline "Delete the app. Your agents keep running.", why it holds, the terms
+it holds under, a diagram, that stagent is MIT and the app is closed source,
+then a Mac+phone visual), 4-pillar overview, 5 problem->benefit reasons with CSS
 diagrams, mid-page CTA, 4 Before/After use cases, a 3-column feature list,
 5-step onboarding flow, price & risk-free guarantees (¥1,500 / $9.99
 one-time, 14-day trial, 14-day refunds, one purchase for up to 5 of the
