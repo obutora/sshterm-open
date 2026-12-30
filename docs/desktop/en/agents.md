@@ -83,7 +83,7 @@ Turn on “Name sessions from their first prompt” on the host page to use the 
 - [What it may do: …](#anything): see what it does without asking, and how SSH Term knows
 - End and close…: end the agent and take it off the list
 
-![The right-click menu of an agent's row: nickname, color, mute, relay, command for your terminal, what it may do, worktree and end](/desktop/img/docs/agents-menu-en.webp "300x422")
+![The right-click menu of an agent's row: nickname, color, mute, relay, command for your terminal, what it may do, worktree and end](/desktop/img/docs/agents-menu-en.webp "376x422")
 
 To carry on with an ended agent, choose “Continue this conversation” from its right-click menu. It leaves the list after 10 minutes; after that, use [Past conversations](chat#past) on the host page.
 
