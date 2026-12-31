@@ -4,7 +4,6 @@
 // One theme that breaks a rule fails the whole build, so nothing is published.
 // The pages load only the site's own JS, CSS and SVG, and its icon.
 
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -15,6 +14,7 @@ import {
 } from '../public/theme-format.js';
 import { SAMPLE, basedOnText } from '../public/theme.js';
 import { STRINGS } from '../public/themes/gallery.js';
+import { git } from './git.js';
 import { Html, escapeHtml, html } from './html.js';
 
 export const SITE = 'https://sshterm.iru-yo.com';
@@ -113,19 +113,6 @@ export class GalleryError extends Error {
 }
 
 // ── sshterm-themes ──────────────────────────────────────────────────────────
-
-function git(cwd, args) {
-  try {
-    return execFileSync('git', args, {
-      cwd,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
-      stdio: ['ignore', 'pipe', 'pipe'],
-      maxBuffer: 64 << 20,
-    });
-  } catch (e) {
-    throw new Error(`git ${args.join(' ')} failed: ${e.stderr?.toString().trim() || e.message}`);
-  }
-}
 
 /**
  * The files under themes/ at [ref] of the clone in [dir]: [{path, file,

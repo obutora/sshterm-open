@@ -492,8 +492,12 @@ function check(docs, publicDir) {
   }
 }
 
-/** The guides as {path under public/: content}. */
-export function docsFiles({ source = SOURCE, publicDir }) {
+/**
+ * The guides as {path under public/: content}. [dates] (changeDates(), by path
+ * from the repository's root) gives the sitemaps' <lastmod>; a page not yet
+ * committed has none.
+ */
+export function docsFiles({ source = SOURCE, publicDir, dates = new Map() }) {
   const files = new Map();
   for (const app of Object.keys(GUIDES)) {
     const urls = [];
@@ -504,14 +508,15 @@ export function docsFiles({ source = SOURCE, publicDir }) {
       for (const doc of docs) {
         files.set(`${docsUrl(doc).slice(1)}.html`, String(pageHtml(doc, docs)));
         files.set(digestUrl(doc).slice(1), doc.page === 'index' ? allDigests(docs) : digestText(doc));
-        urls.push(SITE + docsUrl(doc));
+        const date = dates.get(`docs/${app}/${lang}/${doc.page}.md`);
+        urls.push(`  <url><loc>${SITE}${docsUrl(doc)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>\n`);
       }
       const unknown = readdirSync(join(source, app, lang)).filter((f) => !docs.some((d) => `${d.page}.md` === f));
       if (unknown.length) throw new Error(`docs: ${app}/${lang}/${unknown[0]} is not in GUIDES (build/docs.js)`);
     }
     files.set(`${app}/docs/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc></url>\n`).join('')}</urlset>
+${urls.join('')}</urlset>
 `);
   }
   return files;
