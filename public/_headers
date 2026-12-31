@@ -23,6 +23,12 @@
 /ja/desktop
   ! X-Robots-Tag
 
+/ko/desktop
+  ! X-Robots-Tag
+
+/zh-tw/desktop
+  ! X-Robots-Tag
+
 /desktop/img/*
   ! X-Robots-Tag
 
