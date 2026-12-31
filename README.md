@@ -372,6 +372,9 @@ foot (`invite` in `GUIDES`). The mobile app's sales page is another site
   written by hand.
 - The pages are for search engines (`/<desktop|mobile>/docs/sitemap.xml`); the
   digest files are `noindex`, since they repeat the pages.
+- A page's `<lastmod>` in the sitemap is when its source last changed on `main`
+  (`build/dates.js`; a PR counts from its merge). On Pages the build dates the
+  sales pages in `public/sitemap.xml` the same way; do not write dates there.
 
 ## The purchase-complete page
 
