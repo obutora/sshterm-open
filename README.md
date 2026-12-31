@@ -228,8 +228,9 @@ policy link to it from their foot.
 
 ## The SSH Term Desktop sales page
 
-`https://sshterm.iru-yo.com/desktop` (English) and `/ja/desktop` (Japanese)
-sell SSH Term Desktop, the Mac, Windows and Linux app. They speak to the broad
+`https://sshterm.iru-yo.com/desktop` (English), `/ja/desktop` (Japanese),
+`/ko/desktop` (Korean) and `/zh-tw/desktop` (Traditional Chinese) sell
+SSH Term Desktop, the Mac, Windows and Linux app. They speak to the broad
 majority of developers running Claude Code, Codex, and other coding agents
 (whether standalone on Mac or alongside the mobile app): monitor local and
 remote agents in one window with OS approval notifications, chat view, split
@@ -259,13 +260,23 @@ headings, buttons and case labels break only at spaces, punctuation and the
 Chrome-only), so a new or reworded heading needs its own `<wbr>`s, and
 `&nbsp;` keeps a number with its counter (`14&nbsp;日間`).
 
-The two pages are for search engines, like the theme gallery: `_headers`
-removes `X-Robots-Tag: noindex` from `/desktop`, `/ja/desktop` and their
-images (`/desktop/img/*`), `public/sitemap.xml` lists the two and
+The Korean and Traditional Chinese pages follow the Japanese one section by
+section: change all four together. The guides, terms, contact, purchase-complete
+and resend pages are only in English and Japanese, so these two pages link to
+the English ones and say so, and they buy with the English Payment Link ($9.99)
+and the checkout in their language (`?locale=ko` / `?locale=zh-TW`). Their Mac
+screens and those of the 3D view come from `desktop/scripts/docs-shots.sh`
+(scenes `3d-view`, `sales` and `sales-filer` with
+`DOCS_SHOTS_LANGS=ko,zh-Hant`) in obutora/agent-orchestra, the phone ones from
+`tool/store_shots` there.
+
+The four pages are for search engines, like the theme gallery: `_headers`
+removes `X-Robots-Tag: noindex` from them and their images
+(`/desktop/img/*`), `public/sitemap.xml` lists them and
 `robots.txt` points to it. Each names itself as `canonical` (so a link with
-`?utm_…` counts for the page), both languages and `x-default` (English) as
+`?utm_…` counts for the page), every language and `x-default` (English) as
 `hreflang` alternates, and has `og:` and `twitter:` tags for link previews:
-the card image is `desktop/img/og-en.jpg` / `og-ja.jpg` (1200×630, the hero's
+the card image is `desktop/img/og-<en|ja|ko|zh-Hant>.jpg` (1200×630, the hero's
 `mac-chat-*.webp` on the page's ground `#111318`; make them again when that
 screen changes). The meta description says what the app is, for Mac,
 Windows and Linux, and the price, within about 160 characters (English) or 130
@@ -275,7 +286,7 @@ the page's own URL, description and card image, the three downloads and the
 price shown on the page ($9.99 / ¥1,500); change it with the page. The pages
 for mobile users (`/desktop/from-mobile`), the purchase-complete and the
 resend pages stay `noindex`. `public/_redirects` sends the bare host to the
-sales page (`/` to `/desktop`, `/ja` and `/ja/` to `/ja/desktop`, all 302),
+sales page (`/` to `/desktop`, `/ja` and `/ja/` to `/ja/desktop`, `/ko` and `/zh-tw` likewise, all 302),
 which answered 404 before.
 
 Every "Try it free" / 無料で試す button is the Mac download,
@@ -293,7 +304,7 @@ what the Linux version lacks (OS notifications, a tray icon, launch at login,
 keeping passwords in an OS keychain); the purchase-complete page tells Linux
 users to paste the key, since `sshterm-desktop://` does not open there.
 The license key covers both. "Buy" is the live Managed Payments Payment Link for the
-page's language (`?locale=en` / `?locale=ja`); it comes back to
+page's language (`?locale=en` / `?locale=ja`; the Korean and Traditional Chinese pages use the English one); it comes back to
 `/desktop/purchased` or `/ja/desktop/purchased` with the Checkout Session's id
 (`workers/license` in obutora/agent-orchestra makes the key from it).
 

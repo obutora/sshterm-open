@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sshterm.iru-yo.com/desktop</loc></url>
   <url><loc>https://sshterm.iru-yo.com/ja/desktop</loc></url>
+  <url><loc>https://sshterm.iru-yo.com/ko/desktop</loc></url>
+  <url><loc>https://sshterm.iru-yo.com/zh-tw/desktop</loc></url>
 </urlset>

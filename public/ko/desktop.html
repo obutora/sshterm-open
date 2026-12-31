@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SSH Term Desktop | Claude Code·Codex를 한 화면에서 지켜보기 (Mac·Windows·Linux)</title>
+<meta name="description" content="Mac·Windows·Linux에서 내 PC와 원격 서버의 Claude Code·Codex를 한 화면으로 지켜보는 앱입니다. 승인이 필요하면 알림으로 알려 주고, 스마트폰에서 시작한 세션도 그대로 열 수 있습니다. 14일 무료, 계속 쓰려면 한 번만 $9.99.">
+<link rel="canonical" href="https://sshterm.iru-yo.com/ko/desktop">
+<link rel="alternate" hreflang="en" href="https://sshterm.iru-yo.com/desktop">
+<link rel="alternate" hreflang="ja" href="https://sshterm.iru-yo.com/ja/desktop">
+<link rel="alternate" hreflang="ko" href="https://sshterm.iru-yo.com/ko/desktop">
+<link rel="alternate" hreflang="zh-Hant" href="https://sshterm.iru-yo.com/zh-tw/desktop">
+<link rel="alternate" hreflang="x-default" href="https://sshterm.iru-yo.com/desktop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sshterm.iru-yo.com/ko/desktop">
+<meta property="og:site_name" content="SSH Term">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="SSH Term Desktop | Claude Code·Codex를 한 화면에서 지켜보기 (Mac·Windows·Linux)">
+<meta property="og:description" content="Mac·Windows·Linux에서 내 PC와 원격 서버의 Claude Code·Codex를 한 화면으로 지켜보는 앱입니다. 승인이 필요하면 알림으로 알려 주고, 스마트폰에서 시작한 세션도 그대로 열 수 있습니다. 14일 무료, 계속 쓰려면 한 번만 $9.99.">
+<meta property="og:image" content="https://sshterm.iru-yo.com/desktop/img/og-ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSH Term Desktop 화면. 왼쪽은 상태별 에이전트 목록, 오른쪽은 Claude Code의 채팅 보기">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SSH Term Desktop",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 13 이상, Windows 11, Linux(x86_64, glibc 2.39 이상)",
+  "description": "Mac·Windows·Linux에서 내 PC와 원격 서버의 Claude Code·Codex를 한 화면으로 지켜보는 앱입니다. 승인이 필요하면 알림으로 알려 주고, 스마트폰에서 시작한 세션도 그대로 열 수 있습니다. 14일 무료, 계속 쓰려면 한 번만 $9.99.",
+  "url": "https://sshterm.iru-yo.com/ko/desktop",
+  "image": "https://sshterm.iru-yo.com/desktop/img/og-ko.jpg",
+  "downloadUrl": [
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz"
+  ],
+  "offers": { "@type": "Offer", "price": "9.99", "priceCurrency": "USD" }
+}
+</script>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/sales.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/ko/desktop"><img src="/desktop/img/app-icon.png" alt="" width="30" height="30">SSH Term Desktop</a>
+    <nav aria-label="페이지 안 이동">
+      <a class="nav-link" href="#what">특징</a>
+      <a class="nav-link" href="#reasons">5가지 이유</a>
+      <a class="nav-link" href="#scenes">활용 장면</a>
+      <a class="nav-link" href="#features">기능</a>
+      <a class="nav-link" href="#flow">시작하기</a>
+      <a class="nav-link" href="#price">가격</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-docs" href="/desktop/docs">사용법(영어)</a>
+      <details class="nav-lang">
+        <summary aria-label="언어: 한국어">한국어</summary>
+        <div>
+          <a href="/desktop" hreflang="en" lang="en">English</a>
+          <a href="/ja/desktop" hreflang="ja" lang="ja">日本語</a>
+          <a href="/zh-tw/desktop" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <a class="btn btn-sm" href="#price">14일 무료</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>기다리는 에이전트를 한눈에.<br><span>PC에서도 폰에서도 답장.</span></h1>
+        <p class="lead">내 PC와 서버에서 도는 Claude Code와 Codex를 한 창에 모읍니다. 승인을 기다리는 세션이 맨 위에 오고, 스마트폰에서 시작한 세션에도 그대로 답할 수 있습니다.</p>
+      </div>
+
+      <script type="module" src="/desktop/demo.js"></script>
+      <fieldset class="tour">
+        <legend>조작과 화면 살펴보기</legend>
+        <input type="radio" name="view" id="view-0"><label for="view-0">승인 필요</label>
+        <input type="radio" name="view" id="view-1" checked><label for="view-1">답장</label>
+        <input type="radio" name="view" id="view-2"><label for="view-2">변경 확인</label>
+        <div class="wall">
+          <section class="sandbox" aria-label="승인 조작 데모" hidden>
+            <p>조작 데모 · 실제 서버에는 연결하지 않습니다</p>
+            <div class="console">
+              <div class="session-rail">
+                <b>SSH Term Desktop</b>
+                <div class="current">build-linux <span role="status"></span></div>
+                <div>web-app <span>실행 중</span></div>
+                <div>infra <span>완료</span></div>
+              </div>
+              <div class="conversation">
+                <div class="prompt">dev@build-linux <span>~/payment</span></div>
+                <p>API 응답에 4초가 걸려 3초에서 타임아웃되었습니다. 대기 시간을 바꿀까요?</p>
+                <div class="patch">
+                  <b>src/payment/api.ts</b>
+                  <code>− const timeout = 3000;</code>
+                  <code>+ const timeout = <span>5000</span>;</code>
+                </div>
+                <div class="decision">
+                  <label>대기 시간 <select><option value="2000">2초</option><option value="4000">4초</option><option value="5000" selected>5초</option><option value="10000">10초</option></select></label>
+                  <button class="approve">승인하고 테스트</button>
+                  <button class="deny">거부</button>
+                </div>
+                <div class="outcome" hidden>
+                  <p class="reply"></p>
+                  <p class="result" role="status"></p>
+                  <button class="again">다시 해 보기</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <a class="preview requests" href="/desktop/img/mac-list-ko.webp"><img src="/desktop/img/mac-list-ko.webp" width="636" height="468" alt="승인이 필요한 세션이 맨 위에 오는 목록 확대"></a>
+          <a class="preview edits" href="/desktop/img/mac-filer-ko.webp"><img src="/desktop/img/mac-filer-ko.webp" width="1284" height="544" alt="SFTP로 연 api.ts 확대"></a>
+        <div class="devices" role="img" aria-label="Mac의 SSH Term Desktop과 스마트폰의 SSH Term에서 같은 Claude Code 세션을 연 화면">
+          <div class="device-mac">
+            <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
+            <div class="mac">
+              <picture>
+                <source media="(max-width: 899px)" srcset="/desktop/img/mac-chat-pane-ko.webp" width="1284" height="1200">
+                <img src="/desktop/img/mac-chat-ko.webp" width="1440" height="900" alt="">
+              </picture>
+            </div>
+          </div>
+          <p class="same same-live" aria-hidden="true"><i></i>같은 세션</p>
+          <div class="device-phone">
+            <p class="device-label"><b>모바일 앱</b> · SSH Term</p>
+            <div class="phone">
+              <img src="/desktop/img/phone-claude-ko.webp" width="585" height="1266" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      </fieldset>
+      <p class="shot-note">실제 앱 화면(데이터는 예시)</p>
+      <div class="hero-copy">
+        <p class="cta-kicker">가입·카드 불필요 · 14일 동안 모든 기능 무료 · 자동 결제 없음</p>
+        <div class="cta cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>Mac에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>Windows에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>Linux에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="#price">가격과 환불</a>
+        </div>
+        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64(<a href="#linux">설치 방법</a>) · 모바일 앱 없이도 사용 가능 · 계속 쓰려면 한 번만 <b>$9.99</b>(월 0원)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>SSH Term Desktop이란? <span class="soft">여러 AI와 터미널을 지켜보고, 답하고, 확인하는 전용 클라이언트.</span></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-wide">
+          <div class="tile-text">
+            <p class="tile-num">01 지켜보기</p>
+            <h3>모든 호스트를 한 화면에. <span class="soft">확인이 필요한 에이전트가 항상 맨 위에.</span></h3>
+            <p class="tile-foot">내 PC는 SSH 불필요 · 원격은 SSH</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-list-ko.webp" width="636" height="468" alt="SSH Term Desktop의 목록. 상태별로 나뉘고, 승인이 필요한 에이전트가 맨 위에 있다" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">02 바로 답하기</p>
+            <h3>알림으로 알고, 채팅으로 답한다. <span class="soft">창을 닫아도 알림이 옵니다. 슬래시 명령 자동 완성 지원.</span></h3>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-chat-pane-ko.webp" width="1284" height="1200" alt="SSH Term Desktop의 채팅 보기. Claude Code가 결제 API 테스트를 고치고 있다" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">03 확인하기</p>
+            <h3>창 분할과 내장 파일러. <span class="soft">AI가 쓴 코드를 SFTP로 바로 편집.</span></h3>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-filer-ko.webp" width="1284" height="544" alt="내장 파일러에서 SFTP로 src/payment/api.ts를 연 화면" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile tile-tall">
+          <div class="tile-text">
+            <p class="tile-num">04 이어 가기</p>
+            <h3>밖에서는 스마트폰, 자리에서는 PC. <span class="soft">호스트에서 계속 돌아서, 앱을 닫아도 멈추지 않습니다.</span></h3>
+            <p class="tile-foot">모바일 앱 없이도 사용 가능 · <a href="https://iru-yo.com/ko/ssh-term/">모바일 앱 보기</a></p>
+          </div>
+          <figure class="tile-media tile-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-list-ko-still.webp">
+              <img src="/desktop/img/phone-list-ko.webp" width="585" height="1266" alt="모바일 앱 SSH Term의 연결 목록에서 호스트별 에이전트 목록으로 바뀌고, 하나가 승인을 기다린다" loading="lazy">
+            </picture>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3D 화면으로 <wbr>세션 사이를 <wbr>빠르게 이동. <span class="soft">연 에이전트와 터미널을 깊이가 있는 공간에 늘어놓고, 전체를 본 다음 하나를 정면에 열 수 있습니다.</span></h2>
+      </div>
+
+      <div class="bento space-tiles">
+        <article class="tile tile-full">
+          <div class="tile-text">
+            <p class="tile-num">01 둘러보기</p>
+            <h3>기다리는 에이전트를 늘어놓은 채로 찾는다. <span class="soft">확인이 필요한 판은 테두리에 색이 들어옵니다. 누르면 정면에 열립니다.</span></h3>
+            <p class="tile-foot">← → 옆 스택 · ↑ ↓ 겹친 탭 · <a href="/desktop/docs/3d-view">3D 화면 사용법(영어)</a></p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-overview-ko.webp" width="1600" height="1000" alt="SSH Term Desktop의 3D 화면. 바닥에 스택이 늘어서 있고, 앞쪽 터미널 뒤로 다른 탭이 겹쳐 있다" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">02 전체 보기</p>
+            <h3>F3으로 전부 한 번에. <span class="soft">터미널에 입력하는 중에도 쓸 수 있습니다.</span></h3>
+            <p class="tile-foot">오므리거나 Ctrl+스크롤로 확대·축소</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-all-ko.webp" width="1600" height="1000" alt="「전체 보기」를 누른 3D 화면. 스택 8개가 두 줄로 늘어서 있다" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">03 나란히 보기</p>
+            <h3>대화 두 개를 정면에 나란히. <span class="soft">한쪽을 보면서 다른 쪽에 답할 수 있습니다.</span></h3>
+            <p class="tile-foot">Cmd+Shift+B(Windows·Linux는 Ctrl+Shift+B)</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-pair-ko.webp" width="1600" height="1000" alt="3D 화면에서 스택 두 개를 나란히 놓고, 좌우에 서로 다른 에이전트의 대화를 열었다" loading="lazy">
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reasons">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>개발이 <wbr>멈추지 않는 <span class="soft">5가지 이유.</span></h2>
+        <div class="five-jumps" aria-label="5가지 이유로 이동">
+          <a href="#reason-01">01</a>
+          <a href="#reason-02">02</a>
+          <a href="#reason-03">03</a>
+          <a href="#reason-04">04</a>
+          <a href="#reason-05">05</a>
+        </div>
+      </div>
+
+      <div class="reasons">
+        <article class="reason" id="reason-01">
+          <div>
+            <p class="reason-no">01</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">흔한 고민</span>
+              <p>터미널을 여러 개 열어 두면 승인을 기다리는 것을 알아채지 못한다</p>
+            </div>
+            <p class="reason-so">↓ 그래서</p>
+            <h3 class="reason-gain">확인이 필요한 AI만 맨 위에 모이고, <b>OS 알림으로 바로 안다</b></h3>
+            <p class="reason-body">승인 필요·입력 대기를 여러 호스트에 걸쳐 정리합니다. 다른 앱을 쓰는 중에도 알림이 오고, 사용량 한도도 화면 아래에서 바로 보입니다.</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="OS 알림이 오고, 승인이 필요한 에이전트가 맨 위에서 강조되며, Claude 5시간 한도 막대가 표시되는 데모">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>agent_monitor</span></div>
+              <div class="demo-body">
+                <div class="d1-toast"><span class="d1-badge">OS 알림</span><span>mac-studio / web-app 승인 필요</span></div>
+                <div class="d1-rows">
+                  <div class="d1-row is-alert"><span class="dot wait"></span><span>web-app(mac-studio)</span><small class="wait">승인 필요 2분</small></div>
+                  <div class="d1-row"><span class="dot run"></span><span>mobile(로컬 머신)</span><small class="run">작업 중</small></div>
+                  <div class="d1-row"><span class="dot"></span><span>infra(build-linux)</span><small>완료</small></div>
+                </div>
+                <div class="d1-meter">
+                  <span>Claude 5h</span>
+                  <span class="d1-bar"><i></i></span>
+                  <span>42%</span>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">동작 예시</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-02">
+          <div>
+            <p class="reason-no">02</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">흔한 고민</span>
+              <p>긴 로그에서 확인할 곳을 찾고, 다른 편집기로 다시 여는 것이 번거롭다</p>
+            </div>
+            <p class="reason-so">↓ 그래서</p>
+            <h3 class="reason-gain"><b>채팅</b>에서 바로 승인, <b>내장 파일러</b>에서 바로 확인</h3>
+            <p class="reason-body">답장과 승인은 채팅 보기에서. 터미널에 나온 경로도 내 PC든 SFTP든 내장 편집기로 바로 엽니다.</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="왼쪽 채팅 보기에서 승인 버튼을 누르고, 오른쪽 내장 파일러에 api.ts의 변경된 줄이 열리는 데모">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>chat + sftp_filer</span></div>
+              <div class="demo-body">
+                <div class="d2-split">
+                  <div class="d2-pane">
+                    <p class="d2-hd">채팅 보기</p>
+                    <p class="d2-bubble">npm test -- payment를 실행할까요?</p>
+                    <div class="d2-actions">
+                      <span class="d2-key">1. 승인</span>
+                      <span class="d2-key-sub">2. 거부</span>
+                    </div>
+                    <p class="d2-status">✓ 승인됨 · 실행 중</p>
+                  </div>
+                  <div class="d2-pane">
+                    <p class="d2-hd">내장 파일러(SFTP)</p>
+                    <ul class="d2-tree">
+                      <li>▾ src/payment/</li>
+                      <li class="is-cur">  api.ts</li>
+                      <li>  webhook.ts</li>
+                    </ul>
+                    <p class="d2-code">+ export function verify()</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">동작 예시</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-03">
+          <div>
+            <p class="reason-no">03</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">흔한 고민</span>
+              <p>자리를 뜨거나 앱을 닫을 때마다 작업 흐름이 끊긴다</p>
+            </div>
+            <p class="reason-so">↓ 그래서</p>
+            <h3 class="reason-gain">호스트에서 돌기 때문에 <b>스마트폰과 PC에서 같은 작업을 이어 간다</b></h3>
+            <p class="reason-body">에이전트와 유지 셸은 호스트(stagent)에서 계속 돕니다. 밖에서 스마트폰으로 맡긴 일을 자리에서 그대로 엽니다.</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="모바일 앱과 데스크톱 앱이 호스트에서 도는 stagent에 SSH로 동시에 연결해 같은 세션을 주고받는 그림">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>session_bridge</span></div>
+              <div class="demo-body">
+                <div class="d3-bridge">
+                  <div class="d3-node">
+                    <p class="d3-k">밖에서</p>
+                    <p class="d3-v">모바일 앱</p>
+                  </div>
+                  <div class="d3-wire d3-wire-l"><span>SSH</span><i></i></div>
+                  <div class="d3-node d3-node-host">
+                    <p class="d3-k">호스트 · mac-studio</p>
+                    <p class="d3-v">stagent 실행 중</p>
+                    <ul>
+                      <li><span class="dot wait"></span>web-app claude</li>
+                      <li><span class="dot run"></span>mobile codex</li>
+                      <li><span class="dot"></span>유지 셸</li>
+                    </ul>
+                  </div>
+                  <div class="d3-wire d3-wire-r"><span>SSH</span><i></i></div>
+                  <div class="d3-node">
+                    <p class="d3-k">자리에서</p>
+                    <p class="d3-v">Desktop</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">내 PC는 SSH 없이 바로 연결</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-04">
+          <div>
+            <p class="reason-no">04</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">흔한 고민</span>
+              <p>업무 코드나 SSH 키를 외부 클라우드에 맡기고 싶지 않다</p>
+            </div>
+            <p class="reason-so">↓ 그래서</p>
+            <h3 class="reason-gain"><b>클라우드 중계 없음·SSH 직접 연결</b>이라 업무에도 안심</h3>
+            <p class="reason-body">지나가는 길은 표준 SSH뿐입니다. 비밀번호는 OS 보관함에 저장하고(Mac·Windows), 이메일 주소도 외부로 보내지 않습니다.</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="외부 클라우드를 거치는 도구와 달리, SSH Term Desktop은 PC에서 호스트로 SSH로 직접 연결하는 그림">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>direct_ssh</span></div>
+              <div class="demo-body">
+                <div class="d4-routes">
+                  <div class="d4-route is-dim">
+                    <div class="d4-head"><span>클라우드 중계 방식</span><span>외부 서버 경유</span></div>
+                    <div class="d4-path"><span>PC</span><span class="d4-line"></span><span class="d4-cloud">Cloud</span><span class="d4-line"></span><span>호스트</span></div>
+                  </div>
+                  <div class="d4-route is-direct">
+                    <div class="d4-head"><b>SSH Term Desktop</b><span>중계 없음</span></div>
+                    <div class="d4-path"><span>내 PC</span><span class="d4-line"></span><span>호스트</span></div>
+                  </div>
+                </div>
+                <div class="d4-pills">
+                  <span>SSH 직접 연결</span>
+                  <span>체험은 가입 불필요</span>
+                  <span>OS 보관함</span>
+                  <span>이메일 전송 없음</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-05">
+          <div>
+            <p class="reason-no">05</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">흔한 고민</span>
+              <p>AI 구독료만으로도 부담인데, 관리 앱까지 매달 내고 싶지 않다</p>
+            </div>
+            <p class="reason-so">↓ 그래서</p>
+            <h3 class="reason-gain">14일 무료, 계속 쓰려면 <b>한 번만 $9.99</b></h3>
+            <p class="reason-body">가입도 카드도 없이 모든 기능을 써 봅니다. 구독은 없고, 키 하나로 내 PC 5대까지 쓸 수 있습니다.</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="매달 쌓이는 구독형 도구와, 14일 무료 뒤 $9.99 한 번으로 끝나는 SSH Term Desktop의 비교">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>pricing_model</span></div>
+              <div class="demo-body">
+                <div class="d5-bars">
+                  <div class="d5-row">
+                    <div class="d5-top"><span>일반적인 구독형 도구</span><b>매달 계속 결제…</b></div>
+                    <div class="d5-track"><i class="d5-fill-sub"></i></div>
+                  </div>
+                  <div class="d5-row is-ours">
+                    <div class="d5-top"><span>SSH Term Desktop</span><b>14일 무료 → $9.99</b></div>
+                    <div class="d5-track"><i class="d5-fill-one"></i></div>
+                  </div>
+                </div>
+                <p class="d5-meta">월 $0 · 자동 결제 없음 · 내 PC 5대까지 · 14일 환불 보장</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="climax" aria-label="무료 체험 안내">
+    <div class="wrap climax-box">
+      <h2>지금 돌고 있는 AI를 <wbr>그대로 <wbr>엽니다.</h2>
+      <p class="lead">체험에는 가입도 카드도 필요 없습니다. 3분이면 늘 쓰던 환경에 연결됩니다.</p>
+      <div class="cta cta-center cta-compact">
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+          <span>Mac에서 써 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+          <span>Windows에서 써 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+          <span>Linux에서 써 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="cta-meta">14일 동안 모든 기능 무료 · 체험 뒤에도 호스트의 AI는 멈추지 않음 · 구매 후 14일 이내 환불</p>
+    </div>
+  </section>
+
+  <section class="section" id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>개발하는 하루가 <wbr>이렇게 바뀝니다. <span class="soft">흔히 있는 네 가지 장면.</span></h2>
+      </div>
+
+      <div class="cases">
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 01</span>
+            <span class="case-who">AI를 여러 개 돌릴 때</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/mac-list-ko.webp" width="636" height="468" alt="SSH Term Desktop의 상태별 목록. 승인이 필요한 에이전트와 입력을 기다리는 에이전트가 맨 위에 있다" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">승인을 기다리며 멈춰 있는 일이 없게</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>터미널을 하나씩 들여다볼 때까지 멈춘 것을 모른다.</p>
+            <p class="case-after"><b>AFTER</b>맨 위에 오고 OS 알림이 와서, 그 자리에서 바로 승인.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 02</span>
+            <span class="case-who">밖에서 지시 → 자리로 복귀</span>
+          </div>
+          <figure class="case-media case-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-activity-ko-still.webp">
+              <img src="/desktop/img/phone-activity-ko.webp" width="585" height="495" alt="모바일 앱 SSH Term에서 에이전트 카드가 질문을 하면 확인 필요로 옮겨 가고, 답하면 작업 중으로 돌아온다" loading="lazy">
+            </picture>
+          </figure>
+          <h3 class="case-outcome">밖에서 하던 일을 그대로 PC에서</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>자리로 돌아와 스마트폰으로 맡긴 작업을 다시 찾았다.</p>
+            <p class="case-after"><b>AFTER</b>PC를 열면 같은 세션이 목록에 있다. 반대(PC → 스마트폰)도 마찬가지.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 03</span>
+            <span class="case-who">원격 코드 확인</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/mac-filer-ko.webp" width="1284" height="544" alt="build-linux의 내장 파일러에서 src/payment/api.ts를 SFTP로 코드 편집기에 연 화면" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">승인부터 세부 수정까지 한 화면에서</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>AI가 고친 파일을 볼 때마다 다른 편집기를 열었다.</p>
+            <p class="case-after"><b>AFTER</b>터미널의 경로에서 내장 파일러로 바로 편집하고 다음 지시로.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 04</span>
+            <span class="case-who">쓰던 환경에서 옮기기</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/phone-host-card-ko.webp" width="585" height="440" alt="모바일 앱 SSH Term의 호스트 카드. web-app이 확인 필요에 있다" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">지금 설정을 바로 이어 받는다</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>새 도구를 넣을 때마다 접속 정보와 키를 다시 입력했다.</p>
+            <p class="case-after"><b>AFTER</b><code>~/.ssh/config</code> 를 자동으로 읽습니다. 모바일 앱은 암호화 QR로, Orca에서도 가져올 수 있습니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>이거 하나로 <wbr>여기까지. <span class="soft">체험 중에도 구매 후에도 제한 없음.</span></h2>
+      </div>
+      <div class="cap-groups">
+        <div class="cap-group">
+          <h3>지켜보기·조작</h3>
+          <ul>
+            <li>로컬 머신 모니터링(SSH 불필요)</li>
+            <li>원격 호스트를 한꺼번에 모니터링(SSH)</li>
+            <li>Claude Code / Codex 등 지원</li>
+            <li>승인 필요·입력 대기·완료 알림</li>
+            <li>채팅 보기(슬래시 명령 자동 완성)</li>
+            <li>창 분할·재배치</li>
+            <li>3D 화면(전체를 보고 고르기)</li>
+            <li>사용량 한도(5시간 / 주)</li>
+          </ul>
+        </div>
+        <div class="cap-group">
+          <h3>파일·연동</h3>
+          <ul>
+            <li>내장 파일러와 편집기(로컬 / SFTP)</li>
+            <li>터미널 경로에서 해당 줄로 이동</li>
+            <li>유지 셸(닫아도 계속 실행)</li>
+            <li>모바일 앱과 같은 세션 공유</li>
+            <li>모바일 앱에서 암호화 QR로 가져오기</li>
+            <li>Orca에서 가져오기</li>
+          </ul>
+        </div>
+        <div class="cap-group">
+          <h3>환경·보안</h3>
+          <ul>
+            <li><code>~/.ssh/config</code> 자동으로 읽기</li>
+            <li>OS 키체인 / 자격 증명 관리자(Mac·Windows)</li>
+            <li>사용자 테마·배경·투명도</li>
+            <li>6개 언어(한·영·일·중 간체/번체·베트남어)</li>
+            <li>macOS 13+(Apple Silicon / Intel)</li>
+            <li>Windows 11(x64)·Linux(x86_64)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta cta-center cap-more"><a class="btn btn-light" href="/desktop/docs">각 기능의 <wbr>사용법 보기(영어)</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3분이면 <wbr>시작할 수 있습니다. <span class="soft">체험에는 가입도 카드도 필요 없습니다.</span></h2>
+      </div>
+
+      <div class="flow">
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-no">01</span>
+            <div class="flow-card">
+              <h3>다운로드(무료)</h3>
+              <p>Mac·Windows·Linux 버전을 받습니다. 체험에 계정은 필요 없습니다. 구매한 뒤 Google이나 GitHub에 한 번 연결합니다.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">02</span>
+            <div class="flow-card">
+              <h3>설치하고 실행</h3>
+              <p>로컬 머신의 에이전트와 <code>~/.ssh/config</code> 를 자동으로 찾습니다. 모바일 앱·Orca에서 가져올 수도 있습니다.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">03</span>
+            <div class="flow-card">
+              <h3>14일 동안 모든 기능 써 보기</h3>
+              <p>제한 없이 써 봅니다. 14일이 지나도 자동 결제는 없고, 호스트의 AI도 멈추지 않습니다.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">04</span>
+            <div class="flow-card">
+              <h3>마음에 들면 한 번만 $9.99</h3>
+              <p>Stripe로 결제한 뒤 받은 키를 Google이나 GitHub에 연결하면 내 PC 5대까지 쓸 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="flow-step flow-step-goal">
+            <span class="flow-no">05</span>
+            <div class="flow-card">
+              <h3>승인 대기로 멈추지 않는 개발로</h3>
+              <p>구매 후 14일 이내에는 환불해 드립니다. 부담 없이 평소 개발에 넣어 보세요.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>14일 써 보고 <wbr>정하세요. <span class="soft">한 번만 $9.99, 월 요금 0원.</span></h2>
+      </div>
+
+      <div class="price">
+        <div class="price-card">
+          <h3>단순한 가격</h3>
+          <div class="timeline" role="img" aria-label="처음 14일은 무료, 그 뒤 계속 쓰려면 한 번만 $9.99">
+            <div class="tl-free"><b>무료</b><span>처음 실행한 날부터 14일</span></div>
+            <div class="tl-paid"><b>$9.99</b><span>계속 쓰려면 · 한 번만</span></div>
+          </div>
+          <div class="cta cta-compact">
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+              <span>Mac에서 써 보기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+              <span>Windows에서 써 보기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+              <span>Linux에서 써 보기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=ko">$9.99에 구매</a>
+          </div>
+          <p class="cta-meta">구독 없음 · 자동 결제 없음 · 14일 이내 환불</p>
+        </div>
+
+        <ul class="price-list">
+          <li><b>체험 중에도 모든 기능을 쓸 수 있습니다.</b>14일이 지나도 자동 결제는 없고, 호스트의 에이전트와 유지 셸도 멈추지 않습니다.</li>
+          <li><b>구매 후 14일 이내에는 환불해 드립니다.</b>구매할 때 쓴 이메일로 <a href="/contact">문의(영어)</a>해 주세요(자세한 내용은 <a href="/terms">이용약관(영어)</a>).</li>
+          <li><b>키 하나로 내 PC 5대까지(Mac·Windows·Linux).</b>Google이나 GitHub에 한 번 연결합니다. 등록은 언제든 해제할 수 있고, 30일 동안 쓰지 않은 기기는 자동으로 빠집니다.</li>
+          <li><b>모바일 앱과는 따로 구매합니다.</b>iPhone·iPad·Android용 <a href="https://iru-yo.com/ko/ssh-term/">모바일 앱 SSH Term</a> 이 있어도 데스크톱 앱에는 별도의 키가 필요합니다.</li>
+          <li><b>이메일 주소를 외부로 보내지 않습니다.</b>키는 앱 안에서 검증하고, 하루에 최대 한 번만 등록 상태와 환불 목록을 조회합니다(<a href="/privacy">개인정보 처리방침(영어)</a>).</li>
+        </ul>
+      </div>
+
+      <p class="price-fine">결제는 Stripe에서 합니다(판매자 Link, 다른 통화는 Adaptive Pricing). 구매 화면 뒤의 안내와 키가 담긴 이메일은 영어입니다. 지원: macOS 13+(Apple Silicon / Intel), Windows 11(x64·자동 업데이트), Linux(x86_64·glibc 2.39+·Wayland / X11). 6개 언어 지원.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div>
+        <h2>자주 묻는 질문.</h2>
+        <p class="lead">그 밖의 질문은 <a href="/contact">문의(영어)</a>로 보내 주세요.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>모바일 앱 없이도 쓸 수 있나요?</summary>
+          <p>네. 로컬 머신의 에이전트는 SSH 없이 자동으로 표시되고, 원격 호스트에는 처음 연결할 때 보조 프로그램(stagent)을 자동으로 설치합니다.</p>
+        </details>
+        <details>
+          <summary>14일이 지나면 자동으로 결제되나요?</summary>
+          <p>아니요. 체험에는 카드도 가입도 필요 없습니다. 14일이 지나면 앱이 키를 요청하지만, 호스트의 AI와 유지 셸은 계속 돕니다.</p>
+        </details>
+        <details>
+          <summary>Claude Code 말고 다른 AI나 일반 터미널도 쓸 수 있나요?</summary>
+          <p>네. Claude Code·Codex 같은 코딩 에이전트뿐 아니라 로컬·SSH의 일반 터미널, 유지 셸, 창 분할, 내장 파일러도 그대로 쓸 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>업무용과 집에서 쓰는 PC 등 여러 대에서 쓸 수 있나요?</summary>
+          <p>네. 한 번 구매하면 본인의 Mac·Windows·Linux를 동시에 5대까지 쓸 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>스마트폰과 PC에서 같은 에이전트를 동시에 열 수 있나요?</summary>
+          <p>네. 에이전트는 호스트에서 돌기 때문에, 어느 쪽에서 답해도 같은 세션에 전달됩니다.</p>
+        </details>
+        <details>
+          <summary>화면과 지원은 한국어로 되어 있나요?</summary>
+          <p>앱 화면은 한국어를 지원합니다. 사용법·이용약관·문의 페이지는 영어와 일본어로만 있고, 문의도 영어나 일본어로 받습니다. 구매 완료 페이지와 키를 보내는 이메일은 영어입니다.</p>
+        </details>
+        <details>
+          <summary>Claude Desktop이나 ChatGPT 앱과는 무엇이 다른가요?</summary>
+          <p>Claude Code와 Codex를 여러 호스트에 걸쳐 목록 하나로 볼 수 있습니다. 한쪽만 쓴다면 공식 앱으로 충분할 수도 있습니다. <a href="/desktop/docs/claude-code-codex-over-ssh">어떤 앱을 쓸지(영어)</a>를 참고하세요.</p>
+        </details>
+        <details>
+          <summary>코드나 대화가 클라우드로 전송되나요?</summary>
+          <p>아니요. 원격은 표준 SSH로, 로컬 머신은 로컬에서 직접 연결하며, 중계하는 클라우드는 없습니다.</p>
+        </details>
+        <details>
+          <summary>Windows에는 어떻게 설치하나요?</summary>
+          <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">SSHTermDesktop-Setup.exe</a> 를 실행합니다(Windows 11 x64). SmartScreen이 나오면 「추가 정보」→「실행」을 누릅니다. 관리자 권한은 필요 없고 자동으로 업데이트되며, 키는 Mac과 공통입니다.</p>
+        </details>
+        <details id="linux">
+          <summary>Linux에는 어떻게 설치하나요?</summary>
+          <p>x86_64·glibc 2.39 이상(Ubuntu 24.04+ / Fedora 40+ / Arch 등, Wayland·X11 모두 지원). 터미널에서 한 줄씩 실행하세요.</p>
+          <pre>mkdir -p ~/.local/share
+curl -fsSL -o /tmp/sshterm.tar.gz https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz
+tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
+~/.local/share/sshterm-desktop/sshterm-desktop</pre>
+          <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">압축 파일</a>이 <code>~/.local/share/sshterm-desktop/</code> 에 풀립니다. 자동으로 업데이트됩니다. OS 알림·트레이 아이콘·로그인할 때 실행·OS 보관함 저장은 지원하지 않습니다. 키는 Mac·Windows와 공통입니다.</p>
+        </details>
+        <details>
+          <summary>키를 잃어버렸거나 환불받고 싶으면?</summary>
+          <p>키는 <a href="/desktop/resend">재전송 페이지(영어)</a>에서 다시 받을 수 있습니다. 구매 후 14일 이내의 환불은 <a href="/contact">문의(영어)</a>로 연락해 주세요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="closing-card">
+        <h2>다음 승인부터 <wbr>개발의 속도가 달라집니다.</h2>
+        <p class="lead">가입·카드 불필요. 먼저 14일, 늘 쓰던 PC에서.</p>
+        <div class="cta cta-center cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>Mac에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>Windows에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>Linux에서 써 보기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=ko">$9.99에 구매</a>
+        </div>
+        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64 · 한 번만 $9.99(5대까지) · 14일 환불</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/desktop/docs">사용법(영어)</a>
+    <a href="https://iru-yo.com/ko/ssh-term/">모바일 앱</a>
+    <a href="/mobile/docs">모바일 앱 사용법(영어)</a>
+    <a href="/terms">이용약관(영어)</a>
+    <a href="/privacy">개인정보 처리방침(영어)</a>
+    <a href="/contact">문의(영어)</a>
+    <a href="/desktop" hreflang="en" lang="en">English</a>
+    <a href="/ja/desktop" hreflang="ja" lang="ja">日本語</a>
+    <a href="/zh-tw/desktop" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+  </div>
+</footer>
+
+<div class="stick-mobile">
+  <a class="btn btn-primary" href="#price">
+    <span class="btn-txt"><small>가입·카드 불필요</small>14일 무료로 써 보기</span>
+    <span class="btn-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
+
+</body>
+</html>

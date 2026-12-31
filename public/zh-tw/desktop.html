@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SSH Term Desktop｜在一個畫面掌握 Claude Code、Codex（Mac・Windows・Linux）</title>
+<meta name="description" content="在 Mac、Windows、Linux 上，用一個畫面掌握本機與遠端伺服器的 Claude Code、Codex。需要核准時以通知告訴你，在手機上開始的工作階段也能直接打開。免費試用 14 天，要繼續用則一次買斷 $9.99。">
+<link rel="canonical" href="https://sshterm.iru-yo.com/zh-tw/desktop">
+<link rel="alternate" hreflang="en" href="https://sshterm.iru-yo.com/desktop">
+<link rel="alternate" hreflang="ja" href="https://sshterm.iru-yo.com/ja/desktop">
+<link rel="alternate" hreflang="ko" href="https://sshterm.iru-yo.com/ko/desktop">
+<link rel="alternate" hreflang="zh-Hant" href="https://sshterm.iru-yo.com/zh-tw/desktop">
+<link rel="alternate" hreflang="x-default" href="https://sshterm.iru-yo.com/desktop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sshterm.iru-yo.com/zh-tw/desktop">
+<meta property="og:site_name" content="SSH Term">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="SSH Term Desktop｜在一個畫面掌握 Claude Code、Codex（Mac・Windows・Linux）">
+<meta property="og:description" content="在 Mac、Windows、Linux 上，用一個畫面掌握本機與遠端伺服器的 Claude Code、Codex。需要核准時以通知告訴你，在手機上開始的工作階段也能直接打開。免費試用 14 天，要繼續用則一次買斷 $9.99。">
+<meta property="og:image" content="https://sshterm.iru-yo.com/desktop/img/og-zh-Hant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSH Term Desktop 的畫面。左邊是依狀態排列的代理列表，右邊是 Claude Code 的聊天檢視">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SSH Term Desktop",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 13 以上、Windows 11、Linux（x86_64、glibc 2.39 以上）",
+  "description": "在 Mac、Windows、Linux 上，用一個畫面掌握本機與遠端伺服器的 Claude Code、Codex。需要核准時以通知告訴你，在手機上開始的工作階段也能直接打開。免費試用 14 天，要繼續用則一次買斷 $9.99。",
+  "url": "https://sshterm.iru-yo.com/zh-tw/desktop",
+  "image": "https://sshterm.iru-yo.com/desktop/img/og-zh-Hant.jpg",
+  "downloadUrl": [
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe",
+    "https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz"
+  ],
+  "offers": { "@type": "Offer", "price": "9.99", "priceCurrency": "USD" }
+}
+</script>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/sales.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/zh-tw/desktop"><img src="/desktop/img/app-icon.png" alt="" width="30" height="30">SSH Term Desktop</a>
+    <nav aria-label="頁內導覽">
+      <a class="nav-link" href="#what">特色</a>
+      <a class="nav-link" href="#reasons">5 個理由</a>
+      <a class="nav-link" href="#scenes">使用情境</a>
+      <a class="nav-link" href="#features">功能</a>
+      <a class="nav-link" href="#flow">開始使用</a>
+      <a class="nav-link" href="#price">價格</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-docs" href="/desktop/docs">使用說明（英文）</a>
+      <details class="nav-lang">
+        <summary aria-label="語言: 繁體中文">繁體中文</summary>
+        <div>
+          <a href="/desktop" hreflang="en" lang="en">English</a>
+          <a href="/ja/desktop" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko/desktop" hreflang="ko" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="btn btn-sm" href="#price">免費試用 14 天</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>誰在等你，一眼就知道。<br><span>電腦、手機都能回覆。</span></h1>
+        <p class="lead">把本機和伺服器上的 Claude Code、Codex 集中在一個視窗。等待核准的工作階段會排在最前面，在手機上開始的工作階段也能直接回覆。</p>
+      </div>
+
+      <script type="module" src="/desktop/demo.js"></script>
+      <fieldset class="tour">
+        <legend>看看操作與畫面</legend>
+        <input type="radio" name="view" id="view-0"><label for="view-0">需要核准</label>
+        <input type="radio" name="view" id="view-1" checked><label for="view-1">回覆</label>
+        <input type="radio" name="view" id="view-2"><label for="view-2">確認變更</label>
+        <div class="wall">
+          <section class="sandbox" aria-label="核准操作示範" hidden>
+            <p>操作示範 · 不會連線到實際的伺服器</p>
+            <div class="console">
+              <div class="session-rail">
+                <b>SSH Term Desktop</b>
+                <div class="current">build-linux <span role="status"></span></div>
+                <div>web-app <span>執行中</span></div>
+                <div>infra <span>完成</span></div>
+              </div>
+              <div class="conversation">
+                <div class="prompt">dev@build-linux <span>~/payment</span></div>
+                <p>API 花了 4 秒才回應，在 3 秒時逾時。要調整等待時間嗎？</p>
+                <div class="patch">
+                  <b>src/payment/api.ts</b>
+                  <code>− const timeout = 3000;</code>
+                  <code>+ const timeout = <span>5000</span>;</code>
+                </div>
+                <div class="decision">
+                  <label>等待時間 <select><option value="2000">2 秒</option><option value="4000">4 秒</option><option value="5000" selected>5 秒</option><option value="10000">10 秒</option></select></label>
+                  <button class="approve">核准並測試</button>
+                  <button class="deny">拒絕</button>
+                </div>
+                <div class="outcome" hidden>
+                  <p class="reply"></p>
+                  <p class="result" role="status"></p>
+                  <button class="again">再試一次</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <a class="preview requests" href="/desktop/img/mac-list-zh-Hant.webp"><img src="/desktop/img/mac-list-zh-Hant.webp" width="636" height="468" alt="放大檢視：需要核准的工作階段排在最前面的列表"></a>
+          <a class="preview edits" href="/desktop/img/mac-filer-zh-Hant.webp"><img src="/desktop/img/mac-filer-zh-Hant.webp" width="1284" height="544" alt="放大檢視：透過 SFTP 開啟的 api.ts"></a>
+        <div class="devices" role="img" aria-label="在 Mac 的 SSH Term Desktop 與手機的 SSH Term 上，開啟同一個 Claude Code 工作階段">
+          <div class="device-mac">
+            <p class="device-label"><b>Mac</b> · SSH Term Desktop</p>
+            <div class="mac">
+              <picture>
+                <source media="(max-width: 899px)" srcset="/desktop/img/mac-chat-pane-zh-Hant.webp" width="1284" height="1200">
+                <img src="/desktop/img/mac-chat-zh-Hant.webp" width="1440" height="900" alt="">
+              </picture>
+            </div>
+          </div>
+          <p class="same same-live" aria-hidden="true"><i></i>同一個工作階段</p>
+          <div class="device-phone">
+            <p class="device-label"><b>手機版</b> · SSH Term</p>
+            <div class="phone">
+              <img src="/desktop/img/phone-claude-zh-Hant.webp" width="585" height="1266" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      </fieldset>
+      <p class="shot-note">實際的 App 畫面（資料為範例）</p>
+      <div class="hero-copy">
+        <p class="cta-kicker">不需註冊與信用卡 · 14 天全功能免費 · 不會自動扣款</p>
+        <div class="cta cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>在 Mac 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>在 Windows 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>在 Linux 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="#price">價格與退款</a>
+        </div>
+        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64（<a href="#linux">安裝方式</a>） · 可單獨使用 · 要繼續用則一次買斷 <b>$9.99</b>（月費 0 元）</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>SSH Term Desktop 是什麼？ <span class="soft">專門用來掌握、回覆、確認多個 AI 與終端機的用戶端。</span></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-wide">
+          <div class="tile-text">
+            <p class="tile-num">01 掌握</p>
+            <h3>所有主機，一個畫面。 <span class="soft">需要你處理的代理，永遠排在最前面。</span></h3>
+            <p class="tile-foot">本機不需 SSH · 遠端用 SSH</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-list-zh-Hant.webp" width="636" height="468" alt="SSH Term Desktop 的列表。依狀態分組，需要核准的代理在最上面" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">02 馬上回覆</p>
+            <h3>收到通知，用聊天回覆。 <span class="soft">關掉視窗也會收到。支援斜線指令補全。</span></h3>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-chat-pane-zh-Hant.webp" width="1284" height="1200" alt="SSH Term Desktop 的聊天檢視。Claude Code 正在修正付款 API 的測試" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">03 確認</p>
+            <h3>分割窗格與內建檔案管理。 <span class="soft">透過 SFTP 直接編輯 AI 寫的程式碼。</span></h3>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/mac-filer-zh-Hant.webp" width="1284" height="544" alt="用內建檔案管理透過 SFTP 開啟 src/payment/api.ts" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile tile-tall">
+          <div class="tile-text">
+            <p class="tile-num">04 接續</p>
+            <h3>在外用手機，回座位用電腦。 <span class="soft">在主機上持續執行，關掉 App 也不會停。</span></h3>
+            <p class="tile-foot">沒有手機版也能單獨使用 · <a href="https://iru-yo.com/zh-tw/ssh-term/">看看手機版</a></p>
+          </div>
+          <figure class="tile-media tile-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-list-zh-Hant-still.webp">
+              <img src="/desktop/img/phone-list-zh-Hant.webp" width="585" height="1266" alt="手機版 SSH Term 從連線列表切換到各主機的代理列表，其中一個在等待核准" loading="lazy">
+            </picture>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>用 3D 檢視，<wbr>在工作階段之間<wbr>快速切換。 <span class="soft">把開啟的代理與終端機排進有深度的空間，看過全部，再把其中一個開在正面。</span></h2>
+      </div>
+
+      <div class="bento space-tiles">
+        <article class="tile tile-full">
+          <div class="tile-text">
+            <p class="tile-num">01 瀏覽</p>
+            <h3>不必逐一打開，就能找到在等你的代理。 <span class="soft">需要你處理的面板，外框會變色。點一下就開在正面。</span></h3>
+            <p class="tile-foot">← → 相鄰堆疊 · ↑ ↓ 重疊的分頁 · <a href="/desktop/docs/3d-view">3D 檢視的使用說明（英文）</a></p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-overview-zh-Hant.webp" width="1600" height="1000" alt="SSH Term Desktop 的 3D 檢視。堆疊立在地板上，前方終端機的後面疊著其他分頁" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">02 檢視全部</p>
+            <h3>按 F3，一次看完全部。 <span class="soft">在終端機輸入時也能用。</span></h3>
+            <p class="tile-foot">雙指捏合或 Ctrl+捲動可拉近、拉遠</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-all-zh-Hant.webp" width="1600" height="1000" alt="按下「檢視全部」的 3D 檢視。8 個堆疊排成兩列" loading="lazy">
+          </figure>
+        </article>
+        <article class="tile">
+          <div class="tile-text">
+            <p class="tile-num">03 並排</p>
+            <h3>兩個對話，並排在正面。 <span class="soft">一邊看著這個，一邊回覆另一個。</span></h3>
+            <p class="tile-foot">Cmd+Shift+B（Windows、Linux 為 Ctrl+Shift+B）</p>
+          </div>
+          <figure class="tile-media">
+            <img src="/desktop/img/docs/3d-view-pair-zh-Hant.webp" width="1600" height="1000" alt="在 3D 檢視中並排兩個堆疊，左右各開著不同代理的對話" loading="lazy">
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reasons">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>讓開發<wbr>不中斷的 <span class="soft">5 個理由。</span></h2>
+        <div class="five-jumps" aria-label="前往 5 個理由">
+          <a href="#reason-01">01</a>
+          <a href="#reason-02">02</a>
+          <a href="#reason-03">03</a>
+          <a href="#reason-04">04</a>
+          <a href="#reason-05">05</a>
+        </div>
+      </div>
+
+      <div class="reasons">
+        <article class="reason" id="reason-01">
+          <div>
+            <p class="reason-no">01</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">常見的困擾</span>
+              <p>開了好幾個終端機，沒發現有代理在等核准</p>
+            </div>
+            <p class="reason-so">↓ 所以</p>
+            <h3 class="reason-gain">需要你處理的 AI 集中在最前面，<b>系統通知讓你馬上知道</b></h3>
+            <p class="reason-body">跨主機整理需要核准、等待輸入的代理。使用其他 App 時也會收到通知，用量上限也顯示在畫面下方。</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="示範：收到系統通知，需要核准的代理在最前面被標示，並顯示 Claude 5 小時上限的進度">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>agent_monitor</span></div>
+              <div class="demo-body">
+                <div class="d1-toast"><span class="d1-badge">系統通知</span><span>mac-studio / web-app 需要核准</span></div>
+                <div class="d1-rows">
+                  <div class="d1-row is-alert"><span class="dot wait"></span><span>web-app（mac-studio）</span><small class="wait">需要核准 2 分鐘</small></div>
+                  <div class="d1-row"><span class="dot run"></span><span>mobile（本機）</span><small class="run">工作中</small></div>
+                  <div class="d1-row"><span class="dot"></span><span>infra（build-linux）</span><small>完成</small></div>
+                </div>
+                <div class="d1-meter">
+                  <span>Claude 5h</span>
+                  <span class="d1-bar"><i></i></span>
+                  <span>42%</span>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">動作示意</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-02">
+          <div>
+            <p class="reason-no">02</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">常見的困擾</span>
+              <p>要在很長的記錄裡找確認訊息，還得用另一個編輯器重新開檔</p>
+            </div>
+            <p class="reason-so">↓ 所以</p>
+            <h3 class="reason-gain"><b>聊天</b>裡直接核准，<b>內建檔案管理</b>當場確認</h3>
+            <p class="reason-body">在聊天檢視回覆與核准。終端機裡出現的路徑，不論本機或 SFTP，都能用內建編輯器直接打開。</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="示範：在左邊的聊天檢視按下核准，右邊的內建檔案管理開啟 api.ts 的變更行">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>chat + sftp_filer</span></div>
+              <div class="demo-body">
+                <div class="d2-split">
+                  <div class="d2-pane">
+                    <p class="d2-hd">聊天檢視</p>
+                    <p class="d2-bubble">要執行 npm test -- payment 嗎？</p>
+                    <div class="d2-actions">
+                      <span class="d2-key">1. 核准</span>
+                      <span class="d2-key-sub">2. 拒絕</span>
+                    </div>
+                    <p class="d2-status">✓ 已核准 · 執行中</p>
+                  </div>
+                  <div class="d2-pane">
+                    <p class="d2-hd">內建檔案管理（SFTP）</p>
+                    <ul class="d2-tree">
+                      <li>▾ src/payment/</li>
+                      <li class="is-cur">  api.ts</li>
+                      <li>  webhook.ts</li>
+                    </ul>
+                    <p class="d2-code">+ export function verify()</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">動作示意</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-03">
+          <div>
+            <p class="reason-no">03</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">常見的困擾</span>
+              <p>每次離開座位或關掉 App，工作就中斷</p>
+            </div>
+            <p class="reason-so">↓ 所以</p>
+            <h3 class="reason-gain">在主機上執行，所以<b>手機和電腦能接著做同一件事</b></h3>
+            <p class="reason-body">代理與保留的 shell 在主機（stagent）上持續執行。在外面用手機交代的工作，回座位就能直接打開。</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="示意圖：手機版與桌面版同時透過 SSH 連到主機上的 stagent，共用同一個工作階段">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>session_bridge</span></div>
+              <div class="demo-body">
+                <div class="d3-bridge">
+                  <div class="d3-node">
+                    <p class="d3-k">在外面</p>
+                    <p class="d3-v">手機版</p>
+                  </div>
+                  <div class="d3-wire d3-wire-l"><span>SSH</span><i></i></div>
+                  <div class="d3-node d3-node-host">
+                    <p class="d3-k">主機 · mac-studio</p>
+                    <p class="d3-v">stagent 常駐</p>
+                    <ul>
+                      <li><span class="dot wait"></span>web-app claude</li>
+                      <li><span class="dot run"></span>mobile codex</li>
+                      <li><span class="dot"></span>保留的 shell</li>
+                    </ul>
+                  </div>
+                  <div class="d3-wire d3-wire-r"><span>SSH</span><i></i></div>
+                  <div class="d3-node">
+                    <p class="d3-k">座位上</p>
+                    <p class="d3-v">Desktop</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-caption">本機不需 SSH，直接連線</p>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-04">
+          <div>
+            <p class="reason-no">04</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">常見的困擾</span>
+              <p>不想把工作的程式碼和 SSH 金鑰交給外部雲端</p>
+            </div>
+            <p class="reason-so">↓ 所以</p>
+            <h3 class="reason-gain"><b>沒有雲端中繼、SSH 直連</b>，工作上也安心</h3>
+            <p class="reason-body">只走標準的 SSH。密碼存放在系統的保管庫（Mac、Windows），電子郵件地址也不會送到外部。</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="示意圖：其他工具經過外部雲端，SSH Term Desktop 則從電腦以 SSH 直連主機">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>direct_ssh</span></div>
+              <div class="demo-body">
+                <div class="d4-routes">
+                  <div class="d4-route is-dim">
+                    <div class="d4-head"><span>雲端中繼型</span><span>經過外部伺服器</span></div>
+                    <div class="d4-path"><span>PC</span><span class="d4-line"></span><span class="d4-cloud">Cloud</span><span class="d4-line"></span><span>主機</span></div>
+                  </div>
+                  <div class="d4-route is-direct">
+                    <div class="d4-head"><b>SSH Term Desktop</b><span>沒有中繼</span></div>
+                    <div class="d4-path"><span>你的電腦</span><span class="d4-line"></span><span>主機</span></div>
+                  </div>
+                </div>
+                <div class="d4-pills">
+                  <span>SSH 直連</span>
+                  <span>試用免註冊</span>
+                  <span>系統保管庫</span>
+                  <span>不送出電子郵件</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reason" id="reason-05">
+          <div>
+            <p class="reason-no">05</p>
+            <div class="reason-problem">
+              <span class="reason-problem-label">常見的困擾</span>
+              <p>AI 月費已經很重，不想連管理 App 也每月付費</p>
+            </div>
+            <p class="reason-so">↓ 所以</p>
+            <h3 class="reason-gain">免費 14 天，要繼續用 <b>只需一次買斷 $9.99</b></h3>
+            <p class="reason-body">不需註冊與信用卡就能試用全部功能。沒有訂閱，一組金鑰可在自己的 5 台電腦上使用。</p>
+          </div>
+          <div class="demo-stage" role="img" aria-label="比較：每月累積的訂閱工具，與試用 14 天後一次買斷 $9.99 的 SSH Term Desktop">
+            <div class="demo-win">
+              <div class="demo-bar"><i></i><i></i><i></i><span>pricing_model</span></div>
+              <div class="demo-body">
+                <div class="d5-bars">
+                  <div class="d5-row">
+                    <div class="d5-top"><span>一般的訂閱工具</span><b>每個月一直付…</b></div>
+                    <div class="d5-track"><i class="d5-fill-sub"></i></div>
+                  </div>
+                  <div class="d5-row is-ours">
+                    <div class="d5-top"><span>SSH Term Desktop</span><b>免費 14 天 → $9.99</b></div>
+                    <div class="d5-track"><i class="d5-fill-one"></i></div>
+                  </div>
+                </div>
+                <p class="d5-meta">月費 $0 · 不會自動扣款 · 自己的電腦最多 5 台 · 14 天退款保證</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="climax" aria-label="免費試用">
+    <div class="wrap climax-box">
+      <h2>正在執行的 AI，<wbr>直接<wbr>就能打開。</h2>
+      <p class="lead">試用不需註冊與信用卡，3 分鐘就能連上平常的環境。</p>
+      <div class="cta cta-center cta-compact">
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+          <span>在 Mac 試用</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+          <span>在 Windows 試用</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+          <span>在 Linux 試用</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="cta-meta">14 天全功能免費 · 試用結束後主機上的 AI 也不會停 · 購買後 14 天內可退款</p>
+    </div>
+  </section>
+
+  <section class="section" id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>開發的一天，<wbr>會變成這樣。 <span class="soft">四個常見的情境。</span></h2>
+      </div>
+
+      <div class="cases">
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 01</span>
+            <span class="case-who">同時執行多個 AI</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/mac-list-zh-Hant.webp" width="636" height="468" alt="SSH Term Desktop 依狀態排列的列表。需要核准與等待輸入的代理排在最上面" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">不再有代理卡在等待核准</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>要一個一個看終端機，才發現已經停住。</p>
+            <p class="case-after"><b>AFTER</b>排在最前面，還有系統通知，當場就能核准。</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 02</span>
+            <span class="case-who">在外下指令 → 回座位</span>
+          </div>
+          <figure class="case-media case-media-phone">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/desktop/img/phone-activity-zh-Hant-still.webp">
+              <img src="/desktop/img/phone-activity-zh-Hant.webp" width="585" height="495" alt="手機版 SSH Term 中，代理提問時卡片移到「需要你處理」，回答後回到「工作中」" loading="lazy">
+            </picture>
+          </figure>
+          <h3 class="case-outcome">外出時的工作，回電腦直接接續</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>回到座位後，還得找出用手機交代的工作。</p>
+            <p class="case-after"><b>AFTER</b>打開電腦，同一個工作階段就在列表裡。反過來（電腦 → 手機）也一樣。</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 03</span>
+            <span class="case-who">確認遠端的程式碼</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/mac-filer-zh-Hant.webp" width="1284" height="544" alt="在 build-linux 的內建檔案管理中，透過 SFTP 用程式碼編輯器開啟 src/payment/api.ts" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">從核准到微調，都在一個畫面</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>每次看 AI 改過的檔案，都要開另一個編輯器。</p>
+            <p class="case-after"><b>AFTER</b>從終端機的路徑直接用內建檔案管理編輯，接著下一個指令。</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-no">CASE 04</span>
+            <span class="case-who">從現有環境轉移</span>
+          </div>
+          <figure class="case-media">
+            <img src="/desktop/img/phone-host-card-zh-Hant.webp" width="585" height="440" alt="手機版 SSH Term 的主機卡片。web-app 列在「需要你處理」" loading="lazy">
+          </figure>
+          <h3 class="case-outcome">現有設定馬上就能沿用</h3>
+          <div class="case-ba">
+            <p class="case-before"><b>BEFORE</b>每次裝新工具，都要重新輸入連線與金鑰。</p>
+            <p class="case-after"><b>AFTER</b><code>~/.ssh/config</code> 會自動讀取。手機版可用加密 QR 匯入，也能從 Orca 匯入。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>只要這一個，<wbr>就能做到這些。 <span class="soft">試用中與買斷後都沒有限制。</span></h2>
+      </div>
+      <div class="cap-groups">
+        <div class="cap-group">
+          <h3>掌握與操作</h3>
+          <ul>
+            <li>監看本機（不需 SSH）</li>
+            <li>一併監看遠端主機（SSH）</li>
+            <li>支援 Claude Code / Codex 等</li>
+            <li>需要核准、等待輸入、完成的通知</li>
+            <li>聊天檢視（斜線指令補全）</li>
+            <li>分割與重新排列窗格</li>
+            <li>3D 檢視（看過全部再挑選）</li>
+            <li>用量上限（5 小時 / 週）</li>
+          </ul>
+        </div>
+        <div class="cap-group">
+          <h3>檔案與連動</h3>
+          <ul>
+            <li>內建檔案管理與編輯器（本機 / SFTP）</li>
+            <li>從終端機路徑跳到該行</li>
+            <li>保留的 shell（關閉後仍執行）</li>
+            <li>與手機版共用工作階段</li>
+            <li>從手機版以加密 QR 匯入</li>
+            <li>從 Orca 匯入</li>
+          </ul>
+        </div>
+        <div class="cap-group">
+          <h3>環境與安全</h3>
+          <ul>
+            <li><code>~/.ssh/config</code> 自動讀取</li>
+            <li>系統鑰匙圈 / 認證管理員（Mac、Windows）</li>
+            <li>自訂主題、背景、透明度</li>
+            <li>6 種語言（繁中、簡中、英、日、韓、越）</li>
+            <li>macOS 13+（Apple Silicon / Intel）</li>
+            <li>Windows 11（x64）、Linux（x86_64）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta cta-center cap-more"><a class="btn btn-light" href="/desktop/docs">看各功能的<wbr>使用說明（英文）</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3 分鐘<wbr>就能開始。 <span class="soft">試用不需註冊，也不需信用卡。</span></h2>
+      </div>
+
+      <div class="flow">
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-no">01</span>
+            <div class="flow-card">
+              <h3>下載（免費）</h3>
+              <p>下載 Mac、Windows 或 Linux 版。試用不需要帳號。購買後，連結一次 Google 或 GitHub 即可。</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">02</span>
+            <div class="flow-card">
+              <h3>安裝並啟動</h3>
+              <p>自動偵測本機的代理與 <code>~/.ssh/config</code> 。也能從手機版、Orca 匯入。</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">03</span>
+            <div class="flow-card">
+              <h3>試用全部功能 14 天</h3>
+              <p>沒有功能限制。14 天後不會自動扣款，主機上的 AI 也不會停。</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-no">04</span>
+            <div class="flow-card">
+              <h3>喜歡的話，一次買斷 $9.99</h3>
+              <p>用 Stripe 付款後，把收到的金鑰連結到 Google 或 GitHub，就能在自己的 5 台電腦上使用。</p>
+            </div>
+          </li>
+          <li class="flow-step flow-step-goal">
+            <span class="flow-no">05</span>
+            <div class="flow-card">
+              <h3>開發不再卡在等待核准</h3>
+              <p>購買後 14 天內可退款，可以放心用在平常的開發。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>先試用 14 天，<wbr>再決定。 <span class="soft">一次買斷 $9.99，沒有月費。</span></h2>
+      </div>
+
+      <div class="price">
+        <div class="price-card">
+          <h3>簡單的價格</h3>
+          <div class="timeline" role="img" aria-label="前 14 天免費，之後要繼續用則一次買斷 $9.99">
+            <div class="tl-free"><b>免費</b><span>從第一次啟動起 14 天</span></div>
+            <div class="tl-paid"><b>$9.99</b><span>要繼續用 · 一次買斷</span></div>
+          </div>
+          <div class="cta cta-compact">
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+              <span>在 Mac 試用</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+              <span>在 Windows 試用</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+              <span>在 Linux 試用</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=zh-TW">以 $9.99 購買</a>
+          </div>
+          <p class="cta-meta">沒有訂閱 · 不會自動扣款 · 14 天內可退款</p>
+        </div>
+
+        <ul class="price-list">
+          <li><b>試用期間可以使用全部功能。</b>14 天後不會自動扣款，主機上的代理與保留的 shell 也不會停。</li>
+          <li><b>購買後 14 天內可退款。</b>請用購買時的電子郵件<a href="/contact">聯絡我們（英文）</a>（詳情請見<a href="/terms">使用條款（英文）</a>）。</li>
+          <li><b>一組金鑰最多 5 台自己的電腦（Mac、Windows、Linux）。</b>連結一次 Google 或 GitHub。隨時可以解除登錄，30 天沒使用的電腦會自動移除。</li>
+          <li><b>與手機版分開購買。</b>即使已有 iPhone、iPad、Android 的<a href="https://iru-yo.com/zh-tw/ssh-term/">手機版 SSH Term</a> ，桌面版仍需要另一組金鑰。</li>
+          <li><b>不會把電子郵件地址送到外部。</b>金鑰在 App 內驗證，每天最多查詢一次登錄狀態與退款清單（<a href="/privacy">隱私權政策（英文）</a>）。</li>
+        </ul>
+      </div>
+
+      <p class="price-fine">付款由 Stripe 處理（賣方為 Link，其他幣別使用 Adaptive Pricing）。購買完成頁面與寄送金鑰的郵件是英文。支援 macOS 13+（Apple Silicon / Intel）、Windows 11（x64、自動更新）、Linux（x86_64、glibc 2.39+、Wayland / X11）。支援 6 種語言。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div>
+        <h2>常見問題。</h2>
+        <p class="lead">其他問題請<a href="/contact">聯絡我們（英文）</a>。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>沒有手機版也能單獨使用嗎？</summary>
+          <p>可以。本機的代理不需 SSH 就會自動顯示；遠端主機在第一次連線時會自動安裝輔助程式（stagent）。</p>
+        </details>
+        <details>
+          <summary>14 天後會自動扣款嗎？</summary>
+          <p>不會。試用不需信用卡，也不需註冊。14 天後 App 會要求輸入金鑰，但主機上的 AI 與保留的 shell 會繼續執行。</p>
+        </details>
+        <details>
+          <summary>Claude Code 以外的 AI 或一般終端機也能用嗎？</summary>
+          <p>可以。除了 Claude Code、Codex 等 coding agent，本機與 SSH 的一般終端機、保留的 shell、分割窗格、內建檔案管理也都能用。</p>
+        </details>
+        <details>
+          <summary>工作用和家用等多台電腦都能用嗎？</summary>
+          <p>可以。購買一次，就能在本人的 Mac、Windows、Linux 上同時使用最多 5 台。</p>
+        </details>
+        <details>
+          <summary>手機和電腦可以同時開啟同一個代理嗎？</summary>
+          <p>可以。代理在主機上執行，從哪一邊回覆都會送到同一個工作階段。</p>
+        </details>
+        <details>
+          <summary>介面和支援有繁體中文嗎？</summary>
+          <p>App 介面支援繁體中文。使用說明、使用條款與聯絡頁面只有英文和日文，來信也請用英文或日文。購買完成頁面與寄送金鑰的郵件是英文。</p>
+        </details>
+        <details>
+          <summary>和 Claude Desktop、ChatGPT App 有什麼不同？</summary>
+          <p>可以跨主機，用一個列表同時看 Claude Code 與 Codex。如果只用其中一個，官方 App 可能就夠了。請參考<a href="/desktop/docs/claude-code-codex-over-ssh">該用哪個 App（英文）</a>。</p>
+        </details>
+        <details>
+          <summary>程式碼或對話會送到雲端嗎？</summary>
+          <p>不會。遠端以標準 SSH 直連，本機則在本地直接連線，沒有任何中繼的雲端。</p>
+        </details>
+        <details>
+          <summary>在 Windows 上怎麼安裝？</summary>
+          <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">SSHTermDesktop-Setup.exe</a> 執行即可（Windows 11 x64）。出現 SmartScreen 時，請選「其他資訊」→「仍要執行」。不需系統管理員權限，會自動更新，金鑰與 Mac 共用。</p>
+        </details>
+        <details id="linux">
+          <summary>在 Linux 上怎麼安裝？</summary>
+          <p>需要 x86_64、glibc 2.39 以上（Ubuntu 24.04+ / Fedora 40+ / Arch 等，支援 Wayland 與 X11）。請在終端機逐行執行。</p>
+          <pre>mkdir -p ~/.local/share
+curl -fsSL -o /tmp/sshterm.tar.gz https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz
+tar -xzf /tmp/sshterm.tar.gz -C ~/.local/share
+~/.local/share/sshterm-desktop/sshterm-desktop</pre>
+          <p><a href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">壓縮檔</a>會解壓縮到 <code>~/.local/share/sshterm-desktop/</code> ，並自動更新。不支援系統通知、系統匣圖示、登入時啟動、系統保管庫。金鑰與 Mac、Windows 共用。</p>
+        </details>
+        <details>
+          <summary>遺失金鑰或想退款時怎麼辦？</summary>
+          <p>金鑰可以在<a href="/desktop/resend">重新寄送頁面（英文）</a>再次取得。購買後 14 天內的退款請<a href="/contact">聯絡我們（英文）</a>。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="closing-card">
+        <h2>從下一次核准開始，<wbr>開發的節奏會不一樣。</h2>
+        <p class="lead">不需註冊與信用卡。先在平常的電腦上試用 14 天。</p>
+        <div class="cta cta-center cta-compact">
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop.dmg">
+            <span>在 Mac 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe">
+            <span>在 Windows 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-primary" href="https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-linux-x86_64.tar.gz">
+            <span>在 Linux 試用</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-light" href="https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=zh-TW">以 $9.99 購買</a>
+        </div>
+        <p class="cta-meta">macOS 13+ · Windows 11 · Linux x86_64 · 一次買斷 $9.99（最多 5 台） · 14 天內可退款</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/desktop/docs">使用說明（英文）</a>
+    <a href="https://iru-yo.com/zh-tw/ssh-term/">手機版</a>
+    <a href="/mobile/docs">手機版的使用說明（英文）</a>
+    <a href="/terms">使用條款（英文）</a>
+    <a href="/privacy">隱私權政策（英文）</a>
+    <a href="/contact">聯絡我們（英文）</a>
+    <a href="/desktop" hreflang="en" lang="en">English</a>
+    <a href="/ja/desktop" hreflang="ja" lang="ja">日本語</a>
+    <a href="/ko/desktop" hreflang="ko" lang="ko">한국어</a>
+  </div>
+</footer>
+
+<div class="stick-mobile">
+  <a class="btn btn-primary" href="#price">
+    <span class="btn-txt"><small>不需註冊與信用卡</small>免費試用 14 天</span>
+    <span class="btn-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
+
+</body>
+</html>

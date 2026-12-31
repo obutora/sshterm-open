@@ -1,4 +1,4 @@
-// The SSH Term Desktop sales page (/desktop, /ja/desktop): it must work under
+// The SSH Term Desktop sales page (/desktop, /ja/desktop, /ko/desktop, /zh-tw/desktop): it must work under
 // the site's CSP (only local assets, no inline script or style),
 // keep the live download and Payment Links of its language, and be findable:
 // indexable, canonical, in the sitemap, with a card for link previews.
@@ -17,6 +17,9 @@ const TGZ = 'https://github.com/obutora/sshterm-desktop/releases/latest/download
 const PAGES = {
   en: { lang: 'en', file: 'desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
   ja: { lang: 'ja', file: 'ja/desktop.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
+  // Korean and Traditional Chinese buy with the English Payment Link (in USD), the checkout in their language.
+  ko: { lang: 'ko', file: 'ko/desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=ko' },
+  'zh-Hant': { lang: 'zh-Hant', file: 'zh-tw/desktop.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=zh-TW' },
   enFromMobile: { lang: 'en', file: 'desktop/from-mobile.html', buy: 'https://buy.stripe.com/5kQcMYgbjfLn8us9woffy01?locale=en' },
   jaFromMobile: { lang: 'ja', file: 'ja/desktop/from-mobile.html', buy: 'https://buy.stripe.com/9B64gs7EN2YBeSQcIAffy02?locale=ja' },
 };
@@ -106,10 +109,10 @@ test('every in-page anchor on the sales page points to an existing id', () => {
   }
 });
 
-// Search engines and link previews: /desktop and /ja/desktop only. The pages
+// Search engines and link previews: the sales page of each language only. The pages
 // for mobile users, the purchase-complete and the resend pages stay noindex.
 const SITE = 'https://sshterm.iru-yo.com';
-const SEARCHABLE = { en: '/desktop', ja: '/ja/desktop' };
+const SEARCHABLE = { en: '/desktop', ja: '/ja/desktop', ko: '/ko/desktop', 'zh-Hant': '/zh-tw/desktop' };
 const meta = (html, key) => html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)">`))?.[1];
 
 test('_headers lets search engines index the sales page and its images, and no other page under /desktop', () => {
@@ -123,14 +126,19 @@ test('_headers lets search engines index the sales page and its images, and no o
   }
 });
 
-test('the sales page names itself as canonical, both languages as alternates, and a card image that exists', () => {
+test('the sales page names itself as canonical, every language as alternates, and a card image that exists', () => {
   for (const [lang, url] of Object.entries(SEARCHABLE)) {
     const html = read(PAGES[lang].file);
     const self = SITE + url;
     assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]), [self], url);
     const alternates = Object.fromEntries(
       [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
-    assert.deepEqual(alternates, { en: SITE + SEARCHABLE.en, ja: SITE + SEARCHABLE.ja, 'x-default': SITE + SEARCHABLE.en }, url);
+    assert.deepEqual(alternates, { ...Object.fromEntries(Object.entries(SEARCHABLE).map(([l, to]) => [l, SITE + to])), 'x-default': SITE + SEARCHABLE.en }, url);
+    // The top bar and the foot lead to the page in the other languages.
+    for (const [other, to] of Object.entries(SEARCHABLE)) {
+      const links = html.split(`<a href="${to}" hreflang="${other}" lang="${other}">`).length - 1;
+      assert.equal(links, other === lang ? 0 : 2, `${url} to ${to}`);
+    }
     assert.equal(meta(html, 'og:url'), self, url);
     assert.equal(meta(html, 'og:title'), html.match(/<title>(.*)<\/title>/)[1], url);
     assert.equal(meta(html, 'og:description'), meta(html, 'description'), url);
@@ -170,6 +178,9 @@ test('the sales page describes the app as JSON-LD with its own URL, description,
 
 test('_redirects sends the bare host to the sales page of each language', () => {
   const rules = read('_redirects').trim().split('\n').map((line) => line.split(/\s+/));
-  assert.deepEqual(rules, [['/', '/desktop', '302'], ['/ja', '/ja/desktop', '302'], ['/ja/', '/ja/desktop', '302']]);
+  assert.deepEqual(rules, [
+    ['/', '/desktop', '302'],
+    ...['ja', 'ko', 'zh-tw'].flatMap((dir) => [[`/${dir}`, `/${dir}/desktop`, '302'], [`/${dir}/`, `/${dir}/desktop`, '302']]),
+  ]);
   for (const [, to] of rules) assert.ok(Object.values(SEARCHABLE).includes(to), to);
 });
