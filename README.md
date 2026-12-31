@@ -354,6 +354,11 @@ foot (`invite` in `GUIDES`). The mobile app's sales page is another site
   the labels in quotes are those of
   `desktop/crates/sshterm-desktop/i18n/<en|ja>/sshterm_desktop.ftl` and, for
   the mobile app, `lib/l10n/app_<en|ja>.arb`.
+- The lists of connections in `network.md` (both guides, both languages) come from
+  the app's network ledger: `tool/network_ledger.py markdown <ja|en>` in
+  `_OUTPUT_APPS/ssh-term`. Do not edit them by hand: change
+  `network-ledger.json`, run it again and replace them. "Check it yourself" is
+  written by hand.
 - The pages are for search engines (`/<desktop|mobile>/docs/sitemap.xml`); the
   digest files are `noindex`, since they repeat the pages.
 

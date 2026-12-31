@@ -64,16 +64,17 @@ A key you trust is checked on every connection. If the server shows a different 
 
 ## What leaves the app {#network}
 
-The app does not collect or send usage data or crash reports. Besides SSH, the app or your host connects in these cases:
+The app does not collect or send usage data or crash reports. Besides SSH, the app or your host connects mainly in these cases. [Network activity](network) lists every destination, what is sent, how to stop it and how to check it yourself.
 
 | To | When | What |
 |---|---|---|
-| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications, with the host name, the project (or nickname and task), tool names and the text of an agent's question |
+| ntfy, Slack, Discord, Telegram | When [push notifications](notifications) are on | The host sends notifications. They carry what you chose under “[What notifications carry](notifications#content)”: at most the names of the host, project, task and schedule, the nickname (which may be the first line of your first prompt), tool names and an agent's question. The IDs of the host and the session are always there |
 | sshterm.iru-yo.com | At most once a day | Reads a file of polls and announcements. Nothing is sent |
 | GitHub | When stagent, a small helper program, is installed on a host | Downloads stagent, on the host or, if that fails, on the phone |
 | GitHub | When you use the [GitHub screen or tasks](tasks) | `gh` on the host talks to GitHub |
 | Anthropic, OpenAI, Google | When [usage limits](usage) are measured | The host asks for them. Measuring with the private API, off at first, uses the agent's login token |
-| App Store, Google Play | For tips and reviews | Handles the purchase or review |
+| App Store, Google Play | At launch, to finish tips left unfinished, and for tips and reviews | Handles the purchase or review |
+| Google (Android only) | When the Google libraries for purchases or for reading QR codes run | Diagnostics on how the library is used and performs. Google decides what is in them |
 | Google Fonts | The first time you use a font that does not come with the app | Downloads the font. Even with the default settings, this includes the fonts for the app's screens, Japanese and similar text, and symbols (Noto Sans) |
 
 To stop reading the polls file, turn off “Show polls” under “About” in the settings. Tapping a poll opens your browser, and you answer on that page. The link has a random string, different for each poll, so that one person is not counted twice.
@@ -82,7 +83,9 @@ The theme gallery, the contact form and the terms open in your browser when you 
 
 ## What goes on your hosts {#on-host}
 
-Using the agent features or kept shells puts stagent on the host, in `~/.ssh-term/agent`. Preparing a host also adds lines to the settings files of the shell and the agents, after showing you the changes. With the agent features off, nothing is installed on your hosts. To remove it, see [Preparing a host](host-setup).
+Using the agent features or kept shells puts stagent on the host, in `~/.ssh-term/agent`. Preparing a host also adds lines to the settings files of the shell and the agents, after showing you the changes. With the agent features off, nothing is installed on your hosts. To remove everything, use [“Leave SSH Term”](leave).
+
+Each time an agent's turn starts, the tracked and untracked files of its work tree (not the ignored ones) are recorded in that repository under `refs/stagent/`, so that you can [restore them](playback#restore). By default they are deleted after 3 days, and also when you clean up the host in “Leave SSH Term”. They are not sent off the host.
 
 ## Connections from other apps (Android) {#external}
 
@@ -95,5 +98,6 @@ With “Connect via Intent” on, under “External App Integration” in the se
 - A forgotten PIN cannot be reset. If biometrics still opens the app, transfer or back up. If not, the only way is to erase the app's data, connections and keys included.
 - Connections, passwords, private keys and the command history are stored encrypted; the encryption key is in the iOS keychain or the Android Keystore. The OS's device backup may include them, still encrypted.
 - Server keys: you trust one the first time, and it is checked every time after. If it changes, the connection is blocked with “Server key changed”.
-- Other traffic: push destinations (from the host, with host, project and tool names and question text), the polls file (read at most once a day, can be turned off), GitHub (stagent, and `gh` on the host), usage limits (from the host to Anthropic, OpenAI or Google), the stores (tips, reviews), Google Fonts (including the default Noto Sans).
+- Other traffic: push destinations (from the host, with what you chose under “What notifications carry” and the IDs of the host and session), the polls file (read at most once a day, can be turned off), GitHub (stagent, and `gh` on the host), usage limits (from the host to Anthropic, OpenAI or Google), the stores (at launch, tips, reviews), Google Fonts (including the default Noto Sans), and on Android diagnostics of Google's libraries. The full list is under “About” → “Network activity” in the settings.
+- Left on your hosts: stagent (`~/.ssh-term/agent`), the lines added by the preparation, and files recorded before each turn (`refs/stagent/` in the repository, 3 days). “Leave SSH Term” removes them.
 - “Connect via Intent” on Android is off at first.

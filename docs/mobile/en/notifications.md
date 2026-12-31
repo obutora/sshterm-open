@@ -10,11 +10,12 @@ First [prepare the host](host-setup) you want to hear from.
 ## Receive in ntfy {#ntfy}
 
 1. Turn on “Push notifications” in the settings.
-2. Choose “In the ntfy app”. A destination for this phone is made.
-3. Subscribe in the ntfy app.
+2. The first time, choose “[What notifications carry](#content)” and tap “Next”. “Up to project names” is selected at first. You can change it later.
+3. Choose “In the ntfy app”. A destination for this phone is made.
+4. Subscribe in the ntfy app.
    - Android: tap “Open in ntfy”. If ntfy is not installed, the store opens.
    - iPhone and iPad: install it with “Get ntfy”, tap “Copy the topic URL”, then tap + in the ntfy app and paste it.
-4. Tap “Next” to get a test from a host. If it arrived, tap “Yes”.
+5. Tap “Next” to get a test from a host. If it arrived, tap “Yes”.
 
 ![The “Subscribe in the ntfy app” sheet with Open in ntfy and Copy the topic URL](/mobile/img/notifications-ntfy-en.webp "300x328")
 
@@ -24,13 +25,13 @@ Prepared hosts get the destination by themselves when they are connected. If non
 
 ## Receive in Slack, Discord or Telegram {#chat}
 
-1. In “Push notifications”, choose “In Slack, Discord or Telegram”. If you already use ntfy, choose “Add a chat destination”.
+1. In “Push notifications”, choose “In Slack, Discord or Telegram”. The first time you turn notifications on, you choose “What notifications carry” before that. If you already use ntfy, choose “Add a chat destination”.
 2. Choose the service and follow the “Steps” on the screen to make a URL. Telegram uses a bot token and a chat_id.
 3. Paste it and save. A test arrives.
 
 “Copy for an agent” gives you instructions you can hand to an agent.
 
-![The Push notifications page with ntfy and Slack as destinations](/mobile/img/notifications-page-en.webp "300x423")
+![The Push notifications page with ntfy and Slack as destinations](/mobile/img/notifications-page-en.webp "300x592")
 
 - ntfy and a chat destination work at the same time. You can have one chat destination.
 - Use a channel only you are in. Anyone who knows the URL or token can post there or control the bot.
@@ -59,13 +60,27 @@ No push is sent:
 
 ## What a notification says and opens {#content}
 
-The title reads like “host · agent · project”. If the agent has a [nickname](agents#marks), that is shown. The text is short, such as “Needs approval”, sometimes with the name of the tool. When an agent asks a question, the text is the question.
+“What notifications carry” under “Push notifications” sets how much a notification says, for every destination and kind.
+
+| Choice | Title | Text |
+|---|---|---|
+| Just the alert | SSH Term | A fixed phrase such as “Needs approval” |
+| Up to project names | host · agent · project folder | A fixed phrase |
+| Up to questions | host · [nickname](agents#marks) if there is one, else host · task · agent · folder. For a schedule, its name | Also the name of the tool, and the question an agent asks |
+
+![The “What notifications carry” sheet: Just the alert, Up to project names or Up to questions, then Next](/mobile/img/notifications-content-en.webp "300x446")
+
+A nickname may be given automatically from the first line of your first prompt, and a schedule is at first named after the start of its prompt. “Up to project names” leaves out nicknames, the names of tasks and schedules, tool names and questions. In a worktree, the original repository's name is shown instead of the worktree's.
+
+Phones that already used notifications stay on “Up to questions”. Whatever you choose, the link carries the IDs of the host and the session, and the kind of notification can be told. Notices inside the app do not change.
+
+stagent on the host leaves the rest out. A host with an older stagent sends everything, including nicknames, tool names and questions, until it is updated. If its row says “Sending everything (stagent needs an update)”, tap it to update.
 
 Tap an ntfy notification to open SSH Term at that agent. In Slack, Discord or Telegram, tap “Open in SSH Term” in the message. It opens through a page in the browser.
 
 Notifications of a host this phone has never connected to cannot be opened.
 
-With ntfy, host names, nicknames, project names, tool names and questions pass through the ntfy server (ntfy.sh by default). In a chat service they stay there, and everyone in the channel can read them.
+What you chose to include passes through the ntfy server (ntfy.sh by default). In a chat service it stays there, and everyone in the channel can read it.
 
 | Destination | Next notification of the same agent | After you answer |
 |---|---|---|
@@ -110,7 +125,8 @@ The host's row shows its state and last failure. Use “Send a test” and answe
 - ntfy: “Open in ntfy” on Android; on iPhone and iPad copy the topic URL and paste it with + in ntfy. Then send a test.
 - Sent by default: approvals, input, finished turns, failures, abnormal exits, schedules, usage limits, agent requests. Terminal notifications are off.
 - Nothing is pushed while you use that terminal at the PC, or while SSH Term is in front watching the host.
-- Title: host, agent, project (or the nickname). Text: a short state and tool name, or the agent's question. Tapping an ntfy notification opens the agent; in chat services, tap “Open in SSH Term” in the message.
+- “What notifications carry”: just the alert (title “SSH Term”), up to project names (preselected when first turned on), or up to questions (phones that already used notifications; also nicknames, names of tasks and schedules, tool names and questions; a nickname may be the first line of the first prompt). The title at “up to project names” is host, agent and project folder. The IDs of the host and session stay in the link. An older stagent sends everything until updated.
+- Tapping an ntfy notification opens the agent; in chat services, tap “Open in SSH Term” in the message.
 - On Android ntfy replaces notifications and clears them when resolved; on iPhone and iPad they stay. Discord and Telegram change to “Resolved”; Slack messages stay.
 - “Mute” is per agent, “Don't send from this host” per host. Hosts stop the next time they are connected.
 - In-app notifications and tab marks are set per state under “Activity” in the settings. Schedules, usage limits and terminal notifications follow “What to send”.

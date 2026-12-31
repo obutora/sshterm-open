@@ -55,10 +55,27 @@ When the agent waits for an answer, a card appears under the conversation.
 - An option that takes text opens an input box.
 - “Cancel (Esc)” closes the question without an answer.
 
-![An approval card: the command to run, and choices such as Yes and No](/mobile/img/chat-approval-en.webp "300x350")
+![An approval card: “Facts from stagent” with the place, the command and what the agent may do, then choices such as Yes and No](/mobile/img/chat-approval-en.webp "300x471")
 ![A question card asking for a currency, with a description under each choice](/mobile/img/chat-question-en.webp "300x388")
 
 The options are read from the terminal screen. If the screen changed just before your tap, nothing is sent. Check the card and tap again. If the question cannot be read, “Show the terminal” appears so you can answer there.
+
+### Check before you approve {#approval-facts}
+
+The box “Facts from stagent” above the choices tells what you are about to allow, in the same order for every agent.
+
+1. Where: the host, the working folder and the branch
+2. The command to run, or the files to change
+3. Files it touches: whether a file is outside the working folder (file changes only)
+4. [What it may do](agents#anything) without asking
+
+The text under the box, “What the agent's screen says”, is read from the agent's screen.
+
+- A long command is folded. Tap “Part of it is hidden” to read all of it.
+- A line break shows as `⏎`, and characters that are invisible or turn text around show as marks such as `⟨U+202E⟩`.
+- “Cannot tell” means SSH Term could not confirm which request the choices answer. That happens when the command is too long for the screen, for plans, MCP tools and web fetches, for file changes in Codex, and for Oh My Pi. Check it in the terminal before you answer. An older stagent on the host also shows “Cannot tell”.
+
+If another request takes its place while you read, tapping a choice sends nothing. Check the choices and choose again.
 
 ## Stop the agent {#stop}
 
@@ -90,6 +107,7 @@ Close any menu on the agent's screen before you book. If anything is typed into 
 - No attach button. Send the file with “Upload” on the mode bar and paste the copied path.
 - “Sent prompts” puts an earlier prompt back into the box.
 - Answer approvals and questions on the card; if it cannot be read, answer in the terminal.
+- Above the choices of an approval, “Facts from stagent”: where (host, folder, branch), the command or the files to change, whether a file is outside the folder, and what the agent may do. “Cannot tell” if it is not certain which request the choices answer; check in the terminal then. If another request takes its place while you read, nothing is sent.
 - The stop button shows only while the agent works and the box is empty. None for Pi, Copilot CLI and Grok Build.
 - You can read tool input and output, changed files and diffs per turn, and subagents' conversations.
 - Unsent text on the PC is cleared by default. Change it under “Chat view” in the settings.

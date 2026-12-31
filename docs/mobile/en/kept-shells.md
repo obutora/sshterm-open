@@ -84,13 +84,17 @@ You can open the kept shells on a host even when they have no tab.
 2. Under the host's card, tap “View N ended · N kept shells”.
 3. Pick one under “Kept shells” and tap “Open in terminal”.
 
-![The list of kept shells, each with Open in terminal and End](/mobile/img/kept-shells-list-en.webp "300x438")
+![The list of kept shells, each with Open in terminal, Command for your terminal and End](/mobile/img/kept-shells-list-en.webp "300x569")
 
 While tabs are open, the same host cards are under the tab count at the top → “New Tab” → “Connections”.
 
 “End” ends that shell. The [list of open tabs](tabs) also shows each host's kept shells below the tabs.
 
 Kept shells stay on the host, so you can open the same one from another phone or from SSH Term Desktop, even at the same time.
+
+Your own terminal can open it too. “[Command for your terminal…](agents#open-elsewhere)” in the same list gives you the command to copy.
+
+“[Play back](playback)” in the tab's menu goes back in time through the output, for example of the time you were away.
 
 To tell them apart, long-press the tab and choose “Set nickname”. It can be up to 40 characters, and your other devices show the same name.
 
@@ -123,6 +127,7 @@ A reboot of the host stops both kinds of shell.
 - Hosts: Linux, Mac, Windows (default shell cmd or PowerShell, not Git Bash). On Windows, tools reached through a junction you created, such as scoop shims, may not run. WSL may stop after you disconnect.
 - Reconnecting: up to 10 automatic tries over about 100 seconds. A kept shell comes back as it was, with missed output; an ordinary terminal gets a new shell. Android keeps the connection in the background until 15 minutes after the last input.
 - Closing the tab: “Keep running on host” or “End kept shell”; asks each time by default. Closed ones can be brought back for 30 seconds (off, or 10 seconds to 10 minutes).
-- Return: “Agent” on the home screen → “View N ended · N kept shells” under the host's card → “Open in terminal”. While tabs are open, the same card is under the tab count → “New Tab” → “Connections”. Other devices and SSH Term Desktop can open the same shell.
+- Return: “Agent” on the home screen → “View N ended · N kept shells” under the host's card → “Open in terminal”. While tabs are open, the same card is under the tab count → “New Tab” → “Connections”. Other devices and SSH Term Desktop can open the same shell, and so can your own terminal with “Command for your terminal…” (`stagent attach`).
+- “Play back” in the tab's menu shows the kept output at any past time.
 - A host reboot stops them. On Linux and Mac hosts, restore them from “Stopped shells” within 7 days. Automatic restore is off by default. A tab that is still open gets its shell back on reconnecting, whatever the setting.
 - Commands after connecting are sent only to a new shell.
