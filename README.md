@@ -321,7 +321,8 @@ foot (`invite` in `GUIDES`). The mobile app's sales page is another site
   search results, in the words people search with.
 - "Use cases" holds the pages that answer a question rather than explain a
   feature: watching Claude Code and Codex over SSH, typing Japanese, moving a
-  session, Remote Control or SSH. Each says when another app or way is enough,
+  session, T3 Code or SSH Term, using the two together, Remote Control or SSH.
+  Each says when another app or way is enough,
   what is not supported or not checked, and on which date it was checked. Check the linked
   sources again, and change the date, when you edit them. One page per question:
   add to the page that already answers it, and look at the blog's keyword table
