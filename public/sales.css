@@ -191,7 +191,7 @@ details.nav-lang { position: relative; }
 }
 .nav-lang div a { padding: 7px 12px; }
 
-@media (max-width: 1059px) {
+@media (max-width: 1119px) {
   .top nav .nav-link { display: none; }
   .top nav .nav-lang { padding-left: 0; border-left: 0; }
 }
