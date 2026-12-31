@@ -36,6 +36,8 @@ If the agent list says “Waiting for confirmation: this host's key needs checki
 
 If a server supports only old methods such as SHA-1 or CBC, the app shows the reason and how to fix the server. If you cannot fix it, tap “Allow legacy algorithms for this connection and reconnect”. These methods are weak, so this applies to that connection only. You can turn it off again in the connection's settings.
 
+If only RSA key authentication fails on a server older than OpenSSH 7.2, turn on “Allow legacy algorithms for this connection” in the connection.
+
 ## Sessions drop often {#drops}
 
 - **Keep the shell when the connection drops**: use a [kept shell](kept-shells). Turn on “Keep the shell on the host” in the connection's settings and open the tab again. The shell keeps running on the host, and you continue where you were after reconnecting.
@@ -107,7 +109,7 @@ The PIN cannot be reset. What you can do is under [If you forget the PIN](securi
 <!-- digest -->
 - No connection: the terminal shows the reason. Authentication = user name, password, key; cannot reach = server, network, VPN; refused = port and sshd; timed out = address and firewall; host name not found = typos and DNS. “Jump host …” means it failed at the jump host.
 - “Server key changed”: tap “Trust the new key” only if you know why.
-- Servers with old methods only: “Allow legacy algorithms for this connection and reconnect”.
+- Servers with old methods only: “Allow legacy algorithms for this connection and reconnect”. If an RSA key is refused by a server older than OpenSSH 7.2, turn on “Allow legacy algorithms for this connection” in the connection.
 - Drops: use a kept shell, or `tmux attach` in “Reconnect Commands”. In the background, Android keeps the connection for 15 minutes after the last action; iPhone and iPad can drop it sooner. The app reconnects when you return. Automatic tries stop after about 100 seconds.
 - tmux scrolling: `set -g mouse on` in `~/.tmux.conf`, or copy mode (Ctrl+b, [).
 - Typing: “IME” on the mode bar (Ctrl+E) for Japanese and similar. Ctrl+E and Ctrl+R are taken by the app; both can be turned off in the settings.
