@@ -13,6 +13,8 @@ Click the tree button (“Open filer”) in the header of a terminal or agent pa
 
 The filer does not follow later `cd` commands. Click “Go to the terminal's folder” to catch up.
 
+When you close the filer, you go back to the terminal or chat you opened it from.
+
 ## Search {#search}
 
 | Action | Mac | Windows and Linux |
@@ -56,7 +58,7 @@ Folders go with everything in them. If a file with the same name exists, you are
 The filer needs SFTP, so it does not work where SFTP is turned off or on hosts reached through WSL. To open files in WSL, run sshd inside WSL and connect to that.
 
 <!-- digest -->
-- Open it with the tree button in the header of a terminal or agent pane. Works on local files and, over SFTP, on remote ones.
+- Open it with the tree button in the header of a terminal or agent pane. Works on local files and, over SFTP, on remote ones. Closing it goes back to the terminal or chat it was opened from.
 - Search: file names with Cmd+P / Ctrl+P, in files with Cmd+Shift+F / Ctrl+Shift+F (plain text). Follows `.gitignore` in git repositories.
 - Built-in editor: syntax colors, save (Cmd+S / Ctrl+S), go to line (Ctrl+G), find and replace. Asks when the file changed outside. Binary files and files over 5 MB are not shown.
 - Right-click to create, rename, delete, copy a path, download. Local deletes go to the trash; remote deletes are final.
