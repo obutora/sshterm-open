@@ -34,6 +34,14 @@ In the input box you can also:
 
 Tap “IME” again to go back. Change the text size of the box under “IME Input Box” in the settings.
 
+### Make full-width letters half-width {#half-width}
+
+If full-width letters or digits slip into a command, they get a wavy underline, and “Make half-width” appears above the box. Full-width symbols and spaces next to letters or digits are marked too.
+
+Tap “Make half-width” to change only the marked characters. For example, `ｌｓ　－ｌａ` becomes `ls -la`. Nothing is sent. If you want the text as it is, just send it.
+
+Symbols with only Japanese around them, such as the `！` in `直して！`, are not marked. Nor is text you are still converting.
+
 ## The key toolbar {#key-toolbar}
 
 At first it holds these keys, from the left:
@@ -138,6 +146,7 @@ Some things differ by device.
 
 <!-- digest -->
 - Text that needs conversion (Japanese and so on): IME mode, with “IME” on the mode bar or Ctrl+E on an external keyboard. Sending adds Enter. Line break: the button or Shift+Enter.
+- Full-width marks in IME mode: full-width letters and digits, and full-width symbols and spaces next to them, get a wavy underline. “Make half-width” changes only the marked characters (`ｌｓ　－ｌａ` → `ls -la`). Nothing is changed by itself, and sending is not blocked. Symbols with only Japanese around them and text still being converted are not marked.
 - Key toolbar: arrows, Esc, Tab, C-C, tmux, Home/End, F1–F12 and more. Ctrl, Alt and Shift buttons (“Modifiers”) are hidden at first. After a key on the phone's keyboard they stay on; tap again to turn off. Hold a key to repeat.
 - Change it under “Input Assist Toolbar” in the settings: visibility, order, new buttons, your own groups, 1 or 2 rows, hiding whole bars, reset.
 - Custom commands: made in “Custom Commands” on the same screen, sent with one tap. Add Enter at the end to run them.

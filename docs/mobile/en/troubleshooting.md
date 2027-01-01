@@ -64,6 +64,7 @@ Without it, enter tmux's copy mode with `Ctrl+b`, `[`, and swipe there. For scro
 - **You cannot type Japanese, Korean or Chinese**: tap “IME” on the mode bar, type in the box that appears and send it. On a hardware keyboard, press `Ctrl+E`.
 - **`Ctrl+E` or `Ctrl+R` does not reach the shell**: the app uses them. Turn `Ctrl+E` off or change it under “Keyboard Shortcuts” in the settings. For `Ctrl+R`, turn off “Ctrl+R opens in-app history” under “Command History”.
 - **The keys or bars are missing**: turn on “Key toolbar” and “Mode bar” under “Input Assist Toolbar” in the settings. On a wide screen with a hardware keyboard, tap “Keys” at the bottom right.
+- **Text is garbled**: the server may not use UTF-8. Choose its encoding under [“Character encoding”](connections#encoding) in the connection.
 - **Characters show as boxes**: choose a font for that language in “CJK Font (Fallback)” under “Text” in the settings.
 
 How to type is on [Typing](typing), and the shortcuts are on [Wide screens and keyboards](wide#keyboard).
@@ -112,7 +113,7 @@ The PIN cannot be reset. What you can do is under [If you forget the PIN](securi
 - Servers with old methods only: “Allow legacy algorithms for this connection and reconnect”. If an RSA key is refused by a server older than OpenSSH 7.2, turn on “Allow legacy algorithms for this connection” in the connection.
 - Drops: use a kept shell, or `tmux attach` in “Reconnect Commands”. In the background, Android keeps the connection for 15 minutes after the last action; iPhone and iPad can drop it sooner. The app reconnects when you return. Automatic tries stop after about 100 seconds.
 - tmux scrolling: `set -g mouse on` in `~/.tmux.conf`, or copy mode (Ctrl+b, [).
-- Typing: “IME” on the mode bar (Ctrl+E) for Japanese and similar. Ctrl+E and Ctrl+R are taken by the app; both can be turned off in the settings.
+- Typing: “IME” on the mode bar (Ctrl+E) for Japanese and similar. Ctrl+E and Ctrl+R are taken by the app; both can be turned off in the settings. Garbled text: set “Character encoding” in the connection to the server's.
 - Agent missing: check “Agent features”, the host's preparation and the card's line about agents not shown. Start it again in a new terminal after preparing. Agents in IDE extensions cannot be shown.
 - Notifications: try “Send a test”. Check the receiving app's OS permission, muting and the host's status. None while you are at the PC or watching the host in the app.
 - Contact: “Contact Us” under “About” in the settings. The version is at the bottom of the settings.
