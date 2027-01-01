@@ -18,6 +18,8 @@ Windows 11（x64）で動きます。管理者の権限は要りません。
 1. [SSHTermDesktop-Setup.exe](https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe) を実行します。
 2. 「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を選びます。インストーラーに署名がないために出る確認です。
 
+[Microsoft Store](https://apps.microsoft.com/detail/9P4D7JP4VDQ7) からも入れられます。この確認は出ず、更新は Store が行います。新しい版が届くのは遅れることがあります。
+
 `stagent.exe` が止められたと出たときは、[困ったとき](troubleshooting#windows-blocked)を見てください。
 
 ## Linux に入れる {#linux}
@@ -75,7 +77,7 @@ agent を一覧に出すには、ホストを 1 回だけ準備します。
 
 <!-- digest -->
 - Mac（macOS 13 以降）: DMG を開いて「アプリケーション」に入れる。ほかの場所では自動更新とログイン時の起動が動かない。
-- Windows 11（x64）: Setup.exe を実行。管理者の権限は不要。SmartScreen は「詳細情報」→「実行」。
+- Windows 11（x64）: Setup.exe を実行。管理者の権限は不要。SmartScreen は「詳細情報」→「実行」。Microsoft Store からも入れられる（この確認は出ない）。
 - Linux（x86_64、glibc 2.39 以降）: tar.gz を `~/.local/share` に展開し、`sshterm-desktop/sshterm-desktop` を起動。OS の通知・通知領域・ログイン時の起動・パスワードの保存・透過はない。
 - 最初の手順: ホストのページ →「このホストの agent を使えるようにする」→ 書き換えるファイルを確かめて「設定する」→ 新しい端末で agent を起動すると一覧に出る。
 - Mac の権限: 通知は SSH Term Desktop、フルディスクアクセスと画面収録は SSH Term Agent に許可する。どれも任意。

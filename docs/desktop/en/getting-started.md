@@ -18,6 +18,8 @@ Needs Windows 11 (x64). Admin rights are not needed.
 1. Run [SSHTermDesktop-Setup.exe](https://github.com/obutora/sshterm-desktop/releases/latest/download/SSHTermDesktop-Setup.exe).
 2. If you see “Windows protected your PC”, choose “More info”, then “Run anyway”. Windows asks because the installer is not signed.
 
+You can also install it from the [Microsoft Store](https://apps.microsoft.com/detail/9P4D7JP4VDQ7). That warning does not appear, and the Store updates the app. New versions can arrive there later.
+
 If Windows blocks `stagent.exe`, see [Troubleshooting](troubleshooting#windows-blocked).
 
 ## Install on Linux {#linux}
@@ -75,7 +77,7 @@ The app follows your OS at first. Under “Language” in the settings you can p
 
 <!-- digest -->
 - Mac (macOS 13+): open the DMG and put the app in Applications. Elsewhere, self-update and launch at login do not work.
-- Windows 11 (x64): run Setup.exe. No admin rights. For SmartScreen, choose “More info” → “Run anyway”.
+- Windows 11 (x64): run Setup.exe. No admin rights. For SmartScreen, choose “More info” → “Run anyway”. Also in the Microsoft Store, without that warning.
 - Linux (x86_64, glibc 2.39+): unpack the tar.gz into `~/.local/share` and run `sshterm-desktop/sshterm-desktop`. No OS notifications, tray icon, launch at login, saved passwords or transparency.
 - First step: host page → “Make the agents on this host available” → check the files to change → “Set up” → start an agent in a new terminal, and it appears in the list.
 - Mac permissions, all optional: Notifications for SSH Term Desktop; Full Disk Access and screen recording for SSH Term Agent.
