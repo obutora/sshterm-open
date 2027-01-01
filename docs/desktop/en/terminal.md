@@ -17,6 +17,8 @@ Set the starting folder with “Folder to open terminals in” on the host page.
 
 `Cmd+F` / `Ctrl+Shift+F` searches the screen and up to 10,000 lines of scrollback. `Enter` goes to the previous (older) match, `Shift+Enter` to the next. “Aa” matches case, “.*” uses regular expressions.
 
+The search ignores the difference between full-width and half-width characters, and between hiragana and katakana: `データ` also finds `ﾃﾞｰﾀ` and `でーた`. `か` does not find `が`. Letters stored in parts, as in some file names made on a Mac, are found as well: `が`, `한` or `ệ` finds them. With “Aa” or “.*” on, the search tells these forms apart too.
+
 ![Searching a terminal for “payment”: the search box at the top right, the matches highlighted](/desktop/img/docs/terminal-search-en.webp "800x458")
 
 ## Copy and paste {#copy}
@@ -27,6 +29,8 @@ Set the starting folder with “Folder to open terminals in” on the host page.
 | Paste | `Cmd+V` | `Ctrl+Shift+V` or `Ctrl+V` |
 | Copy the last command's output | `Cmd+Shift+O` | `Ctrl+Shift+O` |
 | Previous, next prompt | `Cmd+↑`, `Cmd+↓` | `Ctrl+Shift+PageUp`, `Ctrl+Shift+PageDown` |
+
+Double-click to select a word. In Japanese text, a word ends at punctuation, brackets and full-width spaces, and where kanji, hiragana, katakana and Latin letters or digits meet. Double-click `設定` in `設定ファイルを読み込みます。` and only `設定` is selected. A word that mixes kanji and hiragana is cut in the middle; double-click and drag to widen it.
 
 Copying a command's output and moving between prompts need a shell that marks its prompts (OSC 133). [Preparing the host](hosts#prepare) adds the marks; some shells, such as fish 4, send them already.
 
@@ -43,6 +47,8 @@ Copying a command's output and moving between prompts need a shell that marks it
 | `y` | Copy and leave |
 | `/`, `?`, `n`, `N` | Search; next and previous match |
 | `Esc`, `q` | Drop the selection, leave |
+
+In Japanese text, `w` `b` `e` stop at the same places as a [double-click](#copy).
 
 ## Open links and file paths {#links}
 
@@ -73,7 +79,8 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 
 <!-- digest -->
 - Open: the + beside “Terminals”; a new tab with Cmd+T / Ctrl+Shift+N (same host and folder); a split with Cmd+D / Ctrl+Shift+D.
-- Search: Cmd+F / Ctrl+Shift+F, up to 10,000 lines, with match case and regular expressions.
+- Search: Cmd+F / Ctrl+Shift+F, up to 10,000 lines. It ignores full-width or half-width, hiragana or katakana, and letters stored in parts (`か` and `が` stay different). Match case and regular expressions are available; with either one on, these forms are told apart too.
+- Double-click selects a word. Japanese words end at punctuation, brackets, full-width spaces, and where kanji, hiragana, katakana and Latin letters or digits meet. `w` `b` `e` in copy mode do the same.
 - Copy mode: Cmd+Shift+X / Ctrl+Shift+X. Select with vi keys, copy with `y`.
 - With prompt marks (OSC 133): jump between prompts, and copy only the last command's output (Cmd+Shift+O / Ctrl+Shift+O).
 - Cmd-click / Ctrl-click opens URLs, and `path:line:column` in the built-in filer.

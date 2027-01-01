@@ -1,7 +1,7 @@
 ---
 title: Connect hosts
 search: Connect SSH hosts from ~/.ssh/config and WSL
-description: Connect your own machine and SSH hosts, prepare them for agents, and use kept shells, WSL, hiding and deleting.
+description: Connect your own machine and SSH hosts, prepare them for agents, and use kept shells, character encodings, WSL, hiding and deleting.
 ---
 A host is a machine that runs your agents and terminals. Your own machine needs no SSH; every other host is reached directly over standard SSH. There is no relay server in between.
 
@@ -48,6 +48,16 @@ Turn it on or off with “Keep shells running on the host (persistent shell)” 
 
 If a Linux host stops your programs when you log out, the preparation offers “Keep running after logout”.
 
+## Character encoding {#encoding}
+
+Some old servers and network devices do not use UTF-8, and their text comes out garbled. For those, pick the host's encoding under “Character encoding” in “Overview” on the host page. The app does not detect it. It is UTF-8 at first, and a change applies to the terminals you open next. Your own machine does not have this setting.
+
+You can choose UTF-8, Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5.
+
+- Only what goes through the terminal is converted. File names and files in the [filer](filer) stay UTF-8.
+- Text with characters the encoding does not have, such as emoji, is not sent, and the app tells you.
+- [Kept shells](#kept-shells) work only with UTF-8, because stagent does. With another encoding you get a plain SSH shell, which ends when the connection drops.
+
 ## The host page {#host-page}
 
 Open it from the host's heading. Its tabs are:
@@ -56,7 +66,7 @@ Open it from the host's heading. Its tabs are:
 
 | Tab | What it is for |
 |---|---|
-| Overview | Preparation, kept shells, the folder for new terminals, disconnecting, removing stagent |
+| Overview | Preparation, kept shells, the folder for new terminals, the [character encoding](#encoding), disconnecting, removing stagent |
 | Tasks | Listing and cleaning up [tasks](tasks) |
 | Worktrees | Listing and removing [worktrees](tasks#worktrees) |
 | Scheduled runs | Creating [scheduled runs](schedules) and reading their history |
@@ -88,5 +98,6 @@ Hide and delete are in the right-click menu of the host's row. Drag hosts to reo
 - Add a host: the add button (+) above the list. Change it later with “Edit” in its right-click menu. Passwords go into the OS keychain (not on Linux: leave the field empty there). Commands on connect and reconnect can be set.
 - Prepare a host: once, on the host page. It adds shell settings (bash, zsh, fish, PowerShell) and agent hooks so agents from your usual terminal appear in the list. Start agents again in a new terminal afterwards.
 - Kept shells keep running on the host after the app closes. On by default for your own machine, off for SSH hosts.
+- Character encoding: in “Overview” on an SSH host's page (UTF-8 by default, not detected). Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5. It applies to terminals opened next, and to the terminal only; the filer stays UTF-8. Text with characters the encoding lacks is not sent, and the app says so. Anything but UTF-8 means a plain SSH shell, not a kept one.
 - A Windows host can run everything in WSL (“Run on”), but then the filer is not available.
 - Disconnecting, hiding or deleting a connection never stops agents or kept shells. “Remove stagent” does make agents, kept shells and scheduled runs unavailable, for the mobile app too.

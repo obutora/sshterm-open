@@ -24,6 +24,8 @@ Look at “Not shown here” on the host page first. It gives the reason and wha
 - **stagent needs an update**: choose “Retry” in the list. stagent is updated when the app connects again.
 - **Git Bash is the default shell**: on the Windows host, set sshd's `DefaultShell` to PowerShell or cmd.
 
+If it connects but the text is garbled, set [“Character encoding”](hosts#encoding) on the host page to the server's.
+
 ## Windows blocked stagent.exe {#windows-blocked}
 
 `stagent.exe` is not signed, so Windows may block it.
@@ -54,7 +56,7 @@ If they cannot read Documents, Desktop or external disks, grant Full Disk Access
 
 <!-- digest -->
 - Agent missing: “Not shown here” on the host page gives the reason. Usually the host is not prepared, the terminal was open before that, the shell's function was bypassed, or it runs in an ordinary SSH terminal. Agents in IDE extensions cannot be shown.
-- No connection: test `ssh <host>`. Match, ProxyCommand and % tokens are not supported. If the host key changed, ask the administrator before fixing known_hosts.
+- No connection: test `ssh <host>`. Match, ProxyCommand and % tokens are not supported. If the host key changed, ask the administrator before fixing known_hosts. Garbled text: set “Character encoding” on the host page to the server's.
 - Windows blocks the unsigned `stagent.exe`: turn off Smart App Control, have an administrator allow it, or exclude it in Defender.
 - No notifications: check the OS permission, “Notifications” in the settings, and muting. None on Linux.
 - Protected folders on Mac: grant Full Disk Access to SSH Term Agent; reopen the session if needed.
