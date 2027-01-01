@@ -30,6 +30,8 @@ You can scroll back 10,000 lines at first. “Scrollback Lines” in the setting
 
 ![The word “test” selected in the terminal, with a handle at each end and a menu: Copy, Paste and Select All](/mobile/img/terminal-select-en.webp "300x323")
 
+In Japanese text, a word ends at punctuation, brackets and full-width spaces, and where kanji, hiragana, katakana and Latin letters or digits meet. Long-press `設定` in `設定ファイルを読み込みます。` and only `設定` is selected. A word that mixes kanji and hiragana is cut in the middle; drag the dots to widen it.
+
 The menu also has “Paste” and “Select All”. “Select All” takes the screen you are looking at. Long-press an empty spot to get the menu without a selection.
 
 With a mouse or trackpad, right-click for a similar menu. The keys for external keyboards are in [Typing](typing#hardware-keyboard).
@@ -66,7 +68,9 @@ Tap “Select” again to leave. You cannot type into the terminal in select mod
 
 ![A search for “error” in the terminal; both matches are colored](/mobile/img/terminal-search-en.webp "300x323")
 
-“Aa” matches case, “.*” uses regular expressions. On an external keyboard, `Enter` goes to the older match, `Shift+Enter` to the newer one, and `Esc` closes the search.
+The search ignores the difference between full-width and half-width characters, and between hiragana and katakana: `データ` also finds `ﾃﾞｰﾀ` and `でーた`. `か` does not find `が`. Letters stored in parts, as in some file names made on a Mac, are found as well: `が`, `한` or `ệ` finds them.
+
+“Aa” matches case, “.*” uses regular expressions. With either one on, the search tells these forms apart too. On an external keyboard, `Enter` goes to the older match, `Shift+Enter` to the newer one, and `Esc` closes the search.
 
 ## Move between prompts {#prompts}
 
@@ -116,9 +120,9 @@ If you open a session that is also open in a terminal on a PC, it keeps the PC's
 
 <!-- digest -->
 - Scroll back by swiping. 10,000 lines by default, 1,000–50,000 with “Scrollback Lines” in the settings. Full-screen programs get a mouse wheel or arrow keys. Scroll mode always sends a wheel, which can be stray input in programs that take no mouse. tmux needs `set -g mouse on`.
-- Copy: long-press selects a word, drag the dots, then “Copy”. “Select All” takes only the visible screen. Select mode: long-press an empty spot → “Select”, or Ctrl+Shift+S. The settings can add it to the mode bar.
+- Copy: long-press selects a word, drag the dots, then “Copy”. Japanese words end at punctuation, brackets, full-width spaces, and where kanji, hiragana, katakana and Latin letters or digits meet. “Select All” takes only the visible screen. Select mode: long-press an empty spot → “Select”, or Ctrl+Shift+S. The settings can add it to the mode bar.
 - For long output, “Output” shows it as text you can select, search and copy whole.
-- Search: “Search” on the mode bar covers the screen and scrollback, with match case and regular expressions.
+- Search: “Search” on the mode bar covers the screen and scrollback. It ignores full-width or half-width, hiragana or katakana, and letters stored in parts (`か` and `が` stay different). Match case and regular expressions are available; with either one on, these forms are told apart too.
 - With prompt marks (OSC 133): move between prompts and copy one command's output. Preparing the host adds the marks.
 - Tap a URL, then “Open” or copy. File paths are not links.
 - “Upload” sends photos or files to `~/.ssh-term/uploads` on the host and puts the path on the clipboard. Needs SFTP.

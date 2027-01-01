@@ -1,7 +1,7 @@
 ---
 title: Create and edit connections
 search: SSH connections: jump hosts, Tailscale and commands on connect
-description: Every field of a connection, ways to authenticate, jump hosts, commands after connecting, the host key check, Tailscale, editing and deleting.
+description: Every field of a connection, ways to authenticate, jump hosts, commands after connecting, the host key check, Tailscale, character encodings, editing and deleting.
 ---
 A connection saves how to reach a host. Once it is saved, one tap on the home screen opens a terminal.
 
@@ -22,6 +22,7 @@ These are the fields:
 | Keep the shell on the host | Makes it a [kept shell](kept-shells). Off at first. Not shown while “Agent features” is off |
 | Initial Commands | [Commands](#commands) sent once connected |
 | Reconnect Commands | [Commands](#commands) sent after reconnecting |
+| Character encoding | For [servers that do not use UTF-8](#encoding). UTF-8 at first |
 | Allow legacy algorithms for this connection | For [old servers](#legacy). Off at first |
 
 The top of the form shows what you entered as an `ssh` command, so you can spot typos. Tap “Create” to save.
@@ -84,6 +85,16 @@ A server older than OpenSSH 7.2 may connect but refuse to log you in with an RSA
 
 This allows SHA-1 key exchange, SHA-1 signatures for host keys and your RSA login key, CBC ciphers and hmac-md5. They are weak, so allow them only where you must. A server that also has modern algorithms still gets the modern ones.
 
+## Connect to servers with garbled text {#encoding}
+
+Some old servers and network devices do not use UTF-8. For those, pick the host's encoding under “Character encoding” in the connection. The app does not detect it. Tabs that are already open change when you reopen them.
+
+You can choose UTF-8, Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5.
+
+- Only what goes through the terminal is converted. File names and files in the [filer](filer) stay UTF-8.
+- Text with characters the encoding does not have, such as emoji, is not sent, and the app tells you.
+- [Kept shells](kept-shells) work only with UTF-8. With another encoding you get a plain SSH shell, which ends when the connection drops.
+
 ## Edit, delete, reorder {#edit}
 
 - Edit: long-press the connection on the home screen, or choose “Edit connection settings” from its ⋮ menu.
@@ -110,5 +121,6 @@ The connection is chosen by name. If two have the same name, the first match ope
 - Host key: check and “Trust” the first time. If it changes, the app stops and asks.
 - Tailscale: enter the host's Tailscale name or IP in “Host”. Confirm Tailscale SSH checks with “Open verification URL”.
 - Servers with only old ciphers, and servers older than OpenSSH 7.2 that refuse an RSA login key: “Allow legacy algorithms for this connection” (off by default, weak).
+- Garbled text: set “Character encoding” in the connection (UTF-8 by default, not detected) to Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5. It applies to the terminal only; the filer stays UTF-8. Text with characters the encoding lacks is not sent, and the app says so. Anything but UTF-8 means a plain SSH shell, not a kept one.
 - Edit by long-pressing the connection or from ⋮. Deleting cannot be undone, but kept shells and agents keep running. Reorder by long-pressing in “Connections”.
 - `~/.ssh/config` is not read. On Android, “External App Integration” in the settings lets Tasker and others open a connection (off by default).

@@ -23,6 +23,8 @@ It works on these hosts:
 | Windows | Yes, if the default shell of SSH is Command Prompt or PowerShell. Not with Git Bash |
 | WSL | Yes, but WSL can stop some time after you disconnect, and the shell goes with it |
 
+Kept shells need a connection whose [character encoding](connections#encoding) is UTF-8, because stagent works in UTF-8 only. With another encoding, “Keep the shell on the host” is not available and a plain SSH shell opens.
+
 In kept shells on Windows, tools reached through a junction (a link to a folder) that you created, such as scoop shims, may not run.
 
 [Prepare a host](host-setup) explains the settings for WSL, and for Linux hosts that stop your programs when you log out.
@@ -124,7 +126,7 @@ A reboot of the host stops both kinds of shell.
 <!-- digest -->
 - A kept shell keeps running on the host when the connection drops or the app closes. stagent holds it. No tmux needed.
 - Turn on: “Agent features” in the settings, then “Keep the shell on the host” in the connection (per connection, off by default). Reopen tabs that are already open.
-- Hosts: Linux, Mac, Windows (default shell cmd or PowerShell, not Git Bash). On Windows, tools reached through a junction you created, such as scoop shims, may not run. WSL may stop after you disconnect.
+- Hosts: Linux, Mac, Windows (default shell cmd or PowerShell, not Git Bash). On Windows, tools reached through a junction you created, such as scoop shims, may not run. WSL may stop after you disconnect. Not available if the connection's “Character encoding” is not UTF-8.
 - Reconnecting: up to 10 automatic tries over about 100 seconds. A kept shell comes back as it was, with missed output; an ordinary terminal gets a new shell. Android keeps the connection in the background until 15 minutes after the last input.
 - Closing the tab: “Keep running on host” or “End kept shell”; asks each time by default. Closed ones can be brought back for 30 seconds (off, or 10 seconds to 10 minutes).
 - Return: “Agent” on the home screen → “View N ended · N kept shells” under the host's card → “Open in terminal”. While tabs are open, the same card is under the tab count → “New Tab” → “Connections”. Other devices and SSH Term Desktop can open the same shell, and so can your own terminal with “Command for your terminal…” (`stagent attach`).

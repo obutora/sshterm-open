@@ -68,7 +68,7 @@ The [desktop app](https://sshterm.iru-yo.com/desktop) shows a QR code, and you s
 
 Only the desktop app that showed the QR code can open the file. “Copy to SSH Term Desktop” in the phone's settings only explains these steps: you always start from the QR code in the desktop app.
 
-The file has the hosts' details, their initial and reconnect commands, the switches for the kept shell and “Allow legacy algorithms for this connection”, the trusted server keys and your custom themes. It leaves out “Connect through (ProxyJump)” and the other settings. Hosts that log in with “Keyboard Interactive” go without a password.
+The file has the hosts' details, their initial and reconnect commands, the character encoding, the switches for the kept shell and “Allow legacy algorithms for this connection”, the trusted server keys and your custom themes. It leaves out “Connect through (ProxyJump)” and the other settings. Hosts that log in with “Keyboard Interactive” go without a password.
 
 ## Back up and restore the settings {#backup}
 
@@ -96,5 +96,5 @@ To keep only your keys, use the backup on the [Keys](keys) page.
 - Moves: connections, passwords, keys, all settings, custom themes, background images (up to 32 MB), command history, notification destinations. Not: the app lock, the transfer password, open tabs.
 - The new phone's settings are replaced; its hosts and keys stay (for the same address it keeps its own; behind a jump host, both). The old phone keeps its data.
 - No connection: check the Wi-Fi, allow Local Network on iPhone, use a hotspot on guest Wi-Fi.
-- Desktop: scan the QR code of “Import from Mobile app” in the desktop app with the phone's camera app. Pick hosts; passwords and keys are optional (included by default). Only that PC can open the file. The switch for legacy algorithms is included; jump host choices are left out.
+- Desktop: scan the QR code of “Import from Mobile app” in the desktop app with the phone's camera app. Pick hosts; passwords and keys are optional (included by default). Only that PC can open the file. The character encoding and the switch for legacy algorithms are included; jump host choices are left out.
 - Settings backup: JSON. Leaves out connections, passwords, keys, the app lock, the “Agent features” switch, background images, the command history, achievements, layout choices such as the tab bar, and access tokens. Not encrypted. Restoring replaces the settings and adds custom themes and bookmarks.
