@@ -64,7 +64,7 @@ You can choose UTF-8, Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5
 
 Open it from the host's heading. Its tabs are:
 
-![The page of the host build-linux, with its tabs along the top and “Overview” open](/desktop/img/docs/hosts-page-en.webp "800x504")
+![The page of the host build-linux, with its tabs along the top and “Overview” open](/desktop/img/docs/hosts-page-en.webp "800x612")
 
 | Tab | What it is for |
 |---|---|

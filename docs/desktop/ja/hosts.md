@@ -64,7 +64,7 @@ UTF-8 を使わない古いサーバーやネットワーク機器で文字化�
 
 ホストの見出しから開きます。タブは次のとおりです。
 
-![build-linux のホストのページ。上にタブが並び、「概要」が開いている](/desktop/img/docs/hosts-page-ja.webp "800x503")
+![build-linux のホストのページ。上にタブが並び、「概要」が開いている](/desktop/img/docs/hosts-page-ja.webp "800x589")
 
 | タブ | できること |
 |---|---|
