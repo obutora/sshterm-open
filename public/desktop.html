@@ -76,9 +76,36 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>See who needs you.<br><span>Reply from either device.</span></h1>
-        <p class="lead">Bring local and remote Claude Code and Codex sessions into one window. See pending approvals first and reply from your computer or phone.</p>
+        <h1>Delete the app.<br><span>Your agents keep running.</span></h1>
+        <p class="lead">Your agents run on your own machine or server, not inside the app. Quit it or delete it and they carry on. Pick up from any terminal with <code>stagent attach</code>.</p>
+        <p class="keeps-note">Applies to agents and kept shells started through SSH Term, for as long as the host stays on. Tested on macOS and Linux. <code>stagent attach</code> also needs a macOS or Linux host. <a href="#keeps-running">See the details</a></p>
       </div>
+
+      <figure class="keeps">
+        <div class="demo-win keeps-row" role="img" aria-label="SSH Term Desktop is deleted, claude and codex keep running inside stagent on your own machine or server, and stagent attach picks them up from any terminal">
+          <div class="d3-node keeps-gone">
+            <p class="d3-k">Deleted app</p>
+            <p class="d3-v">SSH Term Desktop</p>
+          </div>
+          <div class="d3-wire keeps-cut"><span>×</span></div>
+          <div class="d3-node d3-node-host">
+            <p class="d3-k">Your machine or server</p>
+            <p class="d3-v">stagent</p>
+            <ul>
+              <li><span class="dot run"></span>claude · working</li>
+              <li><span class="dot run"></span>codex · working</li>
+            </ul>
+          </div>
+          <div class="d3-wire d3-wire-r"><i></i></div>
+          <div class="d3-node">
+            <p class="d3-k">Any terminal</p>
+            <p class="d3-v keeps-cmd">$ stagent attach</p>
+          </div>
+        </div>
+        <figcaption>stagent, the helper that keeps your agents running, is <a href="https://github.com/obutora/stagent">open source</a> under the MIT license. The app itself is not open source.</figcaption>
+      </figure>
+
+      <p class="keeps-app">SSH Term Desktop is how you watch them: local and remote Claude Code and Codex sessions in one window, pending approvals first. Reply from your computer or phone.</p>
 
       <script type="module" src="/desktop/demo.js"></script>
       <fieldset class="tour">
@@ -680,6 +707,20 @@
         <details>
           <summary>Do I need the mobile app to use SSH Term Desktop?</summary>
           <p>No. SSH Term Desktop works completely on its own. Agents on your local machine show up without SSH, and on remote hosts it installs the small host helper (stagent) automatically the first time you connect.</p>
+        </details>
+        <details id="keeps-running">
+          <summary>What happens to running agents if I delete the app?</summary>
+          <p>Agents and kept shells started through SSH Term carry on. Tested on macOS and Linux. We have not yet tested uninstalling on a Windows PC.</p>
+          <p>They stop, or make no progress, in these cases:</p>
+          <ul>
+            <li>An agent started in an ordinary SSH terminal, not a kept shell, ends with its connection.</li>
+            <li>Restarting the host or turning it off ends everything. On macOS and Linux hosts you can resume the stopped agents from the app.</li>
+            <li>While the host is asleep, nothing moves forward.</li>
+            <li>On Linux, some setups end them at your last logout. WSL stops a while after every Windows-side terminal and connection has closed.</li>
+            <li>An agent waiting for an approval or an answer goes no further until it gets one.</li>
+          </ul>
+          <p>To pick up, run <code>stagent attach</code> in a terminal on the host. If several are running, add the ID that <code>stagent ls</code> shows. If <code>stagent</code> is not found, type <code>~/.ssh-term/agent/bin/stagent</code> instead. <code>stagent attach</code> does not work on Windows hosts.</p>
+          <p>Deleting the app leaves stagent and <code>~/.ssh-term</code> on the host.</p>
         </details>
         <details>
           <summary>Will I be charged automatically when the 14 days end?</summary>

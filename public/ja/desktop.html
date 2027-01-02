@@ -76,9 +76,36 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Mac・Windows・<wbr>Linux で、<br><span>軽快に動く。</span></h1>
-        <p class="lead">画面の描画には GPUI を採用。Claude Code と Codex の作業を一画面で見渡せて、スマホで始めたセッションにもそのまま返信できます。</p>
+        <h1>アプリを<wbr>消しても、<br><span>agent は<wbr>動いている。</span></h1>
+        <p class="lead">agent はアプリの中ではなく、あなたのマシンやサーバーで動いています。アプリを終了しても、消しても、そのまま続きます。<code>stagent attach</code> で、いつもの端末から続きを打てます。</p>
+        <p class="keeps-note">SSH Term の agent か保持シェルとして動いているものが対象です。ホストの電源が入っている間、動き続けます。Mac と Linux で確かめました。<code>stagent attach</code> が使えるのは、Mac と Linux のホストです。<a href="#keeps-running">詳しい条件</a></p>
       </div>
+
+      <figure class="keeps">
+        <div class="demo-win keeps-row" role="img" aria-label="SSH Term Desktop を消しても、あなたのマシンやサーバーの stagent の中で claude と codex が動き続け、いつもの端末から stagent attach で続きを打てる図">
+          <div class="d3-node keeps-gone">
+            <p class="d3-k">消したアプリ</p>
+            <p class="d3-v">SSH Term Desktop</p>
+          </div>
+          <div class="d3-wire keeps-cut"><span>×</span></div>
+          <div class="d3-node d3-node-host">
+            <p class="d3-k">あなたのマシン・サーバー</p>
+            <p class="d3-v">stagent</p>
+            <ul>
+              <li><span class="dot run"></span>claude · 作業中</li>
+              <li><span class="dot run"></span>codex · 作業中</li>
+            </ul>
+          </div>
+          <div class="d3-wire d3-wire-r"><i></i></div>
+          <div class="d3-node">
+            <p class="d3-k">いつもの端末</p>
+            <p class="d3-v keeps-cmd">$ stagent attach</p>
+          </div>
+        </div>
+        <figcaption>agent を動かし続ける stagent は、MIT ライセンスで<a href="https://github.com/obutora/stagent">ソースを公開</a>しています。アプリ本体のソースは公開していません。</figcaption>
+      </figure>
+
+      <p class="keeps-app">SSH Term Desktop は、その agent を見守るアプリ。Claude Code と Codex の作業を一画面で見渡せて、スマホで始めたセッションにもそのまま返信できます。</p>
 
       <script type="module" src="/desktop/demo.js"></script>
       <fieldset class="tour">
@@ -697,6 +724,20 @@
         <details>
           <summary>スマホ版なしでも単体で使えますか？</summary>
           <p>はい。手元のマシンの agent は SSH なしで自動表示され、リモートホストにも初回接続時に補助プログラム（stagent）を自動で入れます。</p>
+        </details>
+        <details id="keeps-running">
+          <summary>アプリを消すと、動いている agent はどうなりますか？</summary>
+          <p>SSH Term の agent か保持シェルとして動いているものは、そのまま続きます。Mac と Linux で確かめました。Windows のアンインストールは、まだ実機で確かめていません。</p>
+          <p>次のときは止まるか、進みません。</p>
+          <ul>
+            <li>保持シェルでない、ふつうの SSH の端末で起動した agent は、接続と一緒に終わります。</li>
+            <li>ホストを再起動するか電源を切ると、すべて終わります。Mac と Linux のホストなら、止まった agent をアプリから再開できます。</li>
+            <li>ホストのマシンがスリープしている間は進みません。</li>
+            <li>Linux は、設定によっては最後のログアウトで終わります。WSL は、Windows 側の端末と接続が全部閉じると、しばらくして止まります。</li>
+            <li>承認や答えを待っている agent は、答えるまで先へ進みません。</li>
+          </ul>
+          <p>続きは、ホストの端末で <code>stagent attach</code> と打つと開きます。いくつも動いているときは、<code>stagent ls</code> で出る ID を後ろに付けます。<code>stagent</code> が見つからないと出たら、<code>~/.ssh-term/agent/bin/stagent</code> と打ちます。Windows のホストでは <code>stagent attach</code> は使えません。</p>
+          <p>アプリを消しても、ホストの stagent と <code>~/.ssh-term</code> は残ります。</p>
         </details>
         <details>
           <summary>14 日後に自動で課金されませんか？</summary>

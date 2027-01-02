@@ -328,6 +328,40 @@ details.nav-lang { position: relative; }
 .hero .cta { justify-content: center; }
 :is(.hero, .docs-go) .btn-light { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
 :is(.hero, .docs-go) .btn-light:hover { background: var(--surface-2); }
+/* Why agents outlive the app: the app cut off, the host still running, any
+   terminal picking up. The nodes and wires are Demo 03's (.d3-*), set later
+   in this file, so every override here names .keeps-row too. */
+.keeps-note { max-width: 48em; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; word-break: auto-phrase; text-wrap: balance; }
+.lead code { white-space: nowrap; }
+.keeps { max-width: 820px; margin: 28px auto 0; }
+.keeps-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.25fr) 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 18px;
+}
+.keeps-row .d3-k { font-size: 12px; }
+.keeps-row .d3-node .d3-v { font-size: 14px; }
+.keeps-row .d3-node-host ul { font-size: 13px; }
+.keeps-row .keeps-gone { border-style: dashed; border-color: var(--line-strong); background: none; }
+.keeps-row .keeps-gone .d3-v { color: var(--muted); text-decoration: line-through; }
+.keeps-row .keeps-cut::before { background: repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 10px); }
+.keeps-row .keeps-cut span { top: 0; padding: 0 5px; background: #181c27; color: var(--warn); font-size: 20px; }
+.keeps-row .d3-node .keeps-cmd { color: var(--accent); font-family: var(--mono); font-size: 13px; }
+.keeps figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.7; text-align: center; word-break: auto-phrase; text-wrap: balance; }
+.keeps-app { max-width: 39em; margin: 40px auto 0; text-align: center; word-break: auto-phrase; }
+@media (max-width: 599px) {
+  .keeps { margin-top: 22px; }
+  .keeps-row { grid-template-columns: 1fr; gap: 3px; padding: 12px; }
+  .keeps-row .d3-node:not(.d3-node-host) { padding: 8px; }
+  .keeps-row .d3-wire { width: 24px; height: 24px; }
+  .keeps-row .d3-wire::before { inset: 0 auto 0 11px; width: 2px; height: auto; }
+  .keeps-row .d3-wire i { display: none; }
+  .keeps-row .keeps-cut::before { background: repeating-linear-gradient(var(--line-strong) 0 4px, transparent 4px 8px); }
+  .keeps-row .keeps-cut span { padding: 0 2px; }
+  .keeps-app { margin-top: 30px; }
+}
 /* Local approval sandbox */
 .sandbox {
   max-width: 1000px;
@@ -1244,6 +1278,7 @@ details.nav-lang { position: relative; }
 }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { padding: 0 0 22px; color: var(--muted); font-size: 15.5px; line-height: 1.8; }
+.faq details ul { margin: 0; padding: 0 0 22px 1.3em; color: var(--muted); font-size: 15.5px; line-height: 1.8; }
 /* One command per line, never wrapped, so a copied line is the whole command. */
 .faq pre {
   margin: 0 0 22px;
