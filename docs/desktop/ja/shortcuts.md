@@ -13,6 +13,7 @@ Mac は `Cmd`、Windows と Linux は `Ctrl+Shift` を使うのが基本です�
 | 前・次のセッション（触った順） | `Cmd+Option+[`・`Cmd+Option+]` | `Ctrl+Shift+[`・`Ctrl+Shift+]` |
 | 一覧の上・下のセッションを開く | `Ctrl+Cmd+↑`・`Ctrl+Cmd+↓` | なし |
 | 設定を開く | `Cmd+,` | `Ctrl+,` |
+| [確認の小窓](notifications#quick-answer)を開く・閉じる（ほかのアプリが前でも） | `Ctrl+Cmd+Option+A` | `Ctrl+Alt+Shift+A` |
 | 終了 | `Cmd+Q` | なし |
 
 ## ペインとタブ {#panes}
@@ -73,11 +74,13 @@ Mac は `Cmd`、Windows と Linux は `Ctrl+Shift` を使うのが基本です�
 
 `Esc` でやめ、`Delete` で空にします。ほかの操作が使っていたキーを選ぶと、その操作のキーは空になります。「すべて既定に戻す」で元に戻せます。
 
+確認の小窓のキーをほかのアプリか OS が使っていると、アプリが前にいるときだけ効きます。わけは、この行の下に出ます。
+
 キーのない操作も、コマンドパレットから名前で呼べます。
 
 <!-- digest -->
 - 基本: Mac は Cmd、Windows・Linux は Ctrl+Shift。シェルのキー（Ctrl+D など）は取らない。
-- 移動: すべてへ飛ぶ Cmd+P ／ Ctrl+Shift+K、コマンドパレット Cmd+Shift+P ／ Ctrl+Shift+P、設定 Cmd+, ／ Ctrl+,。
+- 移動: すべてへ飛ぶ Cmd+P ／ Ctrl+Shift+K、コマンドパレット Cmd+Shift+P ／ Ctrl+Shift+P、設定 Cmd+, ／ Ctrl+,、確認の小窓 Ctrl+Cmd+Option+A ／ Ctrl+Alt+Shift+A（ほかのアプリが前でも。Wayland は不可）。
 - ペイン: 右に割る Cmd+D ／ Ctrl+Shift+D、下に割る Cmd+Shift+D ／ Ctrl+Shift+E、移る Cmd+Option+矢印 ／ Ctrl+Shift+矢印。
 - タブ: 新規 Cmd+T ／ Ctrl+Shift+N、閉じる Cmd+W ／ Ctrl+Shift+W、戻す Cmd+Shift+T ／ Ctrl+Shift+T、次 Cmd+Shift+] ／ Ctrl+Tab。
 - 3D の画面: 開く・見渡す Cmd+Shift+Enter ／ Ctrl+Shift+Enter、2 枚並べる Cmd+Shift+B ／ Ctrl+Shift+B、全体を見る F3（3D の画面でだけ。ほかでは端末に届く）。

@@ -68,6 +68,10 @@ Closing a tab leaves kept shells and agents running on the host. A terminal that
 
 To end a kept shell, right-click its row in the list and choose “End and close…”.
 
+## Open it in your own terminal {#own-terminal}
+
+Right-click the row or tab of a kept shell and choose “Command for your terminal…” to copy a command that joins the same shell from your own terminal. `Ctrl+]` leaves it running. This does not work for terminals that are not kept, or for shells on Windows hosts. [The agent list](agents#open-elsewhere) has the details.
+
 ## Restore stopped shells and agents {#restore}
 
 When a host reboots, its kept shells and agents stop. Bring them back from “Stopped agents and shells” on the host page (not available on Windows hosts).
@@ -84,4 +88,5 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 - Cmd-click / Ctrl-click opens URLs, and `path:line:column` in the built-in filer.
 - Dropping a file types its path; on remote hosts it is uploaded to `~/.ssh-term/uploads` first.
 - Closing a tab never stops kept shells or agents; other terminals end. Cmd+Shift+T / Ctrl+Shift+T brings closed ones back (30 seconds by default, up to 10 minutes).
+- A kept shell also opens in your own terminal with “Command for your terminal…” (right-click its row or tab; `stagent attach`, `Ctrl+]` leaves).
 - After a host reboot, use “Stopped agents and shells” on the host page (not on Windows hosts). Agents are always resumed by hand.

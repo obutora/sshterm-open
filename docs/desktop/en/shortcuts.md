@@ -13,6 +13,7 @@ Shortcuts use `Cmd` on Mac and mostly `Ctrl+Shift` on Windows and Linux. Shell k
 | Previous, next session (as you used them) | `Cmd+Option+[`, `Cmd+Option+]` | `Ctrl+Shift+[`, `Ctrl+Shift+]` |
 | Open the session above, below in the list | `Ctrl+Cmd+↑`, `Ctrl+Cmd+↓` | None |
 | Open settings | `Cmd+,` | `Ctrl+,` |
+| Open or close the [quick answer window](notifications#quick-answer) (from any app) | `Ctrl+Cmd+Option+A` | `Ctrl+Alt+Shift+A` |
 | Quit | `Cmd+Q` | None |
 
 ## Panes and tabs {#panes}
@@ -73,11 +74,13 @@ These work while you are in the filer.
 
 `Esc` cancels, `Delete` clears. If another action used those keys, that action loses them. “Reset all to defaults” brings everything back.
 
+If another app or the system already uses the quick answer key, it works only while SSH Term Desktop is in front. The reason appears under that row.
+
 Actions without a shortcut can be run by name from the command palette.
 
 <!-- digest -->
 - Mac uses Cmd; Windows and Linux mostly Ctrl+Shift. Shell keys such as Ctrl+D are left alone.
-- Around: go to anything Cmd+P / Ctrl+Shift+K, command palette Cmd+Shift+P / Ctrl+Shift+P, settings Cmd+, / Ctrl+,.
+- Around: go to anything Cmd+P / Ctrl+Shift+K, command palette Cmd+Shift+P / Ctrl+Shift+P, settings Cmd+, / Ctrl+,, quick answer window Ctrl+Cmd+Option+A / Ctrl+Alt+Shift+A (from any app, not on Wayland).
 - Panes: split right Cmd+D / Ctrl+Shift+D, split down Cmd+Shift+D / Ctrl+Shift+E, move Cmd+Option+Arrow / Ctrl+Shift+Arrow.
 - Tabs: new Cmd+T / Ctrl+Shift+N, close Cmd+W / Ctrl+Shift+W, reopen Cmd+Shift+T / Ctrl+Shift+T, next Cmd+Shift+] / Ctrl+Tab.
 - 3D view: open or go back Cmd+Shift+Enter / Ctrl+Shift+Enter, show two Cmd+Shift+B / Ctrl+Shift+B, see all F3 (only in the 3D view; elsewhere it goes to the terminal).
