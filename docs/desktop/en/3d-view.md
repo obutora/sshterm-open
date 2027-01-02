@@ -34,10 +34,10 @@ Looking over the stacks does not count as reading them. The unread mark of a “
 
 Click a panel or press `Enter` to open it at the front, where you read and type as usual. Choosing something from the list on the left opens it too.
 
-![A stack opened at the front: an agent's conversation, with the names of the tabs behind it above](/desktop/img/docs/3d-view-open-en.webp "800x500")
+![A stack opened at the front: an agent's conversation, filling the height of the space, with the edges of the tabs behind it above](/desktop/img/docs/3d-view-open-en.webp "800x500")
 
 - To go back, click outside the panel or press `Cmd+Shift+Enter` (`Ctrl+Shift+Enter` on Windows and Linux). In a terminal or the chat view, `Esc` goes to what is open.
-- To bring a tab behind to the front, click its name above the panel, or use `Ctrl`+scroll.
+- To bring a tab behind to the front, click its tab in the header or its edge above the panel, or use `Ctrl`+scroll.
 - To move to the next stack and keep it open, use `Shift`+scroll.
 - When you close the [filer](filer) you opened from a terminal link or a pane header, you go back to that terminal or chat.
 
