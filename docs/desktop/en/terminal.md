@@ -13,6 +13,10 @@ Terminals work the same on your own machine and on SSH hosts. Where [kept shells
 
 Set the starting folder with “Folder to open terminals in” on the host page. If it is empty, terminals start in your home folder.
 
+## Scroll back {#scrollback}
+
+A scroll bar appears on the right edge when you scroll. Drag its handle, or click the bar to jump there. You can go back up to 10,000 lines. Programs that take over the whole screen, such as vim, have no scroll bar.
+
 ## Search {#search}
 
 `Cmd+F` / `Ctrl+Shift+F` searches the screen and up to 10,000 lines of scrollback. `Enter` goes to the previous (older) match, `Shift+Enter` to the next. “Aa” matches case, “.*” uses regular expressions.
@@ -73,6 +77,7 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 
 <!-- digest -->
 - Open: the + beside “Terminals”; a new tab with Cmd+T / Ctrl+Shift+N (same host and folder); a split with Cmd+D / Ctrl+Shift+D.
+- Scroll back: scroll, or use the scroll bar on the right edge (it appears when you scroll; not in full-screen programs). Up to 10,000 lines.
 - Search: Cmd+F / Ctrl+Shift+F, up to 10,000 lines, with match case and regular expressions.
 - Copy mode: Cmd+Shift+X / Ctrl+Shift+X. Select with vi keys, copy with `y`.
 - With prompt marks (OSC 133): jump between prompts, and copy only the last command's output (Cmd+Shift+O / Ctrl+Shift+O).

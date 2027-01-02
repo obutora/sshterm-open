@@ -37,7 +37,7 @@ Point at a reply or a tool line to get a copy button on its right. Replies are c
 
 ## Read earlier messages {#earlier}
 
-The view opens with the latest 60 messages. Scroll up past the top to load earlier ones.
+The view opens with the latest 60 messages. Scroll up past the top to load earlier ones. The scroll bar that appears on the right edge when you scroll also moves through the messages loaded so far.
 
 ## Continue after a usage limit {#resume-at-reset}
 
