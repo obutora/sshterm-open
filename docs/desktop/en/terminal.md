@@ -56,9 +56,9 @@ In Japanese text, `w` `b` `e` stop at the same places as a [double-click](#copy)
 
 ## Open links and file paths {#links}
 
-Click a URL to get “Copy” and “Open” at the edge of the pane. `Cmd`-click / `Ctrl`-click opens it in the browser at once.
+Click a URL to get “Open” and “Copy” right next to it. Click elsewhere or press `Esc` to close them. `Cmd`-click / `Ctrl`-click opens it in the browser at once.
 
-![A terminal after clicking a URL: the address with “Copy” and “Open” at the top edge of the pane](/desktop/img/docs/terminal-link-en.webp "800x458")
+![A terminal after clicking a URL: a menu with “Open” and “Copy” just above the address](/desktop/img/docs/terminal-link-en.webp "800x458")
 
 File paths such as `src/app.rs:42` work the same way and open at that line in the [filer](filer). Relative paths are looked up from the terminal's current folder. Relative paths without an extension, such as `Makefile` or `src/lib`, are not links.
 
