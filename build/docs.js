@@ -94,7 +94,7 @@ export const GUIDES = {
     sections: [
       { title: { en: 'Get started', ja: 'はじめる' }, pages: ['getting-started', 'connections', 'keys'] },
       { title: { en: 'Terminal', ja: '端末' }, pages: ['typing', 'tabs', 'terminal', 'kept-shells', 'ports'] },
-      { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['host-setup', 'agents', 'chat', 'playback', 'notifications', 'usage'] },
+      { title: { en: 'Agents', ja: 'agent を見守る・返す' }, pages: ['host-setup', 'agents', 'chat', 'playback', 'notifications', 'host-questions', 'usage'] },
       { title: { en: 'Hand off work', ja: '作業を任せる' }, pages: ['tasks', 'relay', 'schedules'] },
       { title: { en: 'Files, screen and look', ja: 'ファイル・画面・見た目' }, pages: ['filer', 'host-screen', 'appearance', 'wide'] },
       { title: { en: 'Use cases', ja: '使いどころ' }, pages: ['remote-control-or-ssh'] },
