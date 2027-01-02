@@ -34,7 +34,7 @@ The app looks for a new version at launch and every 6 hours, and downloads it by
 
 Choose “Restart to Update” to install it. Agents and kept shells on your hosts keep running meanwhile.
 
-To update itself, the app must be in Applications on Mac. On Windows it must be installed with Setup.exe. On Linux it must run from the unpacked tar.gz, in a folder you can write to. If it cannot update itself, “Updates” in the settings says why.
+To update itself, the app must be in Applications on Mac. On Windows it must be installed with Setup.exe (the Microsoft Store updates its own version). On Linux it must run from the unpacked tar.gz, in a folder you can write to. If it cannot update itself, “Updates” in the settings says why.
 
 <!-- digest -->
 - Trial: 14 days from the first launch, all features, no sign-up, card or automatic charge. Then a key is needed; agents on hosts keep running.
