@@ -13,6 +13,10 @@ Terminals work the same on your own machine and on SSH hosts. Where [kept shells
 
 Set the starting folder with “Folder to open terminals in” on the host page. If it is empty, terminals start in your home folder.
 
+## Scroll back {#scrollback}
+
+A scroll bar appears on the right edge when you scroll. Drag its handle, or click the bar to jump there. You can go back up to 10,000 lines. Programs that take over the whole screen, such as vim, have no scroll bar.
+
 ## Search {#search}
 
 `Cmd+F` / `Ctrl+Shift+F` searches the screen and up to 10,000 lines of scrollback. `Enter` goes to the previous (older) match, `Shift+Enter` to the next. “Aa” matches case, “.*” uses regular expressions.
@@ -70,6 +74,10 @@ Closing a tab leaves kept shells and agents running on the host. A terminal that
 
 To end a kept shell, right-click its row in the list and choose “End and close…”.
 
+## Open it in your own terminal {#own-terminal}
+
+Right-click the row or tab of a kept shell and choose “Command for your terminal…” to copy a command that joins the same shell from your own terminal. `Ctrl+]` leaves it running. This does not work for terminals that are not kept, or for shells on Windows hosts. [The agent list](agents#open-elsewhere) has the details.
+
 ## Restore stopped shells and agents {#restore}
 
 When a host reboots, its kept shells and agents stop. Bring them back from “Stopped agents and shells” on the host page (not available on Windows hosts).
@@ -79,6 +87,7 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 
 <!-- digest -->
 - Open: the + beside “Terminals”; a new tab with Cmd+T / Ctrl+Shift+N (same host and folder); a split with Cmd+D / Ctrl+Shift+D.
+- Scroll back: scroll, or use the scroll bar on the right edge (it appears when you scroll; not in full-screen programs). Up to 10,000 lines.
 - Search: Cmd+F / Ctrl+Shift+F, up to 10,000 lines. It ignores full-width or half-width, hiragana or katakana, and letters stored in parts (`か` and `が` stay different). Match case and regular expressions are available; with either one on, these forms are told apart too.
 - Double-click selects a word. Japanese words end at punctuation, brackets, full-width spaces, and where kanji, hiragana, katakana and Latin letters or digits meet. `w` `b` `e` in copy mode do the same.
 - Copy mode: Cmd+Shift+X / Ctrl+Shift+X. Select with vi keys, copy with `y`.
@@ -86,4 +95,5 @@ When a host reboots, its kept shells and agents stop. Bring them back from “St
 - Cmd-click / Ctrl-click opens URLs, and `path:line:column` in the built-in filer.
 - Dropping a file types its path; on remote hosts it is uploaded to `~/.ssh-term/uploads` first.
 - Closing a tab never stops kept shells or agents; other terminals end. Cmd+Shift+T / Ctrl+Shift+T brings closed ones back (30 seconds by default, up to 10 minutes).
+- A kept shell also opens in your own terminal with “Command for your terminal…” (right-click its row or tab; `stagent attach`, `Ctrl+]` leaves).
 - After a host reboot, use “Stopped agents and shells” on the host page (not on Windows hosts). Agents are always resumed by hand.

@@ -40,6 +40,8 @@ It supports bash, zsh, fish and PowerShell. Agents in terminals that were alread
 
 Including “MCP” lets an agent [hand work to other agents](relay#delegation). Leave it out if you don't need it. “Remove the preparation of this host” undoes everything.
 
+stagent is open source under the MIT license. What it puts on your host, what it changes, where it connects and how to remove it are also in [its README](https://github.com/obutora/stagent#what-it-does-on-your-host). The SSH Term apps themselves are not open source.
+
 ## Kept shells {#kept-shells}
 
 A kept shell keeps running on the host when you close the app or lose the connection. Reconnect and carry on where you were.
@@ -88,9 +90,11 @@ Without “Keep WSL running”, WSL stops a little after you disconnect, and the
 | Disconnect | The app stops watching the host. Agents and kept shells keep running there |
 | Hide | The host leaves the list. Bring it back under “Hosts” in the settings |
 | Delete connection… | Deletes a connection saved in the app, with its password. For a host in `~/.ssh/config`, you choose between hiding it and deleting it from the config too (a backup is kept) |
-| Remove stagent | Deletes stagent and its data from the host. This also affects the mobile app: agents, kept shells and scheduled runs stop working on that host |
+| Remove stagent | Deletes stagent and its data from the host. It deletes nothing while an agent or kept shell is running. This also affects the mobile app: agents, kept shells and scheduled runs stop working on that host |
 
 Hide and delete are in the right-click menu of the host's row. Drag hosts to reorder them.
+
+When you stop using the app, [“Leave SSH Term”](leave) in the settings shows what stays and what goes, and cleans up host by host.
 
 <!-- digest -->
 - Your own machine needs no SSH; remote hosts are reached directly over SSH. The first connection installs stagent (`~/.ssh-term/agent`).
@@ -100,4 +104,5 @@ Hide and delete are in the right-click menu of the host's row. Drag hosts to reo
 - Kept shells keep running on the host after the app closes. On by default for your own machine, off for SSH hosts.
 - Character encoding: in “Overview” on an SSH host's page (UTF-8 by default, not detected). Shift_JIS (CP932), EUC-JP, EUC-KR (CP949), GB18030 or Big5. It applies to terminals opened next, and to the terminal only; the filer stays UTF-8. Text with characters the encoding lacks is not sent, and the app says so. Anything but UTF-8 means a plain SSH shell, not a kept one.
 - A Windows host can run everything in WSL (“Run on”), but then the filer is not available.
-- Disconnecting, hiding or deleting a connection never stops agents or kept shells. “Remove stagent” does make agents, kept shells and scheduled runs unavailable, for the mobile app too.
+- Disconnecting, hiding or deleting a connection never stops agents or kept shells. “Remove stagent” does make agents, kept shells and scheduled runs unavailable, for the mobile app too; it deletes nothing while something runs. When you stop using the app, clean up each host with “Leave SSH Term” in the settings.
+- stagent is open source under the MIT license (github.com/obutora/stagent); the apps are not.
