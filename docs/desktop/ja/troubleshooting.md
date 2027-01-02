@@ -24,6 +24,8 @@ description: agent が一覧に出ない、ホストにつながらない、通�
 - **「stagent の更新が必要です」と出る**: 一覧の「再試行」を押します。つなぎ直すときに、stagent が新しくなります。
 - **Git Bash のため使えないと出る**: Windows のホストで、sshd の `DefaultShell` を PowerShell か cmd にします。
 
+つながっても文字化けするときは、ホストのページの[「文字コード」](hosts#encoding)を、サーバーに合うものにします。
+
 ## Windows で stagent.exe が止められた {#windows-blocked}
 
 `stagent.exe` には署名がないため、Windows の保護機能が止めることがあります。
@@ -54,7 +56,7 @@ description: agent が一覧に出ない、ホストにつながらない、通�
 
 <!-- digest -->
 - agent が出ない: ホストのページの「ここに出ない agent」に理由が出る。多いのは、準備の未実施、準備の前から開いていた端末、シェルの関数を通さない起動、ふつうの SSH の端末での起動。IDE の拡張の agent は出せない。
-- つながらない: `ssh <ホスト>` で確かめる。config の Match・ProxyCommand・% トークンは使えない。ホストの鍵が変わったら、管理者に確かめてから known_hosts を直す。
+- つながらない: `ssh <ホスト>` で確かめる。config の Match・ProxyCommand・% トークンは使えない。ホストの鍵が変わったら、管理者に確かめてから known_hosts を直す。文字化けするときは、ホストのページの「文字コード」をサーバーに合わせる。
 - Windows で `stagent.exe` が止まる: 署名がないため。スマート アプリ コントロールをオフにする、管理者に許可してもらう、Defender の除外に入れる、のどれか。
 - 通知が来ない: OS の許可、設定の「通知」、ミュートを確かめる。Linux 版は OS の通知なし。
 - Mac で守られたフォルダを読めない: 「フルディスクアクセス」を SSH Term Agent に許可する。直らなければセッションを開き直す。
